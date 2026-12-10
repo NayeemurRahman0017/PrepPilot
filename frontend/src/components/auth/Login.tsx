@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 import ErrorMessage from '../common/ErrorMessage';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -15,7 +15,7 @@ const Login = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!email || !password) {
@@ -38,65 +38,49 @@ const Login = () => {
     };
 
     return (
-        <div className="grid min-h-[min(820px,calc(100vh-64px))] place-items-center bg-base-200 px-5 py-[clamp(22px,5vw,56px)] max-[700px]:min-h-[calc(100vh-64px)] max-[700px]:px-[14px] max-[700px]:py-5">
-            <div className="grid min-h-[610px] w-full max-w-[1000px] grid-cols-[.92fr_1.08fr] overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm animate-[slideUp_.35s_ease-out] max-[700px]:min-h-0 max-[700px]:grid-cols-1">
+        <div className="grid min-h-[min(820px,calc(100vh-64px))] place-items-center bg-base-200 px-5 py-[clamp(22px,5vw,56px)] max-[700px]:min-h-[calc(100vh-64px)] max-[700px]:px-3.5 max-[700px]:py-5">
+            <div className="grid min-h-152.5 w-full max-w-250 grid-cols-[.92fr_1.08fr] overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm animate-[slideUp_.35s_ease-out] max-[700px]:min-h-0 max-[700px]:grid-cols-1">
                 <aside className="relative flex min-w-0 flex-col justify-between overflow-hidden border-r border-base-300 bg-base-300 p-[clamp(28px,4vw,46px)] text-base-content max-[700px]:hidden">
-                    <Link to="/" className="inline-flex items-center">
-                        CareerAI
-                    </Link>
-
-                    <div>
-                        <h1 className="text-3xl font-bold">
-                            Welcome back!
-                        </h1>
-                        <p className="mt-3 text-sm text-secondary">
-                            Continue your career preparation journey with CareerAI.
-                        </p>
+                    <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-bold text-base-content no-underline"><span className="grid size-8 place-items-center rounded-[9px] border border-primary/20 bg-primary/10 text-[.9rem] text-primary">C</span> CareerAI</Link>
+                    <div className="relative z-10 my-auto py-14">
+                        <span className="text-[.69rem] font-bold uppercase tracking-[.13em] text-primary">Your next chapter starts here</span>
+                        <h1 className="my-3.75 max-w-97.5 text-[clamp(2rem,3.7vw,2.8rem)] font-bold leading-[1.08] tracking-tight text-base-content">Make your next move your best one.</h1>
+                        <p className="max-w-85 text-[.9rem] leading-[1.65] text-secondary">One calm, focused place to prepare for the opportunities ahead.</p>
+                        <ul className="mt-8.5 grid list-none gap-4 p-0">
+                            <li className="flex items-center gap-3 text-[.81rem] text-secondary"><span className="text-[.66rem] font-bold tracking-[.08em] text-primary">01</span> Build a resume that stands out</li>
+                            <li className="flex items-center gap-3 text-[.81rem] text-secondary"><span className="text-[.66rem] font-bold tracking-[.08em] text-primary">02</span> Practice interviews at your pace</li>
+                            <li className="flex items-center gap-3 text-[.81rem] text-secondary"><span className="text-[.66rem] font-bold tracking-[.08em] text-primary">03</span> Find a path that fits your goals</li>
+                        </ul>
                     </div>
+                    <p className="relative z-10 m-0 text-[.72rem] text-(--text-muted)">A little progress, every day.</p>
                 </aside>
-
-                <div className="flex min-w-0 flex-col justify-center p-[clamp(24px,5vw,52px)]">
-                    <div className="mb-8">
-                        <h2 className="text-2xl font-bold text-base-content">
-                            Sign in
-                        </h2>
-                        <p className="mt-2 text-sm text-secondary">
-                            Enter your account details to continue.
-                        </p>
+                <div className="flex flex-col justify-center p-[clamp(30px,5vw,60px)] max-[700px]:p-[clamp(28px,8vw,48px)]">
+                    <div className="mb-7">
+                        <span className="mb-5 grid size-9.5 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-lg text-primary">✦</span>
+                        <p className="mb-1.75 text-[.69rem] font-bold uppercase tracking-[.13em] text-primary">Welcome back</p>
+                        <h2 className="m-0 text-[1.7rem] font-bold tracking-tight text-base-content">Sign in to CareerAI</h2>
+                        <p className="mt-2 text-[.85rem] text-secondary">Pick up right where your career journey left off.</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                        <div>
-                            <label
-                                htmlFor="login-email"
-                                className="mb-2 block text-sm font-medium text-base-content"
-                            >
-                                Email address
-                            </label>
-
+                    <form className="grid gap-4.5" onSubmit={handleSubmit}>
+                        <div className="grid gap-1.75">
+                            <label className="text-[.77rem] font-semibold text-base-content" htmlFor="email">Email address</label>
                             <input
-                                id="login-email"
+                                id="email"
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="input input-bordered h-11 w-full rounded-[10px]"
-                                placeholder="Enter your email"
+                                placeholder="you@example.com"
                                 autoComplete="email"
                                 required
                             />
                         </div>
-
-                        <div>
-                            <label
-                                htmlFor="login-password"
-                                className="mb-2 block text-sm font-medium text-base-content"
-                            >
-                                Password
-                            </label>
-
+                        <div className="grid gap-1.75">
+                            <label className="text-[.77rem] font-semibold text-base-content" htmlFor="password">Password</label>
                             <div className="relative">
                                 <input
-                                    id="login-password"
+                                    id="password"
                                     type={showPassword ? 'text' : 'password'}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -105,7 +89,6 @@ const Login = () => {
                                     autoComplete="current-password"
                                     required
                                 />
-
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword((visible) => !visible)}
@@ -113,70 +96,24 @@ const Login = () => {
                                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                                     aria-pressed={showPassword}
                                 >
-                                    {showPassword
-                                        ? <FaEyeSlash aria-hidden="true" />
-                                        : <FaEye aria-hidden="true" />}
+                                    {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
                                 </button>
                             </div>
                         </div>
-
                         <div className="flex items-center justify-between gap-3">
-                            <label
-                                className="inline-flex cursor-pointer items-center gap-2 text-xs text-secondary"
-                                htmlFor="remember-me"
-                            >
-                                <input
-                                    className="checkbox checkbox-primary checkbox-sm"
-                                    id="remember-me"
-                                    type="checkbox"
-                                />
+                            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-secondary" htmlFor="remember-me">
+                                <input className="checkbox checkbox-primary checkbox-sm" id="remember-me" type="checkbox" />
                                 <span>Remember me</span>
                             </label>
-
-                            <a
-                                href="#"
-                                className="text-xs font-semibold text-primary no-underline hover:underline"
-                            >
-                                Forgot password?
-                            </a>
+                            <a href="#" className="text-xs font-semibold text-primary no-underline hover:underline">Forgot password?</a>
                         </div>
-
-                        <ErrorMessage
-                            message={error}
-                            onDismiss={() => setError('')}
-                        />
-
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className="btn btn-primary mt-0 flex h-[46px] min-h-0 w-full gap-[9px] rounded-[10px]"
-                        >
-                            {isLoading ? (
-                                <>
-                                    <LoadingSpinner size="sm" />
-                                    Signing in...
-                                </>
-                            ) : (
-                                <>
-                                    Sign in
-                                    <span className="text-lg leading-none" aria-hidden="true">
-                                        →
-                                    </span>
-                                </>
-                            )}
+                        <ErrorMessage message={error} onDismiss={() => setError('')} />
+                        <button type="submit" disabled={isLoading} className="btn btn-primary mt-0 flex h-11.5 min-h-0 w-full gap-2.25 rounded-[10px]">
+                            {isLoading ? <><LoadingSpinner size="sm" /> Signing in...</> : <>Sign in <span className="text-lg leading-none" aria-hidden="true">→</span></>}
                         </button>
                     </form>
 
-                    <p className="mt-[23px] text-center text-[.78rem] text-secondary">
-                        New to CareerAI?
-
-                        <Link
-                            className="ml-[3px] text-xs font-semibold text-primary no-underline hover:underline"
-                            to="/signup"
-                        >
-                            Create an account
-                        </Link>
-                    </p>
+                    <p className="mt-5.75 text-center text-[.78rem] text-secondary">New to CareerAI? <Link className="ml-0.75 text-xs font-semibold text-primary no-underline hover:underline" to="/signup">Create an account</Link></p>
                 </div>
             </div>
         </div>

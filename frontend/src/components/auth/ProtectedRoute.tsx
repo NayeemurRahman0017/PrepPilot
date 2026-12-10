@@ -1,13 +1,8 @@
-import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 
-interface ProtectedRouteProps {
-    children: ReactNode;
-}
-
-const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
+const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
 
     if (loading) {

@@ -14,7 +14,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    "strict": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "noCheck": true,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,

@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAdmin } from '../../context/AdminContext';
-import { useAuth } from '../../context/AuthContext';
+import { useAdmin } from '../../context/useAdmin';
+import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 
 const AdminProtectedRoute = () => {

@@ -1,18 +1,7 @@
 import { Link } from 'react-router-dom';
 
-interface Activity {
-    type: string;
-    message: string;
-    time: string;
-    link?: string;
-}
-
-interface RecentActivityProps {
-    activities: Activity[];
-}
-
-const RecentActivity = ({ activities }: RecentActivityProps) => {
-    const getActivityIcon = (type: string) => {
+const RecentActivity = ({ activities }) => {
+    const getActivityIcon = (type) => {
         switch (type) {
             case 'resume':
                 return (
@@ -22,7 +11,6 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                         </svg>
                     </div>
                 );
-
             case 'interview':
                 return (
                     <div className="p-2 bg-green-50 rounded-full">
@@ -31,7 +19,6 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                         </svg>
                     </div>
                 );
-
             default:
                 return null;
         }
@@ -40,7 +27,6 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
     return (
         <div className="card p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
-
             {activities.length === 0 ? (
                 <p className="text-gray-500 text-sm">No recent activity</p>
             ) : (
@@ -48,12 +34,10 @@ const RecentActivity = ({ activities }: RecentActivityProps) => {
                     {activities.map((activity, index) => (
                         <div key={index} className="flex items-start space-x-3">
                             {getActivityIcon(activity.type)}
-
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm text-gray-900">{activity.message}</p>
                                 <p className="text-xs text-gray-500">{activity.time}</p>
                             </div>
-
                             {activity.link && (
                                 <Link
                                     to={activity.link}

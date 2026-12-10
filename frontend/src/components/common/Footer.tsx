@@ -1,12 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-    FaDiscord,
-    FaFacebook,
-    FaGithub,
-    FaLinkedin,
-    FaReddit,
-    FaTwitter,
-} from 'react-icons/fa6';
+import { FaDiscord, FaFacebook, FaGithub, FaLinkedin, FaReddit, FaTwitter } from 'react-icons/fa6';
 import { LuBriefcase } from 'react-icons/lu';
 
 const socials = [
@@ -52,7 +45,7 @@ const Footer = () => {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-[color:var(--border-color)] bg-[color:var(--bg-surface)]">
+        <footer className="border-t border-(--border-color) bg-(--bg-surface)">
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14">
 
                 {/* Top row */}
@@ -63,17 +56,11 @@ const Footer = () => {
                             <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-md group-hover:shadow-blue-500/40 transition-shadow">
                                 <LuBriefcase className="w-4 h-4 text-white" />
                             </div>
-
                             <span className="text-lg font-bold tracking-tight">CareerAI</span>
                         </Link>
-
-                        <p
-                            className="text-sm leading-relaxed mb-5 max-w-xs"
-                            style={{ color: 'var(--text-secondary)' }}
-                        >
+                        <p className="text-sm leading-relaxed mb-5 max-w-xs" style={{ color: 'var(--text-secondary)' }}>
                             AI-powered career preparation platform helping professionals land their dream jobs faster.
                         </p>
-
                         <div className="flex gap-3">
                             {socials.map(({ icon: Icon, href, label }) => (
                                 <a
@@ -83,9 +70,9 @@ const Footer = () => {
                                     rel="noreferrer"
                                     aria-label={label}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-150
-                                        border border-[color:var(--border-color)] bg-[color:var(--bg-surface-2)]
-                                        text-[color:var(--text-muted)] hover:text-blue-500 hover:border-blue-400
-                                        hover:bg-[color:var(--brand-light)]"
+                                        border border-(--border-color) bg-(--bg-surface-2)
+                                        text-(--text-muted) hover:text-blue-500 hover:border-blue-400
+                                        hover:bg-(--brand-light)"
                                 >
                                     <Icon className="text-sm" />
                                 </a>
@@ -96,13 +83,10 @@ const Footer = () => {
                     {/* Link columns */}
                     {footerLinks.map(({ heading, links }) => (
                         <div key={heading}>
-                            <h4
-                                className="text-xs font-bold uppercase tracking-[0.14em] mb-4"
-                                style={{ color: 'var(--text-muted)' }}
-                            >
+                            <h4 className="text-xs font-bold uppercase tracking-[0.14em] mb-4"
+                                style={{ color: 'var(--text-muted)' }}>
                                 {heading}
                             </h4>
-
                             <ul className="space-y-3">
                                 {links.map(({ label, to }) => (
                                     <li key={label}>

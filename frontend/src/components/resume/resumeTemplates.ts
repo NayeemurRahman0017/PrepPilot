@@ -7,18 +7,7 @@ import {
     LuScrollText,
 } from 'react-icons/lu';
 
-import type { IconType } from 'react-icons';
-
-export interface ResumeTemplate {
-    id: string;
-    name: string;
-    description: string;
-    preview: IconType;
-    color: string;
-    bestFor: string;
-}
-
-export const RESUME_TEMPLATES: ResumeTemplate[] = [
+export const RESUME_TEMPLATES = [
     {
         id: 'modern',
         name: 'Modern Professional',

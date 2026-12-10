@@ -1,18 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
-import {
-    LuBell,
-    LuBookmark,
-    LuBriefcaseBusiness,
-    LuCalendarDays,
-    LuLayoutDashboard,
-    LuClipboardCheck,
-    LuFileText,
-    LuLifeBuoy,
-    LuMap,
-    LuMessageSquareText,
-    LuUserRound
-} from 'react-icons/lu';
-import { useAuth } from '../../context/AuthContext';
+import { LuBell, LuBookmark, LuBriefcaseBusiness, LuCalendarDays, LuLayoutDashboard, LuClipboardCheck, LuFileText, LuLifeBuoy, LuMap, LuMessageSquareText, LuUserRound } from 'react-icons/lu';
+import { useAuth } from '../../context/useAuth';
 import { can } from '../../utils/roles';
 
 const navigation = [
@@ -47,56 +35,56 @@ const Sidebar = () => {
     const { user } = useAuth();
 
     return (
-        <aside className="hidden lg:sticky lg:top-16 lg:flex lg:h-[calc(100dvh-64px)] lg:min-h-0 lg:flex-[0_0_248px] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-base-300 lg:bg-base-100 lg:px-4 lg:pb-[18px] lg:pt-7" aria-label="Main navigation">
-            <div className="grid flex-[0_0_auto] content-start gap-[30px]">
+        <aside className="hidden lg:sticky lg:top-16 lg:flex lg:h-[calc(100dvh-64px)] lg:min-h-0 lg:flex-[0_0_248px] lg:flex-col lg:justify-between lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-base-300 lg:bg-base-100 lg:px-4 lg:pb-4.5 lg:pt-7" aria-label="Main navigation">
+            <div className="grid flex-[0_0_auto] content-start gap-7.5">
                 {navigation.map((group) => (
                     <section className="grid gap-1" key={group.label}>
-                        <p className="mb-[5px] px-3 text-[.68rem] font-bold uppercase tracking-[.12em] text-[var(--text-muted)]">{group.label}</p>
+                        <p className="mb-1.25 px-3 text-[.68rem] font-bold uppercase tracking-[.12em] text-(--text-muted)">{group.label}</p>
                         {group.items.map(({ to, label, icon: Icon, end }) => (
                             <NavLink
                                 key={to}
                                 to={to}
                                 end={end}
-                                className={({ isActive }) => `group flex min-h-[42px] items-center gap-[11px] rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-[180ms] ${isActive ? 'is-active bg-[var(--brand-light)] font-semibold text-[var(--brand-primary)]' : 'font-medium text-[var(--text-secondary)] hover:bg-base-300 hover:text-base-content'}`}
+                                className={({ isActive }) => `group flex min-h-10.5 items-center gap-2.75 rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-180 ${isActive ? 'is-active bg-(--brand-light) font-semibold text-(--brand-primary)' : 'font-medium text-(--text-secondary) hover:bg-base-300 hover:text-base-content'}`}
                             >
-                                <Icon className="size-[17px] text-[var(--text-muted)] group-hover:text-[var(--brand-primary)] group-[.is-active]:text-[var(--brand-primary)]" aria-hidden="true" />
+                                <Icon className="size-4.25 text-(--text-muted) group-hover:text-(--brand-primary) group-[.is-active]:text-(--brand-primary)" aria-hidden="true" />
                                 <span>{label}</span>
                             </NavLink>
                         ))}
                     </section>
                 ))}
                 <section className="grid gap-1">
-                    <p className="mb-[5px] px-3 text-[.68rem] font-bold uppercase tracking-[.12em] text-[var(--text-muted)]">Applications</p>
+                    <p className="mb-1.25 px-3 text-[.68rem] font-bold uppercase tracking-[.12em] text-(--text-muted)">Applications</p>
                     <NavLink
                         to="/applications"
-                        className={({ isActive }) => `group flex min-h-[42px] items-center gap-[11px] rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-[180ms] ${isActive ? 'is-active bg-[var(--brand-light)] font-semibold text-[var(--brand-primary)]' : 'font-medium text-[var(--text-secondary)] hover:bg-base-300 hover:text-base-content'}`}
+                        className={({ isActive }) => `group flex min-h-10.5 items-center gap-2.75 rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-180 ${isActive ? 'is-active bg-(--brand-light) font-semibold text-(--brand-primary)' : 'font-medium text-(--text-secondary) hover:bg-base-300 hover:text-base-content'}`}
                     >
-                        <LuClipboardCheck className="size-[17px] text-[var(--text-muted)] group-hover:text-[var(--brand-primary)] group-[.is-active]:text-[var(--brand-primary)]" aria-hidden="true" />
+                        <LuClipboardCheck className="size-4.25 text-(--text-muted) group-hover:text-(--brand-primary) group-[.is-active]:text-(--brand-primary)" aria-hidden="true" />
                         <span>Application tracker</span>
                     </NavLink>
                     {can(user, 'job:create') && (
                         <NavLink
                             to="/jobs/create"
-                            className={({ isActive }) => `group flex min-h-[42px] items-center gap-[11px] rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-[180ms] ${isActive ? 'is-active bg-[var(--brand-light)] font-semibold text-[var(--brand-primary)]' : 'font-medium text-[var(--text-secondary)] hover:bg-base-300 hover:text-base-content'}`}
+                            className={({ isActive }) => `group flex min-h-10.5 items-center gap-2.75 rounded-[10px] px-3 text-[.86rem] no-underline transition-[color,background,transform] duration-180 ${isActive ? 'is-active bg-(--brand-light) font-semibold text-(--brand-primary)' : 'font-medium text-(--text-secondary) hover:bg-base-300 hover:text-base-content'}`}
                         >
-                            <LuBriefcaseBusiness className="size-[17px] text-[var(--text-muted)] group-hover:text-[var(--brand-primary)] group-[.is-active]:text-[var(--brand-primary)]" aria-hidden="true" />
+                            <LuBriefcaseBusiness className="size-4.25 text-(--text-muted) group-hover:text-(--brand-primary) group-[.is-active]:text-(--brand-primary)" aria-hidden="true" />
                             <span>Post a job</span>
                         </NavLink>
                     )}
                 </section>
             </div>
 
-            <Link to="/profile" className="mt-[5px] flex flex-[0_0_auto] items-center gap-[11px] rounded-[13px] border border-base-300 px-[10px] py-3 text-base-content no-underline transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-sm">
-                <span className="grid size-9 flex-[0_0_36px] place-items-center overflow-hidden rounded-full bg-gradient-to-br from-blue-400 to-blue-600 text-[.9rem] font-bold text-white" aria-hidden="true">
+            <Link to="/profile" className="mt-1.25 flex flex-[0_0_auto] items-center gap-2.75 rounded-[13px] border border-base-300 px-2.5 py-3 text-base-content no-underline transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-sm">
+                <span className="grid size-9 flex-[0_0_36px] place-items-center overflow-hidden rounded-full bg-linear-to-br from-blue-400 to-blue-600 text-[.9rem] font-bold text-white" aria-hidden="true">
                     {user?.profileImage && user.profileImage !== 'default-avatar.png' ? (
                         <img src={user.profileImage} alt="" />
                     ) : (
                         user?.name?.charAt(0).toUpperCase() || <LuUserRound />
                     )}
                 </span>
-                <span className="grid min-w-0 gap-[3px]">
+                <span className="grid min-w-0 gap-0.75">
                     <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[.8rem] font-semibold">{user?.name || 'Your profile'}</span>
-                    <small className="text-[.7rem] text-[var(--text-muted)]">Manage your account</small>
+                    <small className="text-[.7rem] text-(--text-muted)">Manage your account</small>
                 </span>
             </Link>
         </aside>

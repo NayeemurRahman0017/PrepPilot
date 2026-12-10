@@ -8,11 +8,9 @@ const lastLoginDateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
     hour12: true,
 });
 
-export const formatLastLogin = (value: string | number | Date): string => {
+export const formatLastLogin = (value) => {
     const parts = lastLoginDateTimeFormatter.formatToParts(new Date(value));
+    const datePart = (type) => parts.find((part) => part.type === type)?.value;
 
-    const datePart = (type: string): string | undefined =>
-        parts.find((part) => part.type === type)?.value;
-
-    return `${datePart('day')}/${datePart('month')}/${datePart('year')}, ${datePart('hour')}:${datePart('minute')}:${datePart('second')} ${datePart('dayPeriod')?.toUpperCase()}`;
+    return `${datePart('day')}/${datePart('month')}/${datePart('year')}, ${datePart('hour')}:${datePart('minute')}:${datePart('second')} ${datePart('dayPeriod').toUpperCase()}`;
 };

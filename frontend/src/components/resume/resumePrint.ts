@@ -1,18 +1,12 @@
-export const printResumePreview = (
-    targetRef: { current: HTMLElement | null },
-    title = 'Resume'
-): void => {
+export const printResumePreview = (targetRef, title = 'Resume') => {
     const resume = targetRef?.current?.querySelector('.resume-document');
-
     if (!resume) {
         alert('No resume preview to print');
         return;
     }
 
-    const printCopy = resume.cloneNode(true) as HTMLElement;
-
+    const printCopy = resume.cloneNode(true);
     printCopy.classList.add('resume-print-copy');
-
     const printStyles = document.createElement('style');
     const previousTitle = document.title;
 
@@ -46,7 +40,7 @@ export const printResumePreview = (
         }
     `;
 
-    const cleanup = (): void => {
+    const cleanup = () => {
         printCopy.remove();
         printStyles.remove();
         document.title = previousTitle;
@@ -56,7 +50,6 @@ export const printResumePreview = (
     document.title = title;
     document.head.appendChild(printStyles);
     document.body.appendChild(printCopy);
-
     window.addEventListener('afterprint', cleanup);
 
     try {

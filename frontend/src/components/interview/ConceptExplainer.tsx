@@ -7,31 +7,28 @@ interface ConceptExplainerProps {
     onClose: () => void;
 }
 
-const ConceptExplainer = ({
-    concept,
-    onClose,
-}: ConceptExplainerProps) => {
+const ConceptExplainer = ({ concept, onClose }: ConceptExplainerProps) => {
     const [explanation, setExplanation] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
     useEffect(() => {
-        fetchExplanation();
-    }, [concept]);
+        const fetchExplanation = async () => {
+            try {
+                setLoading(true);
+                const response = await aiService.explainConcept(concept);
+                setExplanation(response.data.data.explanation);
+                setError('');
+            } catch (err) {
+                console.error('Error explaining concept:', err);
+                setError('Failed to generate explanation');
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    const fetchExplanation = async () => {
-        try {
-            setLoading(true);
-            const response = await aiService.explainConcept(concept);
-            setExplanation(response.data.data.explanation);
-            setError('');
-        } catch (err) {
-            console.error('Error explaining concept:', err);
-            setError('Failed to generate explanation');
-        } finally {
-            setLoading(false);
-        }
-    };
+        void fetchExplanation();
+    }, [concept]);
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm">

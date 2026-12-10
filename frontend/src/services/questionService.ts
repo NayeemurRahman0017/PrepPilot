@@ -1,25 +1,21 @@
 import axiosInstance from './axios';
 
 export const questionService = {
-  getBySession: (sessionId: string | number) =>
-    axiosInstance.get(`/questions/session/${sessionId}`),
+    getBySession: (sessionId) =>
+        axiosInstance.get(`/questions/session/${sessionId}`),
 
-  create: (
-    sessionId: string | number,
-    data: Record<string, unknown>
-  ) => axiosInstance.post(`/questions/session/${sessionId}`, data),
+    create: (sessionId, data) =>
+        axiosInstance.post(`/questions/session/${sessionId}`, data),
 
-  update: (
-    id: string | number,
-    data: Record<string, unknown>
-  ) => axiosInstance.put(`/questions/${id}`, data),
+    update: (id, data) =>
+        axiosInstance.put(`/questions/${id}`, data),
 
-  delete: (id: string | number) =>
-    axiosInstance.delete(`/questions/${id}`),
+    delete: (id) =>
+        axiosInstance.delete(`/questions/${id}`),
 
-  getById: (id: string | number) =>
-    axiosInstance.get(`/questions/${id}`),
+    getById: (id) =>
+        axiosInstance.get(`/questions/${id}`),
 
-  explainConcept: (concept: string) =>
-    axiosInstance.post('/questions/explain', { concept }),
+    explainConcept: (concept) =>
+        axiosInstance.post('/questions/explain', { concept }),
 };

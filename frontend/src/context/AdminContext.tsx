@@ -1,52 +1,20 @@
-import {
-    createContext,
-    useState,
-    useContext,
-    useEffect,
-} from 'react';
-
+import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import axios from 'axios';
-
-import type {
-    AxiosInstance,
-    AxiosError,
-    InternalAxiosRequestConfig,
-} from 'axios';
-
-export interface AdminUser {
-    _id?: string;
-    id?: string;
-    name?: string;
-    email?: string;
-    role?: string;
-    [key: string]: unknown;
-}
-
-interface AdminCredentials {
-    email: string;
-    password: string;
-}
-
-interface AdminContextValue {
-    admin: AdminUser | null;
-    loading: boolean;
-    login: (
-        credentials: AdminCredentials
-    ) => Promise<
-        | { success: true }
-        | { success: false; error: string }
-    >;
-    logout: () => Promise<void>;
-    adminAxios: AxiosInstance;
-}
-
-interface AdminProviderProps {
-    children: ReactNode;
-}
+import adminAxios from '../services/adminAxios';
+import {
+    AdminContext,
+    type AdminContextValue,
+    type AdminCredentials,
+    type AdminUser,
+} from './adminContextStore';
 
 interface AdminAuthResponse {
     token: string;
+    admin: AdminUser;
+}
+
+interface AdminProfileResponse {
     admin: AdminUser;
 }
 
@@ -54,89 +22,20 @@ interface ApiErrorResponse {
     message?: string;
 }
 
-const AdminContext = createContext<AdminContextValue | null>(null);
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const useAdmin = (): AdminContextValue => {
-    const context = useContext(AdminContext);
-
-    if (!context) {
-        throw new Error('useAdmin must be used within AdminProvider');
-    }
-
-    return context;
-};
-
-const getAdminApiBaseUrl = (url?: string): string => {
-    if (!url) {
-        return '/api';
-    }
-
-    const normalizedUrl = url.replace(/\/+$/, '');
-
-    return normalizedUrl.replace(/\/api$/i, '') + '/api';
-};
-
-const adminAxios = axios.create({
-    baseURL: getAdminApiBaseUrl(import.meta.env.VITE_API_URL),
-    withCredentials: true,
-    headers: { 'Content-Type': 'application/json' },
-});
-
-adminAxios.interceptors.request.use(
-    (config: InternalAxiosRequestConfig) => {
-        const token = localStorage.getItem('adminToken');
-
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-
-        return config;
-    }
-);
-
-adminAxios.interceptors.response.use(
-    (response) => response,
-    (error: AxiosError) => {
-        if (error.response?.status === 401) {
-            localStorage.removeItem('adminToken');
-            localStorage.removeItem('adminUser');
-
-            if (
-                window.location.pathname.startsWith('/admin') &&
-                window.location.pathname !== '/admin/login'
-            ) {
-                window.location.href = '/admin/login';
-            }
-        }
-
-        return Promise.reject(error);
-    }
-);
+interface AdminProviderProps {
+    children: ReactNode;
+}
 
 export const AdminProvider = ({ children }: AdminProviderProps) => {
     const [admin, setAdmin] = useState<AdminUser | null>(() => {
         const storedAdmin = localStorage.getItem('adminUser');
-
-        if (!storedAdmin) {
-            return null;
-        }
-
-        try {
-            return JSON.parse(storedAdmin) as AdminUser;
-        } catch {
-            localStorage.removeItem('adminUser');
-            return null;
-        }
+        return storedAdmin ? JSON.parse(storedAdmin) as AdminUser : null;
     });
-    const [loading, setLoading] = useState(() => {
-        return Boolean(
-            localStorage.getItem('adminToken') &&
-            localStorage.getItem('adminUser')
-        );
-    });
+    const [loading, setLoading] = useState(
+        () => Boolean(localStorage.getItem('adminToken') && localStorage.getItem('adminUser'))
+    );
 
-    const logout = async (): Promise<void> => {
+    const logout = useCallback(async (): Promise<void> => {
         try {
             await adminAxios.post('/admin/auth/logout');
         } catch (error) {
@@ -146,26 +45,21 @@ export const AdminProvider = ({ children }: AdminProviderProps) => {
             localStorage.removeItem('adminUser');
             setAdmin(null);
         }
-    };
+    }, []);
 
-    const validateToken = async (): Promise<void> => {
+    const validateToken = useCallback(async (): Promise<void> => {
         try {
-            const response = await adminAxios.get<{ admin: AdminUser }>(
+            const response = await adminAxios.get<AdminProfileResponse>(
                 '/admin/auth/profile'
             );
-
             setAdmin(response.data.admin);
-
-            localStorage.setItem(
-                'adminUser',
-                JSON.stringify(response.data.admin)
-            );
+            localStorage.setItem('adminUser', JSON.stringify(response.data.admin));
         } catch {
             await logout();
         } finally {
             setLoading(false);
         }
-    };
+    }, [logout]);
 
     useEffect(() => {
         const token = localStorage.getItem('adminToken');
@@ -174,37 +68,39 @@ export const AdminProvider = ({ children }: AdminProviderProps) => {
         if (token && storedAdmin) {
             void Promise.resolve().then(validateToken);
         }
-    }, []);
+    }, [validateToken]);
 
-    const login: AdminContextValue['login'] = async (credentials) => {
+    const login = async (credentials: AdminCredentials) => {
         try {
             const response = await adminAxios.post<AdminAuthResponse>(
                 '/admin/auth/login',
                 credentials
             );
-
-            const { token, admin } = response.data;
+            const { token, admin: loggedInAdmin } = response.data;
 
             localStorage.setItem('adminToken', token);
-            localStorage.setItem('adminUser', JSON.stringify(admin));
+            localStorage.setItem('adminUser', JSON.stringify(loggedInAdmin));
+            setAdmin(loggedInAdmin);
 
-            setAdmin(admin);
+            return { success: true as const };
+        } catch (error: unknown) {
+            const message = axios.isAxiosError<ApiErrorResponse>(error)
+                ? error.response?.data?.message || 'Login failed'
+                : 'Login failed';
 
-            return { success: true };
-        } catch (error) {
-            const axiosError = error as AxiosError<ApiErrorResponse>;
-
-            return {
-                success: false,
-                error: axiosError.response?.data?.message || 'Login failed',
-            };
+            return { success: false as const, error: message };
         }
     };
 
+    const value: AdminContextValue = {
+        admin,
+        loading,
+        login,
+        logout,
+    };
+
     return (
-        <AdminContext.Provider
-            value={{ admin, loading, login, logout, adminAxios }}
-        >
+        <AdminContext.Provider value={value}>
             {children}
         </AdminContext.Provider>
     );

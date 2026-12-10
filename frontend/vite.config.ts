@@ -10,12 +10,9 @@ export default defineConfig(({ mode }) => {
     define: {
       'import.meta.env.BACKEND_URL': JSON.stringify(env.BACKEND_URL || ''),
     },
-
     plugins: [react(), tailwindcss()],
-
     server: {
       port: 5173,
-
       proxy: {
         '/api': {
           target: 'http://localhost:5000',

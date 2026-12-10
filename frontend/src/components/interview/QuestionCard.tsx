@@ -1,29 +1,13 @@
 import { useState } from 'react';
 import { IoMdPin } from 'react-icons/io';
 import { MdDeleteOutline } from 'react-icons/md';
-import { FaBookmark, FaRegBookmark } from 'react-icons/fa6';
+import { FaBookmark, FaRegBookmark } from "react-icons/fa6";
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
-interface InterviewQuestion {
-    _id: string;
-    questionText: string;
-    difficulty: string;
-    questionType: string;
-    isPinned: boolean;
-    answer?: string;
-    conceptExplanation?: string;
-}
 
-interface QuestionCardProps {
-    question: InterviewQuestion;
-    onDelete: (id: string) => void;
-    onPin: (id: string) => void;
-    onExplainConcept: (concept: string) => void;
-}
-
-const formatAnswerMarkdown = (answer?: string): string => {
+const formatAnswerMarkdown = (answer) => {
     const markdown = String(answer || '').trim();
 
     if (!markdown || markdown.includes('```')) return markdown;
@@ -35,9 +19,6 @@ const formatAnswerMarkdown = (answer?: string): string => {
     if (!codeMarker) return markdown;
 
     const codeStart = codeMarker.index;
-
-    if (codeStart === undefined) return markdown;
-
     const language = codeMarker[1].toLowerCase();
     const explanation = markdown.slice(0, codeStart).trimEnd();
     const code = markdown.slice(codeStart + codeMarker[0].length).trim();
@@ -49,11 +30,11 @@ const QuestionCard = ({
     question,
     onDelete,
     onPin,
-    onExplainConcept,
-}: QuestionCardProps) => {
+    onExplainConcept
+}) => {
     const [showSuggestedAnswer, setShowSuggestedAnswer] = useState(false);
 
-    const getDifficultyColor = (difficulty: string) => {
+    const getDifficultyColor = (difficulty) => {
         switch (difficulty) {
             case 'easy': return 'bg-green-100 text-green-800 dark:bg-green-500/10 dark:text-green-300';
             case 'medium': return 'bg-yellow-100 text-yellow-800 dark:bg-amber-500/10 dark:text-amber-300';
@@ -62,7 +43,7 @@ const QuestionCard = ({
         }
     };
 
-    const getTypeColor = (type: string) => {
+    const getTypeColor = (type) => {
         switch (type) {
             case 'technical': return 'bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-300';
             case 'behavioral': return 'bg-purple-100 text-purple-800 dark:bg-purple-500/10 dark:text-purple-300';
@@ -109,7 +90,7 @@ const QuestionCard = ({
                                     <p className="not-prose mb-2 text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">AI suggested answer</p>
                                     <ReactMarkdown
                                         components={{
-                                            code({ inline, className, children, ...props }: any) {
+                                            code({ inline, className, children, ...props }) {
                                                 const language = /language-(\w+)/.exec(className || '')?.[1] || 'text';
 
                                                 if (!inline) {
@@ -156,12 +137,12 @@ const QuestionCard = ({
 
                 <div className="flex shrink-0 gap-1">
                     <button
-                        type="button"
+                    type="button"
                         onClick={() => onPin(question._id)}
-                        aria-label={question.isPinned ? 'Unpin question' : 'Pin question'}
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${question.isPinned
-                            ? 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20'
-                            : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+                    aria-label={question.isPinned ? 'Unpin question' : 'Pin question'}
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${question.isPinned
+                        ? 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20'
+                        : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                             }`}
                         title={question.isPinned ? 'Unpin' : 'Pin'}
                     >
@@ -189,7 +170,7 @@ const QuestionCard = ({
                 {question.conceptExplanation && (
                     <div>
                         <button
-                            onClick={() => onExplainConcept(question.conceptExplanation!)}
+                            onClick={() => onExplainConcept(question.conceptExplanation)}
                             className="rounded-md text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
                         >
                             📚 Explain Concept

@@ -1,7 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LuShieldCheck } from 'react-icons/lu';
-import { useAdmin } from '../../context/AdminContext';
+import { useAdminContext } from '../../context/AdminContext';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ThemeToggle from '../../components/ui/ThemeToggle';
 
@@ -21,7 +21,7 @@ const AdminLogin = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    const { login, admin } = useAdmin();
+    const { login, admin } = useAdminContext();
     const navigate = useNavigate();
 
     useEffect(() => {

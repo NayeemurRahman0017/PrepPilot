@@ -1,33 +1,5 @@
 import LoadingSpinner from '../common/LoadingSpinner';
 
-interface Resume {
-    _id: string;
-    title: string;
-    version: number;
-    atsScore?: number;
-    content?: string;
-}
-
-interface ResumeSummary {
-    yearsOfExperience?: number;
-    skills?: string[];
-    targetRole?: string;
-}
-
-interface ResumeSelectorProps {
-    resumes: Resume[];
-    selectedResumeId: string;
-    onSelectResume: (id: string) => void;
-    onGenerate: () => void;
-    onClose: () => void;
-    loading: boolean;
-    jobRole: string;
-    setJobRole: (value: string) => void;
-    jobDescription: string;
-    setJobDescription: (value: string) => void;
-    resumeSummary?: ResumeSummary | null;
-}
-
 const ResumeSelector = ({
     resumes,
     selectedResumeId,
@@ -40,10 +12,8 @@ const ResumeSelector = ({
     jobDescription,
     setJobDescription,
     resumeSummary,
-}: ResumeSelectorProps) => {
-    const selectedResume = resumes.find(
-        (r) => r._id === selectedResumeId
-    );
+}) => {
+    const selectedResume = resumes.find(r => r._id === selectedResumeId);
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -76,8 +46,8 @@ const ResumeSelector = ({
                                         key={resume._id}
                                         onClick={() => onSelectResume(resume._id)}
                                         className={`w-full rounded-lg border-2 p-3 text-left transition-colors ${selectedResumeId === resume._id
-                                            ? 'border-primary bg-primary/10 ring-1 ring-primary/40'
-                                            : 'border-base-300 bg-base-200 hover:border-primary/50 hover:bg-base-300'
+                                                ? 'border-primary bg-primary/10 ring-1 ring-primary/40'
+                                                : 'border-base-300 bg-base-200 hover:border-primary/50 hover:bg-base-300'
                                             }`}
                                         aria-pressed={selectedResumeId === resume._id}
                                     >

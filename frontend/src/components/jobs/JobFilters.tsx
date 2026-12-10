@@ -1,41 +1,8 @@
 import { FaFilter, FaTimes } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import type { MouseEvent } from 'react';
 
-interface JobFiltersState {
-    location: string;
-    country: string;
-    employmentTypes: string;
-    experienceLevel?: string;
-    datePosted: string;
-    remoteJobsOnly: boolean;
-    minMatch: number;
-    [key: string]: string | number | boolean | undefined;
-}
-
-interface JobFiltersProps {
-    filters: JobFiltersState;
-    onChange: (filters: JobFiltersState) => void;
-    onReset: () => void;
-    isOpen: boolean;
-    onToggle: () => void;
-    hasAdvancedFilters: boolean;
-    hasResume: boolean;
-}
-
-const JobFilters = ({
-    filters,
-    onChange,
-    onReset,
-    isOpen,
-    onToggle,
-    hasAdvancedFilters,
-    hasResume,
-}: JobFiltersProps) => {
-    const handleChange = (
-        key: string,
-        value: string | number | boolean,
-    ) => {
+const JobFilters = ({ filters, onChange, onReset, isOpen, onToggle, hasAdvancedFilters, hasResume }) => {
+    const handleChange = (key, value) => {
         onChange({ ...filters, [key]: value });
     };
 
@@ -45,7 +12,6 @@ const JobFilters = ({
                 <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                     Location
                 </label>
-
                 <input
                     aria-label="Location"
                     type="text"
@@ -60,7 +26,6 @@ const JobFilters = ({
                 <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                     Country
                 </label>
-
                 <select
                     aria-label="Country"
                     value={filters.country}
@@ -81,7 +46,6 @@ const JobFilters = ({
                 <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                     Employment type
                 </label>
-
                 <select
                     aria-label="Employment type"
                     value={filters.employmentTypes}
@@ -102,7 +66,6 @@ const JobFilters = ({
                         <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                             Experience level
                         </label>
-
                         <select
                             aria-label="Experience level"
                             value={filters.experienceLevel || ''}
@@ -121,7 +84,6 @@ const JobFilters = ({
                         <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                             Date posted
                         </label>
-
                         <select
                             aria-label="Date posted"
                             value={filters.datePosted}
@@ -144,21 +106,15 @@ const JobFilters = ({
                                 onChange={(e) => handleChange('remoteJobsOnly', e.target.checked)}
                                 className="checkbox checkbox-primary checkbox-sm"
                             />
-
-                            <span className="text-xs font-medium text-slate-700">
-                                Remote only
-                            </span>
+                            <span className="text-xs font-medium text-slate-700">Remote only</span>
                         </label>
                     </div>
 
                     <div>
                         <label className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-700">
                             <span>Minimum match score</span>
-                            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-blue-700">
-                                {filters.minMatch || 0}%
-                            </span>
+                            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-blue-700">{filters.minMatch || 0}%</span>
                         </label>
-
                         <input
                             aria-label="Minimum match score"
                             type="range"
@@ -169,28 +125,14 @@ const JobFilters = ({
                             onChange={(e) => handleChange('minMatch', parseInt(e.target.value))}
                             className="range range-primary range-sm"
                         />
-
-                        {!hasResume && (
-                            <p className="mt-1 text-xs text-slate-500">
-                                Select a resume to filter by match score.
-                            </p>
-                        )}
+                        {!hasResume && <p className="mt-1 text-xs text-slate-500">Select a resume to filter by match score.</p>}
                     </div>
                 </>
             ) : (
                 <div className="rounded-xl border border-amber-100 bg-amber-50 p-3">
-                    <p className="text-xs font-semibold text-amber-900">
-                        Advanced filters are Premium
-                    </p>
-
-                    <p className="mt-1 text-xs leading-5 text-amber-800">
-                        Filter by experience, posting date, remote status, and match score.
-                    </p>
-
-                    <Link
-                        to="/pricing"
-                        className="mt-2 inline-block text-xs font-semibold text-blue-700 hover:underline"
-                    >
+                    <p className="text-xs font-semibold text-amber-900">Advanced filters are Premium</p>
+                    <p className="mt-1 text-xs leading-5 text-amber-800">Filter by experience, posting date, remote status, and match score.</p>
+                    <Link to="/pricing" className="mt-2 inline-block text-xs font-semibold text-blue-700 hover:underline">
                         Explore Premium
                     </Link>
                 </div>
@@ -222,14 +164,9 @@ const JobFilters = ({
             {/* Desktop sidebar */}
             <div className="sticky top-20 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:block">
                 <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h3 className="text-sm font-semibold text-slate-900">
-                        Filters
-                    </h3>
-                    <span className="text-xs text-slate-500">
-                        Refine results
-                    </span>
+                    <h3 className="text-sm font-semibold text-slate-900">Filters</h3>
+                    <span className="text-xs text-slate-500">Refine results</span>
                 </div>
-
                 {content}
             </div>
 
@@ -237,42 +174,31 @@ const JobFilters = ({
             {isOpen && (
                 <div
                     className="fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-sm lg:hidden"
-                    onClick={onToggle}
-                >
+                    onClick={onToggle}>
+
                     <div
                         id="job-filter-drawer"
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="job-filter-title"
                         className="h-full w-[min(88vw,360px)] overflow-y-auto border-r border-slate-200 bg-white p-5 shadow-xl"
-                        onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()}
-                    >
+                        onClick={(e) => e.stopPropagation()}>
                         <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
                             <div>
-                                <h3
-                                    id="job-filter-title"
-                                    className="font-semibold text-slate-950"
-                                >
-                                    Filter jobs
-                                </h3>
-
-                                <p className="mt-1 text-xs text-slate-500">
-                                    Narrow down your search
-                                </p>
+                                <h3 id="job-filter-title" className="font-semibold text-slate-950">Filter jobs</h3>
+                                <p className="mt-1 text-xs text-slate-500">Narrow down your search</p>
                             </div>
-
                             <button
                                 type="button"
                                 onClick={onToggle}
                                 aria-label="Close filters"
-                                className="btn btn-ghost btn-sm"
-                            >
+                                className="btn btn-ghost btn-sm">
                                 <FaTimes aria-hidden="true" />
                             </button>
                         </div>
-
                         {content}
                     </div>
+
                 </div>
             )}
         </>

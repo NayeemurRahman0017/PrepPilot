@@ -1,50 +1,27 @@
 import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
 import LoadingSpinner from '../common/LoadingSpinner';
 
-interface SessionFormData {
-    title: string;
-    jobRole: string;
-    jobDescription: string;
-    company: string;
-    experience: string;
-}
-
-interface SessionFormProps {
-    onSubmit: (formData: SessionFormData) => void;
-    onClose: () => void;
-    loading: boolean;
-}
-
-const SessionForm = ({
-    onSubmit,
-    onClose,
-    loading,
-}: SessionFormProps) => {
-    const [formData, setFormData] = useState<SessionFormData>({
+const SessionForm = ({ onSubmit, onClose, loading }) => {
+    const [formData, setFormData] = useState({
         title: '',
         jobRole: '',
         jobDescription: '',
         company: '',
         experience: '',
     });
-
     const [error, setError] = useState('');
 
-    const handleChange = (
-        e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-    ) => {
+    const handleChange = (e) => {
         setFormData({
             ...formData,
             [e.target.name]: e.target.value,
         });
     };
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
 
         const { title, jobRole, jobDescription } = formData;
-
         if (!title || !jobRole || !jobDescription) {
             setError('Please fill in all required fields');
             return;

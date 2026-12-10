@@ -8,66 +8,7 @@ const sections = {
     additional: 'ADDITIONAL INFORMATION',
 };
 
-export interface PersonalDetails {
-    name: string;
-    email: string;
-    phone: string;
-    location: string;
-    linkedin: string;
-    website: string;
-}
-
-export interface EducationEntry {
-    institution: string;
-    degree: string;
-    field: string;
-    location: string;
-    startDate: string;
-    endDate: string;
-    details: string;
-}
-
-export interface ExperienceEntry {
-    title: string;
-    employer: string;
-    location: string;
-    startDate: string;
-    endDate: string;
-    description: string;
-}
-
-export interface ProjectEntry {
-    name: string;
-    role: string;
-    link: string;
-    description: string;
-}
-
-export interface AdditionalEntry {
-    type: string;
-    name: string;
-    issuer: string;
-    date: string;
-    details: string;
-}
-
-export interface ResumeFormData {
-    personal: PersonalDetails;
-    summary: string;
-    education: EducationEntry[];
-    experience: ExperienceEntry[];
-    skills: string[];
-    projects: ProjectEntry[];
-    additional: AdditionalEntry[];
-    unmappedContent: string;
-}
-
-type FieldDefinition = [string, string];
-
-const createEmptyEntry = <T extends object>(): T =>
-    ({} as T);
-
-export const createEmptyResumeForm = (): ResumeFormData => ({
+export const createEmptyResumeForm = () => ({
     personal: {
         name: '',
         email: '',
@@ -85,68 +26,41 @@ export const createEmptyResumeForm = (): ResumeFormData => ({
     unmappedContent: '',
 });
 
-export const requiredPersonalFields = ['name', 'email'] as const;
+export const requiredPersonalFields = ['name', 'email'];
 
-export const hasRequiredPersonalDetails = (
-    personal: PersonalDetails
-): boolean =>
-    requiredPersonalFields.every((field) =>
-        String(personal[field] || '').trim()
-    );
+export const hasRequiredPersonalDetails = (personal) =>
+    requiredPersonalFields.every((field) => String(personal[field] || '').trim());
 
-const escapeMarkdown = (value: unknown): string =>
-    String(value || '').replace(
-        /([\\`*_{}\x5B\]()#+.!|>])/g,
-        '\\$1'
-    );
+const escapeMarkdown = (value) =>
+    String(value || '').replace(/([\\`*_{}\x5B\]()#+.!|>])/g, '\\$1');
 
-const unescapeMarkdown = (value: unknown): string =>
-    String(value || '').replace(
-        /\\([\\`*_{}\x5B\]()#+.!|>])/g,
-        '$1'
-    );
+const unescapeMarkdown = (value) =>
+    String(value || '').replace(/\\([\\`*_{}\x5B\]()#+.!|>])/g, '$1');
 
-const formatFields = (
-    fields: [string, unknown][]
-): string =>
+const formatFields = (fields) =>
     fields
         .filter(([, value]) => String(value || '').trim())
         .map(([label, value]) => `**${label}:** ${escapeMarkdown(value)}`)
         .join('\n');
 
-const formatEntries = <T extends object>(
-    entries: T[],
-    heading: string,
-    fields: FieldDefinition[],
-    sectionName: string
-): string => {
+const formatEntries = (entries, heading, fields, sectionName) => {
     const populatedEntries = entries.filter((entry) =>
-        fields.some(([, key]) =>
-            String((entry as Record<string, unknown>)[key] || '').trim()
-        )
+        fields.some(([, key]) => String(entry[key] || '').trim())
     );
 
     if (populatedEntries.length === 0) return '';
 
     return `## ${sectionName}\n\n${populatedEntries
         .map((entry, index) => {
-            const record = entry as Record<string, unknown>;
-
-            const body = formatFields(
-                fields.map(([label, key]) => [label, record[key]])
-            );
-
+            const body = formatFields(fields.map(([label, key]) => [label, entry[key]]));
             return `### ${heading} ${index + 1}\n${body}`;
         })
         .join('\n\n')}`;
 };
 
-export const serializeResumeForm = (
-    form: ResumeFormData
-): string => {
-    const output: string[] = [];
-
-    const personalFields: [string, unknown][] = [
+export const serializeResumeForm = (form) => {
+    const output = [];
+    const personalFields = [
         ['Name', form.personal.name],
         ['Email', form.personal.email],
         ['Phone', form.personal.phone],
@@ -154,7 +68,6 @@ export const serializeResumeForm = (
         ['LinkedIn', form.personal.linkedin],
         ['Website', form.personal.website],
     ];
-
     const personalContent = formatFields(personalFields);
 
     if (personalContent) {
@@ -183,7 +96,6 @@ export const serializeResumeForm = (
             sections.education
         )
     );
-
     output.push(
         formatEntries(
             form.experience,
@@ -201,7 +113,6 @@ export const serializeResumeForm = (
     );
 
     const skills = form.skills.map((skill) => skill.trim()).filter(Boolean);
-
     if (skills.length > 0) {
         output.push(
             `## ${sections.skills}\n\n${skills
@@ -223,7 +134,6 @@ export const serializeResumeForm = (
             sections.projects
         )
     );
-
     output.push(
         formatEntries(
             form.additional,
@@ -241,12 +151,11 @@ export const serializeResumeForm = (
 
     const serialized = output.filter(Boolean).join('\n\n');
     const unmappedContent = String(form.unmappedContent || '').trim();
-
     return [serialized, unmappedContent].filter(Boolean).join('\n\n');
 };
 
-const parseFields = (text: string): Record<string, string> => {
-    const result: Record<string, string> = {};
+const parseFields = (text) => {
+    const result = {};
     let activeField = '';
 
     text.split('\n').forEach((line) => {
@@ -256,42 +165,30 @@ const parseFields = (text: string): Record<string, string> => {
             activeField = match[1];
             result[activeField] = unescapeMarkdown(match[2].trim());
         } else if (activeField) {
-            result[activeField] += `${
-                result[activeField] || line.trim() ? '\n' : ''
-            }${unescapeMarkdown(line)}`;
+            result[activeField] += `${result[activeField] || line.trim() ? '\n' : ''}${unescapeMarkdown(line)}`;
         }
     });
 
     return result;
 };
 
-const toEntry = <T extends object>(
-    text: string,
-    fields: FieldDefinition[]
-): T => {
+const toEntry = (text, fields) => {
     const parsed = parseFields(text);
-
     return Object.fromEntries(
         fields.map(([label, key]) => [key, parsed[label] || ''])
-    ) as T;
+    );
 };
 
-const parseEntries = <T extends object>(
-    text: string,
-    fields: FieldDefinition[]
-): T[] =>
+const parseEntries = (text, fields) =>
     text
         .split(/^### .+$/m)
         .slice(1)
-        .map((entry) => toEntry<T>(entry, fields))
+        .map((entry) => toEntry(entry, fields))
         .filter((entry) => Object.values(entry).some(Boolean));
 
-export const parseResumeContent = (
-    content: string
-): ResumeFormData => {
+export const parseResumeContent = (content) => {
     const form = createEmptyResumeForm();
     const rawContent = typeof content === 'string' ? content : '';
-
     const matches = [...rawContent.matchAll(/^## (.+)$/gm)];
 
     if (matches.length === 0) {
@@ -299,42 +196,27 @@ export const parseResumeContent = (
         return form;
     }
 
-    const parsedSections = new Map<string, string>(
+    const parsedSections = new Map(
         matches.map((match, index) => [
             match[1].trim().toUpperCase(),
             rawContent
-                .slice(
-                    match.index! + match[0].length,
-                    matches[index + 1]?.index ?? rawContent.length
-                )
+                .slice(match.index + match[0].length, matches[index + 1]?.index ?? rawContent.length)
                 .trim(),
         ])
     );
-
     const recognizedSections = new Set(Object.values(sections));
-
     form.unmappedContent = matches
         .map((match, index) => {
             const heading = match[1].trim().toUpperCase();
-
-            if (recognizedSections.has(heading as typeof sections[keyof typeof sections])) {
-                return '';
-            }
-
+            if (recognizedSections.has(heading)) return '';
             return rawContent
-                .slice(
-                    match.index!,
-                    matches[index + 1]?.index ?? rawContent.length
-                )
+                .slice(match.index, matches[index + 1]?.index ?? rawContent.length)
                 .trim();
         })
         .filter(Boolean)
         .join('\n\n');
 
-    const personal = parseFields(
-        parsedSections.get(sections.personal) || ''
-    );
-
+    const personal = parseFields(parsedSections.get(sections.personal) || '');
     form.personal = {
         name: personal.Name || '',
         email: personal.Email || '',
@@ -343,63 +225,41 @@ export const parseResumeContent = (
         linkedin: personal.LinkedIn || '',
         website: personal.Website || '',
     };
-
-    form.summary = unescapeMarkdown(
-        parsedSections.get(sections.summary) || ''
-    );
-
-    form.education = parseEntries<EducationEntry>(
-        parsedSections.get(sections.education) || '',
-        [
-            ['Institution', 'institution'],
-            ['Degree', 'degree'],
-            ['Field of study', 'field'],
-            ['Location', 'location'],
-            ['Start date', 'startDate'],
-            ['End date', 'endDate'],
-            ['Details', 'details'],
-        ]
-    );
-
-    form.experience = parseEntries<ExperienceEntry>(
-        parsedSections.get(sections.experience) || '',
-        [
-            ['Job title', 'title'],
-            ['Employer', 'employer'],
-            ['Location', 'location'],
-            ['Start date', 'startDate'],
-            ['End date', 'endDate'],
-            ['Responsibilities and achievements', 'description'],
-        ]
-    );
-
+    form.summary = unescapeMarkdown(parsedSections.get(sections.summary) || '');
+    form.education = parseEntries(parsedSections.get(sections.education) || '', [
+        ['Institution', 'institution'],
+        ['Degree', 'degree'],
+        ['Field of study', 'field'],
+        ['Location', 'location'],
+        ['Start date', 'startDate'],
+        ['End date', 'endDate'],
+        ['Details', 'details'],
+    ]);
+    form.experience = parseEntries(parsedSections.get(sections.experience) || '', [
+        ['Job title', 'title'],
+        ['Employer', 'employer'],
+        ['Location', 'location'],
+        ['Start date', 'startDate'],
+        ['End date', 'endDate'],
+        ['Responsibilities and achievements', 'description'],
+    ]);
     form.skills = (parsedSections.get(sections.skills) || '')
         .split('\n')
-        .map((line) =>
-            unescapeMarkdown(line.replace(/^\s*[-*]\s*/, '').trim())
-        )
+        .map((line) => unescapeMarkdown(line.replace(/^\s*[-*]\s*/, '').trim()))
         .filter(Boolean);
-
-    form.projects = parseEntries<ProjectEntry>(
-        parsedSections.get(sections.projects) || '',
-        [
-            ['Name', 'name'],
-            ['Role', 'role'],
-            ['Link', 'link'],
-            ['Description', 'description'],
-        ]
-    );
-
-    form.additional = parseEntries<AdditionalEntry>(
-        parsedSections.get(sections.additional) || '',
-        [
-            ['Type', 'type'],
-            ['Name', 'name'],
-            ['Issuer or organization', 'issuer'],
-            ['Date', 'date'],
-            ['Details', 'details'],
-        ]
-    );
+    form.projects = parseEntries(parsedSections.get(sections.projects) || '', [
+        ['Name', 'name'],
+        ['Role', 'role'],
+        ['Link', 'link'],
+        ['Description', 'description'],
+    ]);
+    form.additional = parseEntries(parsedSections.get(sections.additional) || '', [
+        ['Type', 'type'],
+        ['Name', 'name'],
+        ['Issuer or organization', 'issuer'],
+        ['Date', 'date'],
+        ['Details', 'details'],
+    ]);
 
     return form;
 };

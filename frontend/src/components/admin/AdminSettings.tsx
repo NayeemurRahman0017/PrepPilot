@@ -2,9 +2,8 @@ import { useState, type FormEvent } from 'react';
 import axios from 'axios';
 import { LuKeyRound, LuShieldCheck } from 'react-icons/lu';
 
-import { adminAxios, useAdmin } from '../../context/AdminContext';
+import { adminAxios } from '../../context/AdminContext';
 import ErrorMessage from '../../components/common/ErrorMessage';
-import { formatLastLogin } from '../../utils/dateFormatting';
 import { validateStrongPassword } from '../../utils/passwordValidation';
 
 interface PasswordForm {
@@ -22,8 +21,6 @@ interface ApiErrorResponse {
 }
 
 const AdminSettings = () => {
-    const { admin } = useAdmin();
-
     const [passwords, setPasswords] = useState<PasswordForm>({
         currentPassword: '',
         newPassword: '',
@@ -137,7 +134,7 @@ const AdminSettings = () => {
                             </dt>
 
                             <dd className="mt-1 text-sm font-medium text-slate-800">
-                                {admin?.name || '—'}
+                                —
                             </dd>
                         </div>
 
@@ -147,7 +144,7 @@ const AdminSettings = () => {
                             </dt>
 
                             <dd className="mt-1 break-all text-sm font-medium text-slate-800">
-                                {admin?.email || '—'}
+                                —
                             </dd>
                         </div>
 
@@ -157,7 +154,7 @@ const AdminSettings = () => {
                             </dt>
 
                             <dd className="mt-1 text-sm font-medium text-slate-800">
-                                {admin?.role || 'Administrator'}
+                                Administrator
                             </dd>
                         </div>
 
@@ -167,9 +164,7 @@ const AdminSettings = () => {
                             </dt>
 
                             <dd className="mt-1 text-sm font-medium text-slate-800">
-                                {admin?.lastLogin
-                                    ? formatLastLogin(admin.lastLogin)
-                                    : '—'}
+                                —
                             </dd>
                         </div>
                     </dl>

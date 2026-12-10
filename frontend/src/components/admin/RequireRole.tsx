@@ -1,40 +1,24 @@
-import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { useAdmin } from '../../context/AdminContext';
+import type { ReactNode } from 'react';
+import { useAuth } from '../../context/useAuth';
+import { useAdmin } from '../../context/useAdmin';
 
-interface RequireRoleProps {
-    roles?: string[];
-    permission?: string;
-    children: ReactNode;
-}
-
-const RequireRole = ({
-    roles = [],
-    permission,
-    children,
-}: RequireRoleProps) => {
+const RequireRole = ({ roles = [], permission, children }: { roles?: string[]; permission?: string; children: ReactNode }) => {
     const { user, loading: authLoading } = useAuth();
     const { admin, loading: adminLoading } = useAdmin();
     const actor = admin || user;
 
-    if (authLoading || adminLoading) {
-        return <div className="p-8 text-center">Loading...</div>;
-    }
-
-    if (!actor) {
-        return <Navigate to="/admin/login" replace />;
-    }
+    if (authLoading || adminLoading) return <div className="p-8 text-center">Loading...</div>;
+    if (!actor) return <Navigate to="/admin/login" replace />;
 
     if (
-        admin?.role === 'Admin' ||
-        admin?.role === 'superadmin' ||
+        ['Admin', 'superadmin'].includes(admin?.role) ||
         user?.role === 'superadmin'
     ) {
         return children;
     }
 
-    if (roles.length > 0 && (!actor.role || !roles.includes(actor.role))) {
+    if (roles.length > 0 && !roles.includes(actor.role)) {
         return (
             <div className="p-8 text-center">
                 <h2 className="text-2xl font-bold text-red-600 mb-2">
@@ -47,11 +31,7 @@ const RequireRole = ({
         );
     }
 
-    if (
-        permission &&
-        (!Array.isArray(actor.permissions) ||
-            !actor.permissions.includes(permission))
-    ) {
+    if (permission && !actor.permissions?.includes(permission)) {
         return (
             <div className="p-8 text-center">
                 <h2 className="text-2xl font-bold text-red-600 mb-2">

@@ -1,26 +1,6 @@
 import { LuMessageSquareText, LuTrash2 } from 'react-icons/lu';
 
-interface InterviewSession {
-    _id: string;
-    title: string;
-    jobRole: string;
-    status: string;
-    createdAt: string;
-}
-
-interface SessionListProps {
-    sessions: InterviewSession[];
-    selectedSession: InterviewSession | null;
-    onSelectSession: (session: InterviewSession) => void;
-    onDeleteSession: (id: string) => void;
-}
-
-const SessionList = ({
-    sessions,
-    selectedSession,
-    onSelectSession,
-    onDeleteSession,
-}: SessionListProps) => {
+const SessionList = ({ sessions, selectedSession, onSelectSession, onDeleteSession }) => {
     return (
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-900">
             <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LuShieldCheck } from 'react-icons/lu';
-import { useAdmin } from '../../context/AdminContext';
+import { useAdmin } from '../context/AdminContext';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ThemeToggle from '../../components/ui/ThemeToggle';
 
