@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
-import { FaDiscord, FaFacebook, FaGithub, FaLinkedin, FaReddit, FaTwitter } from 'react-icons/fa6';
+import {
+    FaDiscord,
+    FaFacebook,
+    FaGithub,
+    FaLinkedin,
+    FaReddit,
+    FaTwitter,
+} from 'react-icons/fa6';
 import { LuBriefcase } from 'react-icons/lu';
 
 const socials = [
@@ -56,11 +63,17 @@ const Footer = () => {
                             <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-md group-hover:shadow-blue-500/40 transition-shadow">
                                 <LuBriefcase className="w-4 h-4 text-white" />
                             </div>
+
                             <span className="text-lg font-bold tracking-tight">CareerAI</span>
                         </Link>
-                        <p className="text-sm leading-relaxed mb-5 max-w-xs" style={{ color: 'var(--text-secondary)' }}>
+
+                        <p
+                            className="text-sm leading-relaxed mb-5 max-w-xs"
+                            style={{ color: 'var(--text-secondary)' }}
+                        >
                             AI-powered career preparation platform helping professionals land their dream jobs faster.
                         </p>
+
                         <div className="flex gap-3">
                             {socials.map(({ icon: Icon, href, label }) => (
                                 <a
@@ -83,10 +96,13 @@ const Footer = () => {
                     {/* Link columns */}
                     {footerLinks.map(({ heading, links }) => (
                         <div key={heading}>
-                            <h4 className="text-xs font-bold uppercase tracking-[0.14em] mb-4"
-                                style={{ color: 'var(--text-muted)' }}>
+                            <h4
+                                className="text-xs font-bold uppercase tracking-[0.14em] mb-4"
+                                style={{ color: 'var(--text-muted)' }}
+                            >
                                 {heading}
                             </h4>
+
                             <ul className="space-y-3">
                                 {links.map(({ label, to }) => (
                                     <li key={label}>

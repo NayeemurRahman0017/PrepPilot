@@ -43,10 +43,7 @@ const PageSkeleton = () => (
 
                     <div className="grid gap-3">
                         {contentRows.slice(0, 2).map((slot) => (
-                            <SkeletonBlock
-                                className="h-3 w-full even:w-[82%]"
-                                key={slot}
-                            />
+                            <SkeletonBlock className="h-3 w-full even:w-[82%]" key={slot} />
                         ))}
                     </div>
                 </section>
@@ -56,10 +53,7 @@ const PageSkeleton = () => (
 
                     <div className="grid gap-3">
                         {contentRows.map((slot) => (
-                            <SkeletonBlock
-                                className="h-3 w-full even:w-[82%]"
-                                key={slot}
-                            />
+                            <SkeletonBlock className="h-3 w-full even:w-[82%]" key={slot} />
                         ))}
                     </div>
                 </section>

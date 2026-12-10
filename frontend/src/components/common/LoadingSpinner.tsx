@@ -1,9 +1,9 @@
 import PageSkeleton from './PageSkeleton';
 
-type LoadingSpinnerSize = 'sm' | 'md' | 'lg';
+type SpinnerSize = 'sm' | 'md' | 'lg';
 
 interface LoadingSpinnerProps {
-    size?: LoadingSpinnerSize;
+    size?: SpinnerSize;
     fullScreen?: boolean;
 }
 
@@ -11,7 +11,7 @@ const LoadingSpinner = ({
     size = 'md',
     fullScreen = false,
 }: LoadingSpinnerProps) => {
-    const sizeClasses: Record<LoadingSpinnerSize, string> = {
+    const sizeClasses: Record<SpinnerSize, string> = {
         sm: 'w-6 h-6 border-2',
         md: 'w-10 h-10 border-3',
         lg: 'w-16 h-16 border-4',
