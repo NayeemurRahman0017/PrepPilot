@@ -36,7 +36,11 @@ const ThemeToggle = ({
                 value="dark"
                 checked={isDark}
                 onChange={toggleTheme}
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={
+                    isDark
+                        ? 'Switch to light mode'
+                        : 'Switch to dark mode'
+                }
             />
 
             <LuSun className={`swap-off ${icon}`} aria-hidden="true" />
