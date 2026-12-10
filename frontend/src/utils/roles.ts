@@ -5,6 +5,11 @@ import {
     LuUserRound,
 } from 'react-icons/lu';
 
+interface RoleUser {
+    role?: string;
+    permissions?: string[];
+}
+
 export const ROLES = {
     superadmin: {
         label: 'Super Admin',
@@ -78,14 +83,9 @@ export const PERMISSION_GROUPS = {
     ],
 };
 
-interface RoleUser {
-    role?: string;
-    permissions?: string[];
-}
-
 export const can = (
     user: RoleUser | null | undefined,
-    permission: string
+    permission: string,
 ): boolean => {
     if (!user) return false;
 
@@ -106,8 +106,6 @@ export const can = (
     return false;
 };
 
-export const isAdmin = (
-    user: RoleUser | null | undefined
-): boolean => {
+export const isAdmin = (user: RoleUser | null | undefined): boolean => {
     return ['superadmin', 'moderator'].includes(user?.role || '');
 };
