@@ -6,7 +6,10 @@ interface ThemeToggleProps {
     className?: string;
 }
 
-const ThemeToggle = ({ size = 'md', className = '' }: ThemeToggleProps) => {
+const ThemeToggle = ({
+    size = 'md',
+    className = '',
+}: ThemeToggleProps) => {
     const { isDark, toggleTheme } = useTheme();
 
     const dim = size === 'sm' ? 'w-8 h-8' : 'w-9 h-9';
@@ -35,6 +38,7 @@ const ThemeToggle = ({ size = 'md', className = '' }: ThemeToggleProps) => {
                 onChange={toggleTheme}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             />
+
             <LuSun className={`swap-off ${icon}`} aria-hidden="true" />
             <LuMoon className={`swap-on ${icon}`} aria-hidden="true" />
         </label>
