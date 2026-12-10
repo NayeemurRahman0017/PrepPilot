@@ -27,13 +27,14 @@ const RequireRole = ({
     }
 
     if (
-        ['Admin', 'superadmin'].includes(admin?.role) ||
+        admin?.role === 'Admin' ||
+        admin?.role === 'superadmin' ||
         user?.role === 'superadmin'
     ) {
         return children;
     }
 
-    if (roles.length > 0 && !roles.includes(actor.role)) {
+    if (roles.length > 0 && (!actor.role || !roles.includes(actor.role))) {
         return (
             <div className="p-8 text-center">
                 <h2 className="text-2xl font-bold text-red-600 mb-2">
@@ -46,7 +47,11 @@ const RequireRole = ({
         );
     }
 
-    if (permission && !actor.permissions?.includes(permission)) {
+    if (
+        permission &&
+        (!Array.isArray(actor.permissions) ||
+            !actor.permissions.includes(permission))
+    ) {
         return (
             <div className="p-8 text-center">
                 <h2 className="text-2xl font-bold text-red-600 mb-2">

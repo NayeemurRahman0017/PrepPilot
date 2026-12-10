@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { LuBrain, LuChartNoAxesColumnIncreasing } from 'react-icons/lu';
+import {
+    LuBrain,
+    LuChartNoAxesColumnIncreasing,
+} from 'react-icons/lu';
 
 import { adminAxios } from '../../context/AdminContext';
 import ErrorMessage from '../../components/common/ErrorMessage';
 import { TableSkeleton } from '../../components/common/SkeletonBlock';
-
-type TestStatus = 'completed' | 'in-progress' | 'pending';
 
 interface AptitudeTest {
     _id: string;
@@ -17,7 +18,7 @@ interface AptitudeTest {
     score?: number;
     totalQuestions?: number;
     percentage?: number;
-    status?: TestStatus | string;
+    status?: string;
     completedAt?: string;
     createdAt: string;
 }
@@ -48,6 +49,7 @@ const AdminAptitudeTests = () => {
         pages: 1,
         total: 0,
     });
+
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');

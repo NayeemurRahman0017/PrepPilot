@@ -122,7 +122,7 @@ const Navbar = () => {
         let cancelled = false;
 
         subscriptionService.getStatus()
-            .then((response) => {
+            .then((response: Awaited<ReturnType<typeof subscriptionService.getStatus>>) => {
                 if (!cancelled) {
                     setSubscriptionState({
                         userId,
@@ -130,7 +130,7 @@ const Navbar = () => {
                     });
                 }
             })
-            .catch((error) => {
+            .catch((error: unknown) => {
                 console.error('Unable to load navbar subscription status:', error);
             });
 
@@ -145,13 +145,13 @@ const Navbar = () => {
         let cancelled = false;
 
         recruitmentService.getNotifications({ limit: 5 })
-            .then((response) => {
+            .then((response: Awaited<ReturnType<typeof recruitmentService.getNotifications>>) => {
                 if (cancelled) return;
 
                 setNotifications(response.data.data || []);
                 setUnreadCount(response.data.unreadCount || 0);
             })
-            .catch((error) => {
+            .catch((error: unknown) => {
                 console.error('Unable to load navbar notifications:', error);
             });
 

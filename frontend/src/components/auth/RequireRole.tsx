@@ -47,7 +47,11 @@ const RequireRole = ({
         );
     }
 
-    if (permission && !actor.permissions?.includes(permission)) {
+    const permissions = actor.permissions;
+    if (
+        permission &&
+        (!Array.isArray(permissions) || !permissions.includes(permission))
+    ) {
         return (
             <div className="p-8 text-center">
                 <h2 className="text-2xl font-bold text-red-600 mb-2">

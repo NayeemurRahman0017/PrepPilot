@@ -91,8 +91,23 @@ export const useAuth = (): AuthContextValue => {
 };
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-    const [user, setUser] = useState<AuthUser | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [user, setUser] = useState<AuthUser | null>(() => {
+        const storedUser = localStorage.getItem('user');
+
+        if (!storedUser) {
+            return null;
+        }
+
+        try {
+            return JSON.parse(storedUser) as AuthUser;
+        } catch {
+            localStorage.removeItem('user');
+            return null;
+        }
+    });
+    const [loading, setLoading] = useState(() => (
+        Boolean(localStorage.getItem('token') && localStorage.getItem('user'))
+    ));
     const [error, setError] = useState<string | null>(null);
 
     const normalizeUser = (userData: AuthUser): AuthUser => ({
@@ -121,17 +136,17 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         createdAt: userData.createdAt,
     });
 
-    useEffect(() => {
-        const token = localStorage.getItem('token');
-        const storedUser = localStorage.getItem('user');
-
-        if (token && storedUser) {
-            setUser(JSON.parse(storedUser));
-            validateToken();
-        } else {
-            setLoading(false);
+    const logout = async (): Promise<void> => {
+        try {
+            await axiosInstance.post('/auth/logout');
+        } catch (error) {
+            console.error('Logout error:', error);
+        } finally {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            setUser(null);
         }
-    }, []);
+    };
 
     const validateToken = async (): Promise<void> => {
         try {
@@ -150,6 +165,19 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        const storedUser = localStorage.getItem('user');
+
+        if (token && storedUser) {
+            const timeoutId = window.setTimeout(() => {
+                void validateToken();
+            }, 0);
+
+            return () => window.clearTimeout(timeoutId);
+        }
+    }, []);
 
     const signup: AuthContextValue['signup'] = async (userData) => {
         try {
@@ -230,18 +258,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             return { success: false, error: errorMessage };
         } finally {
             setLoading(false);
-        }
-    };
-
-    const logout = async (): Promise<void> => {
-        try {
-            await axiosInstance.post('/auth/logout');
-        } catch (error) {
-            console.error('Logout error:', error);
-        } finally {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            setUser(null);
         }
     };
 

@@ -56,6 +56,7 @@ interface ApiErrorResponse {
 
 const AdminContext = createContext<AdminContextValue | null>(null);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAdmin = (): AdminContextValue => {
     const context = useContext(AdminContext);
 
@@ -114,20 +115,38 @@ adminAxios.interceptors.response.use(
 );
 
 export const AdminProvider = ({ children }: AdminProviderProps) => {
-    const [admin, setAdmin] = useState<AdminUser | null>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const token = localStorage.getItem('adminToken');
+    const [admin, setAdmin] = useState<AdminUser | null>(() => {
         const storedAdmin = localStorage.getItem('adminUser');
 
-        if (token && storedAdmin) {
-            setAdmin(JSON.parse(storedAdmin));
-            validateToken();
-        } else {
-            setLoading(false);
+        if (!storedAdmin) {
+            return null;
         }
-    }, []);
+
+        try {
+            return JSON.parse(storedAdmin) as AdminUser;
+        } catch {
+            localStorage.removeItem('adminUser');
+            return null;
+        }
+    });
+    const [loading, setLoading] = useState(() => {
+        return Boolean(
+            localStorage.getItem('adminToken') &&
+            localStorage.getItem('adminUser')
+        );
+    });
+
+    const logout = async (): Promise<void> => {
+        try {
+            await adminAxios.post('/admin/auth/logout');
+        } catch (error) {
+            console.error('Logout error:', error);
+        } finally {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminUser');
+            setAdmin(null);
+        }
+    };
 
     const validateToken = async (): Promise<void> => {
         try {
@@ -147,6 +166,15 @@ export const AdminProvider = ({ children }: AdminProviderProps) => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        const token = localStorage.getItem('adminToken');
+        const storedAdmin = localStorage.getItem('adminUser');
+
+        if (token && storedAdmin) {
+            void Promise.resolve().then(validateToken);
+        }
+    }, []);
 
     const login: AdminContextValue['login'] = async (credentials) => {
         try {
@@ -173,18 +201,6 @@ export const AdminProvider = ({ children }: AdminProviderProps) => {
         }
     };
 
-    const logout = async (): Promise<void> => {
-        try {
-            await adminAxios.post('/admin/auth/logout');
-        } catch (error) {
-            console.error('Logout error:', error);
-        } finally {
-            localStorage.removeItem('adminToken');
-            localStorage.removeItem('adminUser');
-            setAdmin(null);
-        }
-    };
-
     return (
         <AdminContext.Provider
             value={{ admin, loading, login, logout, adminAxios }}
@@ -194,4 +210,3 @@ export const AdminProvider = ({ children }: AdminProviderProps) => {
     );
 };
 
-export { adminAxios };
