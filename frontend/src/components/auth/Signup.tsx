@@ -5,6 +5,7 @@ import LoadingSpinner from '../common/LoadingSpinner';
 import ErrorMessage from '../common/ErrorMessage';
 import { validateStrongPassword } from '../../utils/passwordValidation';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import BrandMark from '../common/BrandMark';
 
 const Signup = () => {
     const [formData, setFormData] = useState({
@@ -83,7 +84,7 @@ const Signup = () => {
         <div className="grid min-h-[min(820px,calc(100vh-64px))] place-items-center bg-base-200 px-5 py-[clamp(22px,5vw,56px)] max-[700px]:min-h-[calc(100vh-64px)] max-[700px]:px-3.5 max-[700px]:py-5">
             <div className="grid min-h-152.5 w-full max-w-250 grid-cols-[.92fr_1.08fr] overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm animate-[slideUp_.35s_ease-out] max-[700px]:min-h-0 max-[700px]:grid-cols-1">
                 <aside className="relative flex min-w-0 flex-col justify-between overflow-hidden border-r border-base-300 bg-base-300 p-[clamp(28px,4vw,46px)] text-base-content max-[700px]:hidden">
-                    <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-bold text-base-content no-underline"><span className="grid size-8 place-items-center rounded-[9px] border border-primary/20 bg-primary/10 text-[.9rem] text-primary">C</span> CareerAI</Link>
+                    <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-bold text-base-content no-underline"><BrandMark className="size-8 rounded-[9px] border border-primary/20 bg-primary/10 text-primary" /> PrepPilot</Link>
                     <div className="relative z-10 my-auto py-14">
                         <span className="text-[.69rem] font-bold uppercase tracking-[.13em] text-primary">Make room for what's next</span>
                         <h1 className="my-3.75 max-w-97.5 text-[clamp(2rem,3.7vw,2.8rem)] font-bold leading-[1.08] tracking-tight text-base-content">Your ambition deserves a plan.</h1>

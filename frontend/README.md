@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Local API and authentication
+
+Copy `.env.example` to `.env` in the `frontend` directory. Leave `VITE_API_URL` empty to send API requests through the Vite development proxy to `http://localhost:5000`. If your API runs elsewhere, set it to the API origin (for example, `https://api.example.com`); the frontend adds the `/api` path.
+
+The frontend uses the existing `/api/auth/*` endpoints. Keep authentication secrets and credentials on the backend; variables prefixed with `VITE_` are included in the client bundle and must not contain secrets.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

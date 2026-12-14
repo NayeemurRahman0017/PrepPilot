@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { createPortal } from 'react-dom';
 import { LuBot, LuChevronDown, LuClock3, LuMessageCircle, LuMessageSquarePlus, LuPanelLeftOpen, LuPlus, LuSearch, LuSend, LuSparkles, LuTrash2, LuX } from 'react-icons/lu';
@@ -135,7 +136,7 @@ const CareerAIChatWidget = () => {
         }
     };
 
-    const sendMessage = async (event?: any) => {
+    const sendMessage = async (event?: FormEvent<HTMLFormElement>) => {
         event?.preventDefault();
         const content = input.trim();
         if (!content || requestInFlightRef.current) return;
@@ -206,18 +207,18 @@ const CareerAIChatWidget = () => {
     ));
 
     return createPortal(
-        <div className="font-[var(--font-family-ui)] text-(--text-primary)">
+        <div className="font-(--font-family-ui) text-(--text-primary)">
             {isOpen && (
                 <section
-                    className="fixed bottom-23.5 right-6 z-[1199] flex h-[min(680px,calc(100dvh-126px))] min-h-90 w-[calc(100vw-32px)] max-w-110 flex-col overflow-hidden rounded-[22px] border border-(--border-color) bg-(--bg-surface) shadow-[0_20px_60px_rgba(11,24,50,0.24)] max-[600px]:right-2.5 max-[600px]:bottom-20.5 max-[600px]:h-[min(680px,calc(100dvh-96px))] max-[600px]:w-[calc(100vw-20px)] max-[600px]:min-h-[min(360px,calc(100dvh-96px))] max-[600px]:rounded-[18px]"
-                    aria-label="CareerAI Assistant chat"
+                    className="fixed bottom-23.5 right-6 z-1199 flex h-[min(680px,calc(100dvh-126px))] min-h-90 w-[calc(100vw-32px)] max-w-110 flex-col overflow-hidden rounded-[22px] border border-(--border-color) bg-(--bg-surface) shadow-[0_20px_60px_rgba(11,24,50,0.24)] max-[600px]:right-2.5 max-[600px]:bottom-20.5 max-[600px]:h-[min(680px,calc(100dvh-96px))] max-[600px]:w-[calc(100vw-20px)] max-[600px]:min-h-[min(360px,calc(100dvh-96px))] max-[600px]:rounded-[18px]"
+                    aria-label="PrepPilot Assistant chat"
                     aria-live="polite"
                 >
                     <header className="flex min-h-18.75 items-center justify-between gap-3 border-b border-(--border-color) bg-[radial-gradient(circle_at_85%_0,rgba(139,92,246,0.12),transparent_38%),var(--bg-surface)] px-4.25 py-3.5 max-[380px]:min-h-17 max-[380px]:px-3">
                         <div className="flex min-w-0 items-center gap-2.75">
-                            <span className="grid size-10.75 shrink-0 place-items-center rounded-[14px] bg-gradient-to-br from-[#4f7df3] to-[#8b5cf6] text-white max-[380px]:size-9.75"><LuBot className="size-5.75" aria-hidden="true" /></span>
+                            <span className="grid size-10.75 shrink-0 place-items-center rounded-[14px] bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] text-white max-[380px]:size-9.75"><LuBot className="size-5.75" aria-hidden="true" /></span>
                             <span className="flex min-w-0 flex-col items-start gap-1">
-                                <strong className="max-w-60 overflow-hidden text-ellipsis whitespace-nowrap text-[.94rem] font-bold text-(--text-primary) max-[380px]:max-w-43.75 max-[380px]:text-[.86rem]">CareerAI Assistant</strong>
+                                <strong className="max-w-60 overflow-hidden text-ellipsis whitespace-nowrap text-[.94rem] font-bold text-(--text-primary) max-[380px]:max-w-43.75 max-[380px]:text-[.86rem]">PrepPilot Assistant</strong>
                                 <small className="inline-flex items-center gap-1.5 text-[.69rem] text-(--text-muted)"><span className="size-1.75 rounded-full bg-green-500 shadow-[0_0_0_3px_rgba(34,197,94,0.12)]" /> Read-only career chat</small>
                             </span>
                         </div>
@@ -323,7 +324,7 @@ const CareerAIChatWidget = () => {
                             <label className="flex h-10 items-center gap-2 rounded-xl border border-(--border-color) bg-(--bg-surface-2) px-3 text-(--text-secondary) focus-within:border-blue-400">
                                 <LuSearch className="size-4 shrink-0" aria-hidden="true" />
                                 <input
-                                    className="!min-w-0 !flex-1 !border-0 !bg-transparent !text-xs !text-(--text-primary) !shadow-none !outline-none placeholder:!text-(--text-secondary) [&::-webkit-search-cancel-button]:hidden"
+                                    className="min-w-0! flex-1! border-0! bg-transparent! text-xs! text-(--text-primary)! shadow-none! outline-none! placeholder:text-(--text-secondary)! [&::-webkit-search-cancel-button]:hidden"
                                     type="search"
                                     value={historySearch}
                                     onChange={(event) => setHistorySearch(event.target.value)}
@@ -343,7 +344,7 @@ const CareerAIChatWidget = () => {
                             </label>
                         </div>
 
-                        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-2.5 [scrollbar-width:thin]">
+                        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-2.5 scrollbar-thin">
                             <p className="mb-2 mt-1 px-2 text-[.64rem] font-semibold uppercase tracking-[.08em] text-(--text-muted)">
                                 Recent
                             </p>
@@ -413,7 +414,7 @@ const CareerAIChatWidget = () => {
                         </div>
                     </aside>
 
-                    <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto overscroll-contain px-4 py-4.25 [scrollbar-color:var(--border-color)_transparent] [scrollbar-width:thin]" role="log" aria-label="Messages">
+                    <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto overscroll-contain px-4 py-4.25 [scrollbar-color:var(--border-color)_transparent] scrollbar-thin" role="log" aria-label="Messages">
                         {isLoadingHistory ? (
                             <div className="flex min-h-full flex-col items-center justify-center px-1 py-3.75 text-center">
                                 <span className="mb-2.5 size-5.75 animate-spin rounded-full border-2 border-(--border-color) border-t-[#4f7df3]" aria-hidden="true" />
@@ -449,7 +450,7 @@ const CareerAIChatWidget = () => {
                                     {message.role === 'assistant' && (
                                         <span className="grid size-6.75 shrink-0 place-items-center rounded-[9px] bg-blue-500/10 text-[#4f7df3]"><LuBot className="size-4" aria-hidden="true" /></span>
                                     )}
-                                    <div className={`max-w-[84%] [overflow-wrap:anywhere] rounded-[15px] border border-(--border-color) bg-(--bg-surface-2) px-3 py-2.5 text-[.8rem] leading-relaxed text-(--text-primary) [&_a]:text-[#4f7df3] [&_a]:underline [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:font-bold [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-bold [&_li+li]:mt-1 [&_ol]:my-1 [&_ol]:pl-5 [&_p]:my-1 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-900/10 [&_pre]:p-2 [&_ul]:my-1 [&_ul]:pl-5 ${message.role === 'assistant' ? 'rounded-bl-[4px]' : 'rounded-bl-[15px] rounded-br-[4px] border-transparent bg-gradient-to-br from-[#4f7df3] to-[#5e72e4] text-white [&_a]:text-white'}`}>
+                                    <div className={`max-w-[84%] wrap-anywhere rounded-[15px] border border-(--border-color) bg-(--bg-surface-2) px-3 py-2.5 text-[.8rem] leading-relaxed text-(--text-primary) [&_a]:text-[#4f7df3] [&_a]:underline [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:font-bold [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-bold [&_li+li]:mt-1 [&_ol]:my-1 [&_ol]:pl-5 [&_p]:my-1 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-900/10 [&_pre]:p-2 [&_ul]:my-1 [&_ul]:pl-5 ${message.role === 'assistant' ? 'rounded-bl-sm' : 'rounded-bl-[15px] rounded-br-sm border-transparent bg-linear-to-br from-[#4f7df3] to-[#5e72e4] text-white [&_a]:text-white'}`}>
                                         {message.role === 'assistant' ? (
                                             <ReactMarkdown>{message.content}</ReactMarkdown>
                                         ) : (
@@ -460,7 +461,7 @@ const CareerAIChatWidget = () => {
                             ))
                         )}
                         {isSending && (
-                            <div className="ml-8.75 flex w-fit items-center gap-1 rounded-[14px] rounded-bl-[4px] border border-(--border-color) bg-(--bg-surface-2) px-3.25 py-2.75" role="status" aria-label="Assistant is responding">
+                            <div className="ml-8.75 flex w-fit items-center gap-1 rounded-[14px] rounded-bl-sm border border-(--border-color) bg-(--bg-surface-2) px-3.25 py-2.75" role="status" aria-label="Assistant is responding">
                                 <span className="size-1.5 animate-bounce rounded-full bg-(--text-muted)" />
                                 <span className="size-1.5 animate-bounce rounded-full bg-(--text-muted) [animation-delay:140ms]" />
                                 <span className="size-1.5 animate-bounce rounded-full bg-(--text-muted) [animation-delay:280ms]" />
@@ -510,15 +511,15 @@ const CareerAIChatWidget = () => {
 
             <button
                 type="button"
-                className={`fixed bottom-6 right-6 z-[1200] inline-flex items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[600px]:bottom-4 max-[600px]:right-4 ${isOpen
-                    ? 'size-10.5 min-w-10.5 bg-gradient-to-br from-[#4f7df3] to-[#8b5cf6] p-0 text-white shadow-md hover:translate-y-0 max-[600px]:size-9.5 max-[600px]:min-w-9.5'
-                    : 'h-14.5 min-w-14.5 gap-2.25 bg-gradient-to-br from-[#4f7df3] to-[#8b5cf6] px-4.75 text-[.88rem] font-bold text-white shadow-[0_10px_28px_rgba(58,91,190,0.34)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(58,91,190,0.4)] max-[600px]:h-13.5 max-[600px]:px-4 animate-bounce'}`}
+                className={`fixed bottom-6 right-6 z-1200 inline-flex items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[600px]:bottom-4 max-[600px]:right-4 ${isOpen
+                    ? 'size-10.5 min-w-10.5 bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] p-0 text-white shadow-md hover:translate-y-0 max-[600px]:size-9.5 max-[600px]:min-w-9.5'
+                    : 'h-14.5 min-w-14.5 gap-2.25 bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] px-4.75 text-[.88rem] font-bold text-white shadow-[0_10px_28px_rgba(58,91,190,0.34)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(58,91,190,0.4)] max-[600px]:h-13.5 max-[600px]:px-4 animate-bounce'}`}
                 onClick={() => setIsOpen((open) => !open)}
-                aria-label={isOpen ? 'Close CareerAI Assistant' : 'Open CareerAI Assistant'}
+                aria-label={isOpen ? 'Close PrepPilot Assistant' : 'Open PrepPilot Assistant'}
                 aria-expanded={isOpen}
             >
                 {isOpen ? <LuChevronDown className="size-5" aria-hidden="true" /> : <LuSparkles className="size-5.25" aria-hidden="true" />}
-                {!isOpen && <span>Ask CareerAI</span>}
+                {!isOpen && <span>Ask PrepPilot</span>}
             </button>
         </div>,
         document.body

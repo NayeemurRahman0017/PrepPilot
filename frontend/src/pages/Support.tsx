@@ -76,7 +76,7 @@ const Support = () => {
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
             <header>
                 <p className="mb-2 flex items-center gap-2 text-sm font-medium text-blue-700">
-                    <LuLifeBuoy aria-hidden="true" /> CareerAI support
+                    <LuLifeBuoy aria-hidden="true" /> PrepPilot support
                 </p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">How can we help?</h1>
                 <p className="mt-2 text-sm text-slate-500">Submit a request and follow replies from the support team here.</p>
@@ -158,7 +158,7 @@ const Support = () => {
                                 {selectedTicket.messages.map((item) => (
                                     <article key={item._id} className={`rounded-xl p-4 ${item.senderType === 'admin' ? 'bg-blue-50' : 'bg-slate-50'}`}>
                                         <div className="flex justify-between gap-3 text-xs">
-                                            <strong className="text-slate-800">{item.senderType === 'admin' ? 'CareerAI support' : 'You'}</strong>
+                                            <strong className="text-slate-800">{item.senderType === 'admin' ? 'PrepPilot support' : 'You'}</strong>
                                             <time className="text-slate-500">{formatDate(item.createdAt)}</time>
                                         </div>
                                         <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-700">{item.message}</p>

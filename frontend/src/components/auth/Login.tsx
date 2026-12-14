@@ -4,6 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 import ErrorMessage from '../common/ErrorMessage';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import BrandMark from '../common/BrandMark';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -41,7 +42,7 @@ const Login = () => {
         <div className="grid min-h-[min(820px,calc(100vh-64px))] place-items-center bg-base-200 px-5 py-[clamp(22px,5vw,56px)] max-[700px]:min-h-[calc(100vh-64px)] max-[700px]:px-3.5 max-[700px]:py-5">
             <div className="grid min-h-152.5 w-full max-w-250 grid-cols-[.92fr_1.08fr] overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm animate-[slideUp_.35s_ease-out] max-[700px]:min-h-0 max-[700px]:grid-cols-1">
                 <aside className="relative flex min-w-0 flex-col justify-between overflow-hidden border-r border-base-300 bg-base-300 p-[clamp(28px,4vw,46px)] text-base-content max-[700px]:hidden">
-                    <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-bold text-base-content no-underline"><span className="grid size-8 place-items-center rounded-[9px] border border-primary/20 bg-primary/10 text-[.9rem] text-primary">C</span> CareerAI</Link>
+                    <Link to="/" className="inline-flex items-center gap-2.5 text-[1.05rem] font-bold text-base-content no-underline"><BrandMark className="size-8 rounded-[9px] border border-primary/20 bg-primary/10 text-primary" /> PrepPilot</Link>
                     <div className="relative z-10 my-auto py-14">
                         <span className="text-[.69rem] font-bold uppercase tracking-[.13em] text-primary">Your next chapter starts here</span>
                         <h1 className="my-3.75 max-w-97.5 text-[clamp(2rem,3.7vw,2.8rem)] font-bold leading-[1.08] tracking-tight text-base-content">Make your next move your best one.</h1>
@@ -58,7 +59,7 @@ const Login = () => {
                     <div className="mb-7">
                         <span className="mb-5 grid size-9.5 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-lg text-primary">✦</span>
                         <p className="mb-1.75 text-[.69rem] font-bold uppercase tracking-[.13em] text-primary">Welcome back</p>
-                        <h2 className="m-0 text-[1.7rem] font-bold tracking-tight text-base-content">Sign in to CareerAI</h2>
+                        <h2 className="m-0 text-[1.7rem] font-bold tracking-tight text-base-content">Sign in to PrepPilot</h2>
                         <p className="mt-2 text-[.85rem] text-secondary">Pick up right where your career journey left off.</p>
                     </div>
 
@@ -113,7 +114,7 @@ const Login = () => {
                         </button>
                     </form>
 
-                    <p className="mt-5.75 text-center text-[.78rem] text-secondary">New to CareerAI? <Link className="ml-0.75 text-xs font-semibold text-primary no-underline hover:underline" to="/signup">Create an account</Link></p>
+                    <p className="mt-5.75 text-center text-[.78rem] text-secondary">New to PrepPilot? <Link className="ml-0.75 text-xs font-semibold text-primary no-underline hover:underline" to="/signup">Create an account</Link></p>
                 </div>
             </div>
         </div>

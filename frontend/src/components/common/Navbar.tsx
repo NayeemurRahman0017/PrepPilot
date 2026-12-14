@@ -10,6 +10,7 @@ import { RiPagesLine } from 'react-icons/ri';
 import { IoMapOutline } from 'react-icons/io5';
 import { can, isAdmin } from '../../utils/roles';
 import ThemeToggle from '../ui/ThemeToggle';
+import BrandMark from './BrandMark';
 
 /* ─── NavLink class factories ─────────────────────────────────── */
 const dropdownLinkCls = ({ isActive }) =>
@@ -147,10 +148,8 @@ const Navbar = () => {
 
                     {/* ── Logo ── */}
                     <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-                        <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-md group-hover:shadow-blue-500/40 transition-shadow">
-                            <LuBriefcase className="w-4 h-4 text-white" />
-                        </div>
-                        <span className="text-lg font-bold tracking-tight">CareerAI</span>
+                        <BrandMark className="size-8 rounded-xl bg-blue-600 text-white shadow-md transition-shadow group-hover:shadow-blue-500/40" />
+                        <span className="text-lg font-bold tracking-tight">PrepPilot</span>
                     </Link>
 
                     {user && !isWorkspaceRoute && (

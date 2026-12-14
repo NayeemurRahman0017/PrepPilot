@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FaDiscord, FaFacebook, FaGithub, FaLinkedin, FaReddit, FaTwitter } from 'react-icons/fa6';
-import { LuBriefcase } from 'react-icons/lu';
+import BrandMark from './BrandMark';
 
 const socials = [
     { icon: FaTwitter, href: 'https://x.com', label: 'Twitter' },
@@ -53,10 +53,8 @@ const Footer = () => {
                     {/* Brand */}
                     <div className="col-span-2 md:col-span-1">
                         <Link to="/" className="inline-flex items-center gap-2.5 mb-4 group">
-                            <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-md group-hover:shadow-blue-500/40 transition-shadow">
-                                <LuBriefcase className="w-4 h-4 text-white" />
-                            </div>
-                            <span className="text-lg font-bold tracking-tight">CareerAI</span>
+                            <BrandMark className="size-8 rounded-xl bg-blue-600 text-white shadow-md transition-shadow group-hover:shadow-blue-500/40" />
+                            <span className="text-lg font-bold tracking-tight">PrepPilot</span>
                         </Link>
                         <p className="text-sm leading-relaxed mb-5 max-w-xs" style={{ color: 'var(--text-secondary)' }}>
                             AI-powered career preparation platform helping professionals land their dream jobs faster.
@@ -107,7 +105,7 @@ const Footer = () => {
                 {/* Bottom bar */}
                 <div className="pt-8 border-t border-[color:var(--border-color)]F">
                     <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                        © {year} CareerAI · All rights reserved.
+                        © {year} PrepPilot · All rights reserved.
                     </p>
                 </div>
             </div>

@@ -40,7 +40,7 @@ const Contact = () => {
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">Get in touch</p>
                         <h1 className="mt-3 max-w-sm text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">We’re here to help.</h1>
                         <p className="mt-4 max-w-md text-sm leading-7 text-slate-600 sm:text-base">
-                        Have a question about CareerAI, or an idea that would make your preparation better? Send us a note.
+                        Have a question about PrepPilot, or an idea that would make your preparation better? Send us a note.
                         </p>
 
                         <div className="mt-8 space-y-3 text-sm sm:mt-10">

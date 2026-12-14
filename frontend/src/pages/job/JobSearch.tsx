@@ -380,7 +380,7 @@ const JobSearch = () => {
                         <LuSparkles aria-hidden="true" /> Your next opportunity
                     </p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Find work that fits.</h1>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Explore roles from CareerAI and trusted job sources.</p>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Explore roles from PrepPilot and trusted job sources.</p>
                 </div>
                 {jobs.length > 0 && (
                     <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-blue-100 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">

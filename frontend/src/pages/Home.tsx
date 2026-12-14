@@ -87,7 +87,7 @@ const Home = () => {
                 <div className="home-hero-grid" aria-hidden="true" />
                 <div className="home-hero-layout">
                     <div className="home-hero-copy">
-                        <p className="home-hero-eyebrow"><span /> CAREERAI <i>/</i> CAREER DEVELOPMENT</p>
+                        <p className="home-hero-eyebrow"><span /> PREPPILOT <i>/</i> CAREER DEVELOPMENT</p>
                         <h1 id="home-title">Move your career forward, <span>with intention.</span></h1>
                         <p className="home-hero-description">
                             Thoughtful tools for your resume, interviews, and job search—brought together in one calm, focused workspace.
@@ -198,7 +198,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <section id="career-tools" className="home-tool-strip" aria-label="CareerAI tools">
+            <section id="career-tools" className="home-tool-strip" aria-label="PrepPilot tools">
                 <div className="home-tool-strip-inner">
                     <p className="home-tool-strip-heading">One connected workspace <span>for every step of your search</span></p>
                     <div className="home-tool-links">
@@ -216,7 +216,7 @@ const Home = () => {
             <section className="home-video-section" aria-labelledby="home-video-title">
                 <div className="home-video-inner">
                     <div className="home-video-copy">
-                        <p className="home-section-eyebrow">A LOOK INSIDE CAREERAI</p>
+                        <p className="home-section-eyebrow">A LOOK INSIDE PREPPILOT</p>
                         <h2 id="home-video-title">A calmer way to prepare for what’s next.</h2>
                         <p>See how resume insights, interview practice, and career planning come together in one workspace.</p>
                         <ul>
@@ -224,13 +224,13 @@ const Home = () => {
                             <li><LuBadgeCheck aria-hidden="true" /> AI assistance when you need a starting point</li>
                         </ul>
                         <Link to={user ? '/dashboard' : '/signup'} className="home-video-link">
-                            {user ? 'Open your workspace' : 'Explore CareerAI'} <LuArrowRight aria-hidden="true" />
+                            {user ? 'Open your workspace' : 'Explore PrepPilot'} <LuArrowRight aria-hidden="true" />
                         </Link>
                     </div>
                     <div className="home-demo-frame">
                         <div className="home-demo-topbar">
                             <div className="home-demo-controls" aria-hidden="true"><span /><span /><span /></div>
-                            <span className="home-demo-location">CareerAI <i>/</i> Product preview</span>
+                            <span className="home-demo-location">PrepPilot <i>/</i> Product preview</span>
                             <span className="home-demo-status"><span /> Product tour</span>
                         </div>
                         <video
@@ -239,7 +239,7 @@ const Home = () => {
                             controls
                             playsInline
                             preload="metadata"
-                            aria-label="CareerAI product demonstration"
+                            aria-label="PrepPilot product demonstration"
                         >
                             Your browser does not support HTML video.
                         </video>
@@ -324,7 +324,7 @@ const Home = () => {
                     <div>
                         <p className="home-section-eyebrow">YOUR NEXT STEP STARTS HERE</p>
                         <h2 id="home-cta-title">Build a career that feels like yours.</h2>
-                        <p>Make space for your next opportunity with CareerAI.</p>
+                        <p>Make space for your next opportunity with PrepPilot.</p>
                     </div>
                     <Link to={user ? '/dashboard' : '/signup'} className="btn btn-primary btn-lg">
                         {user ? 'Open your workspace' : 'Create your free account'}

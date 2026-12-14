@@ -166,7 +166,7 @@ const JobDetails = () => {
                             </span>
                             <span className="flex items-center"><FaClock className="mr-1" />{job.job_employment_type}</span>
                             <span className={`badge ${isPlatformJob ? 'badge-primary' : 'badge-outline'}`}>
-                                {isPlatformJob ? 'CareerAI Job' : job.job_publisher || 'External Job'}
+                                {isPlatformJob ? 'PrepPilot Job' : job.job_publisher || 'External Job'}
                             </span>
                         </div>
                     </div>

@@ -9,6 +9,7 @@ import { useAdmin } from '../../context/useAdmin';
 import { useAuth } from '../../context/useAuth';
 import { formatLastLogin } from '../../utils/dateFormatting';
 import ThemeToggle from '../ui/ThemeToggle';
+import BrandMark from '../common/BrandMark';
 
 const navGroups = [
     {
@@ -95,11 +96,9 @@ const AdminLayout = ({ children }) => {
         <aside className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[min(284px,calc(100vw-32px))] translate-x-[-105%] flex-col border-r border-base-300 bg-base-100 shadow-2xl transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:w-66 lg:flex-[0_0_264px] lg:translate-x-0 lg:shadow-none ${sidebarOpen ? 'translate-x-0' : ''}`} aria-label="Admin navigation">
             <div className="flex min-h-18.5 items-center justify-between border-b border-base-300 px-5.25">
                 <Link to="/admin/dashboard" onClick={() => setSidebarOpen(false)} className="inline-flex min-w-0 items-center gap-2.75 text-base-content no-underline">
-                    <span className="grid size-9 flex-[0_0_36px] place-items-center rounded-[11px] bg-(--brand-light) text-(--brand-primary)">
-                            <LuShieldCheck aria-hidden="true" />
-                        </span>
+                    <BrandMark className="size-9 rounded-[11px] bg-(--brand-light) text-(--brand-primary)" />
                     <span className="grid gap-0.75">
-                        <strong className="text-[.86rem] font-bold tracking-tight">CareerAI</strong>
+                        <strong className="text-[.86rem] font-bold tracking-tight">PrepPilot</strong>
                         <small className="text-[.62rem] font-semibold uppercase tracking-widest text-(--text-muted)">Admin console</small>
                         </span>
                     </Link>
@@ -136,13 +135,13 @@ const AdminLayout = ({ children }) => {
                 <div className="grid gap-1 border-t border-base-300 p-3.25">
                     <Link to="/" className="flex min-h-9.5 items-center gap-2.5 rounded-lg px-2.5 text-left text-xs text-(--text-secondary) no-underline transition-colors hover:bg-base-300 hover:text-base-content">
                         <LuArrowLeft aria-hidden="true" />
-                        <span>Back to CareerAI</span>
+                        <span>Back to PrepPilot</span>
                     </Link>
                     <button type="button" onClick={handleLogout} className="flex min-h-9.5 items-center gap-2.5 rounded-lg border-0 bg-transparent px-2.5 text-left text-xs text-(--text-secondary) transition-colors hover:bg-rose-50 hover:text-rose-700">
                         <LuLogOut aria-hidden="true" />
                         <span>Sign out</span>
                     </button>
-                    <p className="mx-2.5 mt-1.75 text-[.61rem] text-(--text-muted)">CareerAI · Secure administration</p>
+                    <p className="mx-2.5 mt-1.75 text-[.61rem] text-(--text-muted)">PrepPilot · Secure administration</p>
                 </div>
             </aside>
 
@@ -159,7 +158,7 @@ const AdminLayout = ({ children }) => {
                             <LuMenu aria-hidden="true" />
                         </button>
                         <div>
-                            <p className="mb-1 text-[.59rem] font-semibold tracking-[.11em] text-(--text-muted)">ADMINISTRATION / CAREERAI</p>
+                            <p className="mb-1 text-[.59rem] font-semibold tracking-[.11em] text-(--text-muted)">ADMINISTRATION / PREPPILOT</p>
                             <p className="m-0 overflow-hidden text-ellipsis whitespace-nowrap text-base font-semibold tracking-tight">{currentItem?.label || 'Overview'}</p>
                         </div>
                     </div>

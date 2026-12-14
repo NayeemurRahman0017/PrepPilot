@@ -29,7 +29,7 @@ const JobCard = ({ job, onSave, isSaved, saveLimitReached = false }) => {
                             <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="truncate text-base font-semibold tracking-tight text-slate-950 sm:text-lg">{job.job_title}</h3>
                                 <span className={`badge badge-sm ${isPlatformJob ? 'badge-primary' : 'badge-outline'}`}>
-                                    {isPlatformJob ? 'CareerAI Job' : 'External Job'}
+                                    {isPlatformJob ? 'PrepPilot Job' : 'External Job'}
                                 </span>
                             </div>
                             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
@@ -69,7 +69,7 @@ const JobCard = ({ job, onSave, isSaved, saveLimitReached = false }) => {
 
                 <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="text-xs text-slate-500">
-                        Posted by <span className="font-medium text-slate-700">{job.job_publisher || 'CareerAI'}</span>
+                        Posted by <span className="font-medium text-slate-700">{job.job_publisher || 'PrepPilot'}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
                         <button
