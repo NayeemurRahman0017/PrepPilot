@@ -2,7 +2,10 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import { toNodeHandler } from 'better-auth/node';
 import connectDB from './config/database.js';
+import { initializeAuth, getAuth } from './config/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import config from './config/constants.js';
 
@@ -37,15 +40,13 @@ if (missingStripeSettings.length > 0) {
   );
 }
 
-connectDB();
+await connectDB();
+initializeAuth(mongoose.connection.db);
 
 const app = express();
 const PORT = config.PORT || 5000;
 
 app.use('/api/subscription/webhook', express.raw({ type: 'application/json' }));
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use(cookieParser());
 
 app.use(cors({
   origin: [
@@ -58,6 +59,11 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 })
 );
+app.use(cookieParser());
+app.use('/api/auth', authRoutes);
+app.all('/api/auth/*splat', toNodeHandler(getAuth()));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
@@ -82,7 +88,6 @@ app.get('/health', (req, res) => {
 });
 
 
-app.use('/api/auth', authRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/questions', questionRoutes);

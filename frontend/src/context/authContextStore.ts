@@ -44,6 +44,7 @@ export interface AuthContextValue {
     error: string | null;
     signup: (userData: Record<string, unknown>) => Promise<AuthResult>;
     login: (credentials: AuthCredentials) => Promise<AuthResult>;
+    signInWithGoogle: () => Promise<{ success: boolean; error?: string }>;
     logout: () => Promise<void>;
     updateUser: (updatedData: Partial<AuthUser>) => void;
     setError: Dispatch<SetStateAction<string | null>>;

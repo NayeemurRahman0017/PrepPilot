@@ -60,7 +60,7 @@ const userSchema = new mongoose.Schema(
         },
         password: {
             type: String,
-            required: [true, 'Please add a password'],
+            required: false,
             minlength: [8, 'Password must be at least 8 characters'],
             select: false,
         },
@@ -207,7 +207,8 @@ userSchema.pre('save', async function () {
 
 // Compare password
 userSchema.methods.matchPassword = async function (enteredPassword) {
-    return await bcrypt.compare(enteredPassword, this.password);
+    if (!this.password) return false;
+    return bcrypt.compare(enteredPassword, this.password);
 };
 
 // Check if user can perform action

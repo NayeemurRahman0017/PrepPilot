@@ -4,7 +4,7 @@ import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 import ErrorMessage from '../common/ErrorMessage';
 import { validateStrongPassword } from '../../utils/passwordValidation';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaEye, FaEyeSlash, FaGoogle } from 'react-icons/fa';
 import BrandMark from '../common/BrandMark';
 
 const Signup = () => {
@@ -23,7 +23,7 @@ const Signup = () => {
         confirmPassword: false,
     });
 
-    const { signup } = useAuth();
+    const { signup, signInWithGoogle } = useAuth();
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -80,6 +80,16 @@ const Signup = () => {
         setIsLoading(false);
     };
 
+    const handleGoogleSignIn = async () => {
+        setIsLoading(true);
+        setError('');
+        const result = await signInWithGoogle();
+        if (!result.success) {
+            setError(result.error || 'Google sign-in failed.');
+            setIsLoading(false);
+        }
+    };
+
     return (
         <div className="grid min-h-[min(820px,calc(100vh-64px))] place-items-center bg-base-200 px-5 py-[clamp(22px,5vw,56px)] max-[700px]:min-h-[calc(100vh-64px)] max-[700px]:px-3.5 max-[700px]:py-5">
             <div className="grid min-h-152.5 w-full max-w-250 grid-cols-[.92fr_1.08fr] overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm animate-[slideUp_.35s_ease-out] max-[700px]:min-h-0 max-[700px]:grid-cols-1">
@@ -104,6 +114,16 @@ const Signup = () => {
                         <h2 className="m-0 text-[1.7rem] font-bold tracking-tight text-base-content">Create your account</h2>
                         <p className="mt-2 text-[.85rem] text-secondary">Set up your workspace and take your next step.</p>
                     </div>
+
+                    <button
+                        type="button"
+                        onClick={handleGoogleSignIn}
+                        disabled={isLoading}
+                        className="btn btn-outline mb-4 w-full gap-2"
+                    >
+                        <FaGoogle aria-hidden="true" /> Continue with Google
+                    </button>
+                    <div className="divider my-1 text-xs text-secondary">or sign up with email</div>
 
                     <form className="grid gap-3.5" onSubmit={handleSubmit}>
                         <div className="grid gap-1.75">

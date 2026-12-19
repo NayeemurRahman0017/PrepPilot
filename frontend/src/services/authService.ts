@@ -3,6 +3,7 @@ import axiosInstance from './axios';
 export const authService = {
     register: (data) => axiosInstance.post('/auth/register', data),
     login: (data) => axiosInstance.post('/auth/login', data),
+    exchangeSession: (data = {}) => axiosInstance.post('/auth/token', data),
     logout: () => axiosInstance.post('/auth/logout'),
     getProfile: () => axiosInstance.get('/auth/profile'),
     updateProfile: (data) => axiosInstance.put('/auth/profile', data),

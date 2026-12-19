@@ -1,5 +1,8 @@
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
+import { fromNodeHeaders } from 'better-auth/node';
 import User from '../models/User.js';
+import { getAuth } from '../config/auth.js';
 import config from '../config/constants.js';
 import cloudinary from '../config/cloudinary.js';
 import { cancelStripeSubscription } from '../utils/stripeBilling.js';
@@ -9,6 +12,99 @@ const generateToken = (userId) => {
   return jwt.sign({ id: userId }, config.JWT_SECRET, {
     expiresIn: config.JWT_EXPIRE || '7d',
   });
+};
+
+const getTokenCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  path: '/',
+});
+
+const createUserFromAuthSession = async (authUser, accountType, company) => {
+  const email = authUser.email.trim().toLowerCase();
+  let user = await User.findOne({ email });
+  if (user) {
+    return user;
+  }
+
+  const isJobPosterRequest = accountType === 'jobposter';
+  try {
+    user = await User.create({
+      name: authUser.name,
+      email,
+      profileImage: authUser.image || 'default-avatar.png',
+      role: 'user',
+      requestedRole: isJobPosterRequest ? 'jobposter' : 'user',
+      roleRequestStatus: isJobPosterRequest ? 'pending' : 'none',
+      company: typeof company === 'string' ? company.trim() : '',
+    });
+  } catch (error) {
+    if (error.code !== 11000) {
+      throw error;
+    }
+
+    user = await User.findOne({ email });
+    if (!user) {
+      throw error;
+    }
+  }
+
+  return user;
+};
+
+export const issueAuthToken = async (req, res) => {
+  try {
+    const authSession = await getAuth().api.getSession({
+      headers: fromNodeHeaders(req.headers),
+    });
+
+    if (!authSession) {
+      return res.status(401).json({
+        success: false,
+        message: 'A valid Better Auth session is required',
+      });
+    }
+
+    const { accountType = 'user', company = '' } = req.body || {};
+    if (!['user', 'jobposter'].includes(accountType)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid account type',
+      });
+    }
+
+    if (accountType === 'jobposter' && (!company || !company.trim())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Company name is required for a Job Poster account',
+      });
+    }
+
+    const user = await createUserFromAuthSession(authSession.user, accountType, company);
+    if (!user.isActive()) {
+      return res.status(403).json({
+        success: false,
+        message: 'User account is deactivated',
+      });
+    }
+
+    user.lastLogin = new Date();
+    user.loginCount = (user.loginCount || 0) + 1;
+    await user.save();
+
+    const token = generateToken(user._id);
+    res.cookie('token', token, getTokenCookieOptions());
+
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    console.error('Better Auth token exchange error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to establish an application session',
+    });
+  }
 };
 
 export const register = async (req, res) => {
@@ -37,7 +133,8 @@ export const register = async (req, res) => {
       });
     }
 
-    const userExists = await User.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
       return res.status(400).json({
         success: false,
@@ -50,7 +147,7 @@ export const register = async (req, res) => {
 
     const user = await User.create({
       name,
-      email,
+      email: normalizedEmail,
       password,
       role: 'user',
       requestedRole: isJobPosterRequest ? 'jobposter' : 'user',
@@ -60,12 +157,7 @@ export const register = async (req, res) => {
 
     const token = generateToken(user._id);
 
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: 'lax',
-    });
+    res.cookie('token', token, getTokenCookieOptions());
 
     res.status(201).json({
       success: true,
@@ -108,7 +200,18 @@ export const login = async (req, res) => {
       });
     }
 
-    const user = await User.findOne({ email }).select('+password');
+    const normalizedEmail = email.trim().toLowerCase();
+    const authUserExists = await mongoose.connection.db
+      .collection('auth_user')
+      .findOne({ email: normalizedEmail });
+    if (authUserExists) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid credentials',
+      });
+    }
+
+    const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
     if (!user) {
       return res.status(401).json({
@@ -146,12 +249,7 @@ export const login = async (req, res) => {
 
     const token = generateToken(user._id);
 
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: 'lax',
-    });
+    res.cookie('token', token, getTokenCookieOptions());
 
     res.status(200).json({
       success: true,
@@ -232,10 +330,7 @@ export const getProfile = async (req, res) => {
 };
 
 export const logout = async (req, res) => {
-  res.cookie('token', 'none', {
-    httpOnly: true,
-    expires: new Date(Date.now() + 10 * 1000),
-  });
+  res.clearCookie('token', getTokenCookieOptions());
 
   res.status(200).json({
     success: true,
@@ -266,6 +361,27 @@ export const updatePassword = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'New password must be different from current password',
+      });
+    }
+
+    const auth = getAuth();
+    const authSession = await auth.api.getSession({
+      headers: fromNodeHeaders(req.headers),
+    });
+
+    if (authSession) {
+      await auth.api.changePassword({
+        body: {
+          currentPassword,
+          newPassword,
+          revokeOtherSessions: true,
+        },
+        headers: fromNodeHeaders(req.headers),
+      });
+      await User.findByIdAndUpdate(req.user._id, { mustChangePassword: false });
+      return res.status(200).json({
+        success: true,
+        message: 'Password updated successfully',
       });
     }
 

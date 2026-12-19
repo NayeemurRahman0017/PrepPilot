@@ -6,7 +6,7 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 Copy `.env.example` to `.env` in the `frontend` directory. Leave `VITE_API_URL` empty to send API requests through the Vite development proxy to `http://localhost:5000`. If your API runs elsewhere, set it to the API origin (for example, `https://api.example.com`); the frontend adds the `/api` path.
 
-The frontend uses the existing `/api/auth/*` endpoints. Keep authentication secrets and credentials on the backend; variables prefixed with `VITE_` are included in the client bundle and must not contain secrets.
+Better Auth is configured on the backend. Put `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_SECRET` in `backend/.env` only; never put OAuth secrets in frontend variables. Set Google’s authorized redirect URI to `{BETTER_AUTH_URL}/api/auth/callback/google`. The frontend only needs `VITE_API_URL` when the API is not available through the Vite `/api` proxy.
 
 Currently, two official plugins are available:
 

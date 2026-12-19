@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import LoadingSpinner from '../common/LoadingSpinner';
 import ErrorMessage from '../common/ErrorMessage';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaEye, FaEyeSlash, FaGoogle } from 'react-icons/fa';
 import BrandMark from '../common/BrandMark';
 
 const Login = () => {
@@ -13,7 +13,7 @@ const Login = () => {
     const [error, setError] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
-    const { login } = useAuth();
+    const { login, signInWithGoogle } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -36,6 +36,16 @@ const Login = () => {
         }
 
         setIsLoading(false);
+    };
+
+    const handleGoogleSignIn = async () => {
+        setIsLoading(true);
+        setError('');
+        const result = await signInWithGoogle();
+        if (!result.success) {
+            setError(result.error || 'Google sign-in failed.');
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -62,6 +72,16 @@ const Login = () => {
                         <h2 className="m-0 text-[1.7rem] font-bold tracking-tight text-base-content">Sign in to PrepPilot</h2>
                         <p className="mt-2 text-[.85rem] text-secondary">Pick up right where your career journey left off.</p>
                     </div>
+
+                    <button
+                        type="button"
+                        onClick={handleGoogleSignIn}
+                        disabled={isLoading}
+                        className="btn btn-outline mb-4 w-full gap-2"
+                    >
+                        <FaGoogle aria-hidden="true" /> Continue with Google
+                    </button>
+                    <div className="divider my-1 text-xs text-secondary">or sign in with email</div>
 
                     <form className="grid gap-4.5" onSubmit={handleSubmit}>
                         <div className="grid gap-1.75">

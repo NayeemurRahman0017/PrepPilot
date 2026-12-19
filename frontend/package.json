@@ -12,6 +12,7 @@
   "dependencies": {
     "@react-pdf/renderer": "^4.6.1",
     "axios": "^1.19.0",
+    "better-auth": "^1.7.31",
     "daisyui": "^5.7.50",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",

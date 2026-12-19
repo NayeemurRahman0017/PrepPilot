@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import axios, { type AxiosError } from 'axios';
+import axios from 'axios';
 import axiosInstance from '../services/axios';
+import { authClient } from '../services/authClient';
 import {
     AuthContext,
     type AuthContextValue,
     type AuthCredentials,
     type AuthUser,
 } from './authContextStore';
-
-interface AuthApiResponse {
-    token: string;
-    user: AuthUser;
-}
 
 interface ProfileApiResponse {
     user: AuthUser;
@@ -27,46 +23,77 @@ interface AuthProviderProps {
     children: ReactNode;
 }
 
-const getStoredUser = (): AuthUser | null => {
-    const storedUser = localStorage.getItem('user');
-    return storedUser ? JSON.parse(storedUser) as AuthUser : null;
+const normalizeUser = (userData: AuthUser): AuthUser => ({
+    ...userData,
+    id: userData._id || userData.id,
+    permissions: userData.permissions || [],
+    skills: userData.skills || [],
+    languages: userData.languages || [],
+    preferences: userData.preferences || {},
+});
+
+const getErrorMessage = (error: unknown, fallback: string): string => {
+    if (axios.isAxiosError<ApiErrorResponse>(error)) {
+        return error.response?.data?.message || error.response?.data?.error || fallback;
+    }
+
+    return error instanceof Error ? error.message : fallback;
 };
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-    const [user, setUser] = useState<AuthUser | null>(getStoredUser);
-    const [loading, setLoading] = useState(
-        () => Boolean(localStorage.getItem('token') && localStorage.getItem('user'))
-    );
+    const [user, setUser] = useState<AuthUser | null>(null);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const normalizeUser = (userData: AuthUser): AuthUser => ({
-        ...userData,
-        id: userData._id || userData.id,
-        name: userData.name,
-        email: userData.email,
-        role: userData.role,
-        requestedRole: userData.requestedRole,
-        roleRequestStatus: userData.roleRequestStatus,
-        permissions: userData.permissions || [],
-        profileImage: userData.profileImage,
-        phone: userData.phone,
-        location: userData.location,
-        bio: userData.bio,
-        jobTitle: userData.jobTitle,
-        company: userData.company,
-        website: userData.website,
-        linkedin: userData.linkedin,
-        github: userData.github,
-        twitter: userData.twitter,
-        portfolio: userData.portfolio,
-        skills: userData.skills || [],
-        languages: userData.languages || [],
-        preferences: userData.preferences || {},
-        createdAt: userData.createdAt,
-    });
+    const setAuthenticatedUser = useCallback((userData: AuthUser) => {
+        const normalizedUser = normalizeUser(userData);
+        localStorage.setItem('user', JSON.stringify(normalizedUser));
+        setUser(normalizedUser);
+        return normalizedUser;
+    }, []);
+
+    const loadProfile = useCallback(async () => {
+        const response = await axiosInstance.get<ProfileApiResponse>('/auth/profile');
+        return setAuthenticatedUser(response.data.user);
+    }, [setAuthenticatedUser]);
+
+    const validateToken = useCallback(async (): Promise<void> => {
+        try {
+            try {
+                await loadProfile();
+            } catch (profileError) {
+                if (!axios.isAxiosError(profileError) || profileError.response?.status !== 401) {
+                    throw profileError;
+                }
+
+                const session = await authClient.getSession();
+                if (!session.data) {
+                    throw profileError;
+                }
+
+                await axiosInstance.post('/auth/token');
+                await loadProfile();
+            }
+        } catch {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            setUser(null);
+        } finally {
+            setLoading(false);
+        }
+    }, [loadProfile]);
+
+    useEffect(() => {
+        const validationTimer = window.setTimeout(() => {
+            void validateToken();
+        }, 0);
+
+        return () => window.clearTimeout(validationTimer);
+    }, [validateToken]);
 
     const logout = useCallback(async (): Promise<void> => {
         try {
+            await authClient.signOut();
             await axiosInstance.post('/auth/logout');
         } catch (logoutError) {
             console.error('Logout error:', logoutError);
@@ -77,66 +104,27 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         }
     }, []);
 
-    const validateToken = useCallback(async (): Promise<void> => {
-        try {
-            const response = await axiosInstance.get<ProfileApiResponse>(
-                '/auth/profile'
-            );
-            const normalizedUser = normalizeUser(response.data.user);
-            setUser(normalizedUser);
-            localStorage.setItem('user', JSON.stringify(normalizedUser));
-        } catch (validationError) {
-            console.error('Token validation failed:', validationError);
-            await logout();
-        } finally {
-            setLoading(false);
-        }
-    }, [logout]);
-
-    useEffect(() => {
-        if (localStorage.getItem('token') && localStorage.getItem('user')) {
-            void Promise.resolve().then(validateToken);
-        }
-    }, [validateToken]);
-
     const signup: AuthContextValue['signup'] = async (userData) => {
+        setLoading(true);
+        setError(null);
         try {
-            setLoading(true);
-            setError(null);
-
-            console.log('Attempting to register with:', {
-                name: userData.name,
-                email: userData.email,
+            const result = await authClient.signUp.email({
+                name: String(userData.name || ''),
+                email: String(userData.email || ''),
+                password: String(userData.password || ''),
             });
+            if (result.error) {
+                throw new Error(result.error.message);
+            }
 
-            const response = await axiosInstance.post<AuthApiResponse>(
-                '/auth/register',
-                userData
-            );
-            console.log('Registration response:', response.data);
-
-            const { token } = response.data;
-            const normalizedUser = normalizeUser(response.data.user);
-
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(normalizedUser));
-            setUser(normalizedUser);
+            await axiosInstance.post('/auth/token', {
+                accountType: userData.accountType || 'user',
+                company: userData.company || '',
+            });
+            const normalizedUser = await loadProfile();
             return { success: true, user: normalizedUser };
-        } catch (signupError: unknown) {
-            const axiosError = signupError as AxiosError<ApiErrorResponse>;
-            console.error('Signup error details:', {
-                message: axiosError.message,
-                response: axiosError.response?.data,
-                status: axiosError.response?.status,
-                config: axiosError.config,
-            });
-
-            const errorMessage =
-                axios.isAxiosError<ApiErrorResponse>(signupError)
-                    ? axiosError.response?.data?.message ||
-                        axiosError.response?.data?.error ||
-                        'Signup failed. Please try again.'
-                    : 'Signup failed. Please try again.';
+        } catch (signupError) {
+            const errorMessage = getErrorMessage(signupError, 'Signup failed. Please try again.');
             setError(errorMessage);
             return { success: false, error: errorMessage };
         } finally {
@@ -144,32 +132,50 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         }
     };
 
-    const login: AuthContextValue['login'] = async (
-        credentials: AuthCredentials
-    ) => {
+    const login: AuthContextValue['login'] = async (credentials: AuthCredentials) => {
+        setLoading(true);
+        setError(null);
         try {
-            setLoading(true);
-            setError(null);
+            const result = await authClient.signIn.email(credentials);
+            if (result.error) {
+                try {
+                    const legacyResponse = await axiosInstance.post<{
+                        user: AuthUser;
+                    }>('/auth/login', credentials);
+                    const normalizedUser = setAuthenticatedUser(legacyResponse.data.user);
+                    return { success: true, user: normalizedUser };
+                } catch (legacyError) {
+                    throw new Error(getErrorMessage(legacyError, result.error.message));
+                }
+            }
 
-            const response = await axiosInstance.post<AuthApiResponse>(
-                '/auth/login',
-                credentials
-            );
-            const { token } = response.data;
-            const normalizedUser = normalizeUser(response.data.user);
-
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(normalizedUser));
-            setUser(normalizedUser);
+            await axiosInstance.post('/auth/token');
+            const normalizedUser = await loadProfile();
             return { success: true, user: normalizedUser };
-        } catch (loginError: unknown) {
-            const message = axios.isAxiosError<ApiErrorResponse>(loginError)
-                ? loginError.response?.data?.message || 'Login failed'
-                : 'Login failed';
+        } catch (loginError) {
+            const message = getErrorMessage(loginError, 'Login failed');
             setError(message);
             return { success: false, error: message };
         } finally {
             setLoading(false);
+        }
+    };
+
+    const signInWithGoogle: AuthContextValue['signInWithGoogle'] = async () => {
+        setError(null);
+        try {
+            const result = await authClient.signIn.social({
+                provider: 'google',
+                callbackURL: `${window.location.origin}/dashboard`,
+            });
+            if (result.error) {
+                throw new Error(result.error.message);
+            }
+            return { success: true };
+        } catch (googleError) {
+            const message = getErrorMessage(googleError, 'Google sign-in failed');
+            setError(message);
+            return { success: false, error: message };
         }
     };
 
@@ -187,6 +193,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         error,
         signup,
         login,
+        signInWithGoogle,
         logout,
         updateUser,
         setError,
