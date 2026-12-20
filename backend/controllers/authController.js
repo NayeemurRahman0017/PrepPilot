@@ -90,12 +90,28 @@ export const issueAuthToken = async (req, res) => {
       });
     }
 
-    user.lastLogin = new Date();
-    user.loginCount = (user.loginCount || 0) + 1;
-    await user.save();
+    // Idempotent: the frontend exchanges the session on every page load, so
+    // only refresh counters and re-issue the cookie when it is missing/expired
+    // or belongs to a different user.
+    const existingToken = req.cookies?.token;
+    let hasValidAppSession = false;
+    if (existingToken) {
+      try {
+        const decoded = jwt.verify(existingToken, config.JWT_SECRET);
+        hasValidAppSession = decoded?.id === String(user._id);
+      } catch {
+        hasValidAppSession = false;
+      }
+    }
 
-    const token = generateToken(user._id);
-    res.cookie('token', token, getTokenCookieOptions());
+    if (!hasValidAppSession) {
+      user.lastLogin = new Date();
+      user.loginCount = (user.loginCount || 0) + 1;
+      await user.save();
+
+      const token = generateToken(user._id);
+      res.cookie('token', token, getTokenCookieOptions());
+    }
 
     return res.status(200).json({ success: true });
   } catch (error) {

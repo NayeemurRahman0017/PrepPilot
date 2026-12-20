@@ -59,19 +59,29 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     const validateToken = useCallback(async (): Promise<void> => {
         try {
-            try {
+            // Ask Better Auth first: get-session answers 200 (with null when
+            // signed out), so an anonymous page load never produces a 401.
+            const session = await authClient.getSession();
+
+            if (session.data) {
+                // A session exists — exchange it for the app token BEFORE
+                // fetching the profile, so /auth/profile is never probed
+                // without credentials. The endpoint is idempotent, so this is
+                // safe to run on every page load.
+                try {
+                    await axiosInstance.post('/auth/token');
+                } catch {
+                    // Exchange failed — an existing token cookie may still be
+                    // valid, so fall through and let the profile call decide.
+                }
+
                 await loadProfile();
-            } catch (profileError) {
-                if (!axios.isAxiosError(profileError) || profileError.response?.status !== 401) {
-                    throw profileError;
-                }
-
-                const session = await authClient.getSession();
-                if (!session.data) {
-                    throw profileError;
-                }
-
-                await axiosInstance.post('/auth/token');
+            } else if (!session.error) {
+                // Confirmed signed out: no session and no error.
+                throw new Error('No active session');
+            } else {
+                // Session check itself failed (network/server) — fall back to
+                // the app token cookie rather than signing the user out.
                 await loadProfile();
             }
         } catch {
