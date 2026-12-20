@@ -44,7 +44,7 @@ import Support from './pages/Support';
 import AdminSupport from './pages/admin/AdminSupport';
 import AdminSubscriptions from './pages/admin/AdminSubscriptions';
 import RequireRole from './components/admin/RequireRole';
-import CareerAIChatWidget from './components/chat/CareerAIChatWidget';
+import PrepPilotChatWidget from './components/chat/PrepPilotChatWidget';
 import Notifications from './pages/Notifications';
 
 const AppLayout = () => {
@@ -63,7 +63,7 @@ const AppLayout = () => {
         </main>
       </div>
       {!showWorkspace && <Footer />}
-      {showWorkspace && <CareerAIChatWidget />}
+      {showWorkspace && <PrepPilotChatWidget />}
     </div>
   );
 };

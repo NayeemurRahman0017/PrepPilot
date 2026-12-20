@@ -3,6 +3,18 @@
 - **Backend → Render** (Node/Express + MongoDB Atlas)
 - **Frontend → Vercel** (Vite + React SPA)
 
+## Current deployment
+
+| | |
+|---|---|
+| Frontend (Vercel) | `https://preppilot-frontend-two.vercel.app` |
+| Backend (Render) | `https://preppilot-backend-ucb5.onrender.com` |
+| Render `FRONTEND_URL` | `https://preppilot-frontend-two.vercel.app` |
+| Render `BETTER_AUTH_URL` | `https://preppilot-backend-ucb5.onrender.com` |
+| Vercel `VITE_API_URL` | `https://preppilot-backend-ucb5.onrender.com` |
+| Google OAuth redirect | `https://preppilot-backend-ucb5.onrender.com/api/auth/callback/google` |
+| Stripe webhook | `https://preppilot-backend-ucb5.onrender.com/api/subscription/webhook` |
+
 Local checks that already pass: `frontend` builds (`tsc -b && vite build`), `backend`
 starts and connects to Atlas, `/health` responds.
 

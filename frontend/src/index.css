@@ -39,15 +39,15 @@
     --depth: 1;
     --noise: 0;
 
-    --careerai-bg-surface-3: #e8ecf2;
-    --careerai-border: #e6eaf0;
-    --careerai-text-muted: #8792a3;
-    --careerai-brand-hover: #1d4ed8;
-    --careerai-brand-light: #f1f6ff;
-    --careerai-brand-glow: rgba(37, 99, 235, 0.14);
-    --careerai-shadow-card: 0 1px 2px rgba(15, 23, 42, .03), 0 8px 24px rgba(15, 23, 42, .035);
-    --careerai-shadow-hover: 0 8px 26px rgba(15, 23, 42, .08);
-    --careerai-shadow-modal: 0 16px 48px rgba(15, 23, 42, .12);
+    --preppilot-bg-surface-3: #e8ecf2;
+    --preppilot-border: #e6eaf0;
+    --preppilot-text-muted: #8792a3;
+    --preppilot-brand-hover: #1d4ed8;
+    --preppilot-brand-light: #f1f6ff;
+    --preppilot-brand-glow: rgba(37, 99, 235, 0.14);
+    --preppilot-shadow-card: 0 1px 2px rgba(15, 23, 42, .03), 0 8px 24px rgba(15, 23, 42, .035);
+    --preppilot-shadow-hover: 0 8px 26px rgba(15, 23, 42, .08);
+    --preppilot-shadow-modal: 0 16px 48px rgba(15, 23, 42, .12);
 }
 
 @plugin "daisyui/theme" {
@@ -84,15 +84,15 @@
     --depth: 1;
     --noise: 0;
 
-    --careerai-bg-surface-3: #334155;
-    --careerai-border: #1e293b;
-    --careerai-text-muted: #475569;
-    --careerai-brand-hover: #60a5fa;
-    --careerai-brand-light: rgba(59, 130, 246, .1);
-    --careerai-brand-glow: rgba(59, 130, 246, .2);
-    --careerai-shadow-card: 0 1px 2px rgba(0, 0, 0, .18), 0 8px 24px rgba(0, 0, 0, .12);
-    --careerai-shadow-hover: 0 8px 26px rgba(0, 0, 0, .22);
-    --careerai-shadow-modal: 0 16px 48px rgba(0, 0, 0, .4);
+    --preppilot-bg-surface-3: #334155;
+    --preppilot-border: #1e293b;
+    --preppilot-text-muted: #475569;
+    --preppilot-brand-hover: #60a5fa;
+    --preppilot-brand-light: rgba(59, 130, 246, .1);
+    --preppilot-brand-glow: rgba(59, 130, 246, .2);
+    --preppilot-shadow-card: 0 1px 2px rgba(0, 0, 0, .18), 0 8px 24px rgba(0, 0, 0, .12);
+    --preppilot-shadow-hover: 0 8px 26px rgba(0, 0, 0, .22);
+    --preppilot-shadow-modal: 0 16px 48px rgba(0, 0, 0, .4);
 }
 
 /* ─── Design Tokens ───────────────────────────────────────────────────────── */
@@ -101,19 +101,19 @@
         --bg-base:        var(--color-base-200);
         --bg-surface:     var(--color-base-100);
         --bg-surface-2:   var(--color-base-300);
-        --bg-surface-3:   var(--careerai-bg-surface-3);
-        --border-color:   var(--careerai-border);
+        --bg-surface-3:   var(--preppilot-bg-surface-3);
+        --border-color:   var(--preppilot-border);
         --text-primary:   var(--color-base-content);
         --text-secondary: var(--color-secondary);
-        --text-muted:     var(--careerai-text-muted);
+        --text-muted:     var(--preppilot-text-muted);
         --font-family-ui: Inter, Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --brand-primary:  var(--color-primary);
-        --brand-hover:    var(--careerai-brand-hover);
-        --brand-light:    var(--careerai-brand-light);
-        --brand-glow:     var(--careerai-brand-glow);
-        --shadow-card:    var(--careerai-shadow-card);
-        --shadow-hover:   var(--careerai-shadow-hover);
-        --shadow-modal:   var(--careerai-shadow-modal);
+        --brand-hover:    var(--preppilot-brand-hover);
+        --brand-light:    var(--preppilot-brand-light);
+        --brand-glow:     var(--preppilot-brand-glow);
+        --shadow-card:    var(--preppilot-shadow-card);
+        --shadow-hover:   var(--preppilot-shadow-hover);
+        --shadow-modal:   var(--preppilot-shadow-modal);
     }
 
     /* Reset */

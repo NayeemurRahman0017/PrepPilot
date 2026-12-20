@@ -143,7 +143,7 @@ const syncStripeSubscription = async (stripeSubscription) => {
     );
 
     if (!user) {
-        console.error('Stripe subscription is not associated with a CareerAI user.');
+        console.error('Stripe subscription is not associated with a PrepPilot user.');
         return;
     }
 

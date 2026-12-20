@@ -38,7 +38,7 @@ const formatConversationDate = (value) => {
     }).format(date);
 };
 
-const CareerAIChatWidget = () => {
+const PrepPilotChatWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [conversations, setConversations] = useState([]);
     const [conversationId, setConversationId] = useState(null);
@@ -526,4 +526,4 @@ const CareerAIChatWidget = () => {
     );
 };
 
-export default CareerAIChatWidget;
+export default PrepPilotChatWidget;

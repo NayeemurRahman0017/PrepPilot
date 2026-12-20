@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeContext } from './themeContextStore';
 
-const STORAGE_KEY = 'careerai-theme';
+const STORAGE_KEY = 'preppilot-theme';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const [theme, setTheme] = useState<'dark' | 'light'>(() => {

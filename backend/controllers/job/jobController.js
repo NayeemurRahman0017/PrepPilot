@@ -38,7 +38,7 @@ const toPlatformJob = (job) => {
         ...data,
         job_id: `${platformJobPrefix}${data._id}`,
         job_source: 'platform',
-        job_publisher: 'CareerAI',
+        job_publisher: 'PrepPilot',
         job_title: data.title,
         employer_name: data.company,
         job_city: data.location || '',

@@ -92,7 +92,7 @@ app.use((req, res, next) => {
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Welcome to CareerAI API!",
+    message: "Welcome to PrepPilot API!",
     status: "Server is running"
   });
 });

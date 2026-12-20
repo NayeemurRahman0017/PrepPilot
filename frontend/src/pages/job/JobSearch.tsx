@@ -21,7 +21,7 @@ const defaultFilters = {
     minMatch: 0,
 };
 
-const EXTERNAL_JOB_CACHE_KEY = 'careerai_external_jobs';
+const EXTERNAL_JOB_CACHE_KEY = 'preppilot_external_jobs';
 const EXTERNAL_JOB_CACHE_TTL_MS = 30 * 60 * 1000;
 
 const getJobListingKey = (job) => [

@@ -4,7 +4,7 @@ import {
     LuFileText, LuMap, LuMessageSquareText, LuTrendingUp, LuX,
 } from 'react-icons/lu';
 import { useAuth } from '../context/useAuth';
-import demoVideo from '../assets/careerai_demo_voice_captions.mp4';
+import demoVideo from '../assets/preppilot_demo_voice_captions.mp4';
 
 const features = [
     {

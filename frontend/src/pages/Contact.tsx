@@ -23,7 +23,7 @@ const Contact = () => {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        const mailtoUrl = `mailto:support@careerai.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
+        const mailtoUrl = `mailto:support@preppilot.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
             `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
         )}`;
 
@@ -44,11 +44,11 @@ const Contact = () => {
                         </p>
 
                         <div className="mt-8 space-y-3 text-sm sm:mt-10">
-                            <a href="mailto:support@careerai.com" className="flex items-center gap-3 rounded-xl border border-white/80 bg-white/75 px-3.5 py-3 text-slate-700 shadow-sm transition hover:border-blue-200 hover:text-blue-700">
+                            <a href="mailto:support@preppilot.com" className="flex items-center gap-3 rounded-xl border border-white/80 bg-white/75 px-3.5 py-3 text-slate-700 shadow-sm transition hover:border-blue-200 hover:text-blue-700">
                                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                                     <FaEnvelope aria-hidden="true" />
                                 </span>
-                                <span className="min-w-0 break-all">support@careerai.com</span>
+                                <span className="min-w-0 break-all">support@preppilot.com</span>
                             </a>
                             <div className="flex items-center gap-3 rounded-xl border border-white/80 bg-white/75 px-3.5 py-3 text-slate-700 shadow-sm">
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
