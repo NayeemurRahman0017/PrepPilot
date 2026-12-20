@@ -1,0 +1,71 @@
+# Render blueprint for the PrepPilot backend.
+# Secrets are marked `sync: false`: create them in the Render dashboard first
+# (Environment tab) or this blueprint will prompt for them on sync.
+#
+#   render blueprint apply --file render.yaml
+#
+# See DEPLOY.md for the full step-by-step guide.
+
+services:
+  - type: web
+    name: preppilot-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Must match the Vercel frontend origin (comma-separated for several).
+      - key: FRONTEND_URL
+        sync: false
+      # Must be this service's public URL: https://<service-name>.onrender.com
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET_KEY
+        generateValue: true
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # Optional / third-party integrations
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_MONTHLY_PRICE_ID
+        sync: false
+      - key: STRIPE_YEARLY_PRICE_ID
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: JSEARCH_API_KEY
+        sync: false
+      - key: JSEARCH_API_HOST
+        sync: false
+      - key: JSEARCH_BASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        sync: false

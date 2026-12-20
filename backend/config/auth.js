@@ -17,7 +17,10 @@ export const initializeAuth = (database) => {
         throw new Error('BETTER_AUTH_URL must be set before starting the backend.');
     }
 
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const frontendOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+        .split(',')
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter(Boolean);
     const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
     const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
     const isProduction = process.env.NODE_ENV === 'production';
@@ -27,7 +30,7 @@ export const initializeAuth = (database) => {
         baseURL,
         basePath: '/api/auth',
         secret,
-        trustedOrigins: [frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+        trustedOrigins: [...frontendOrigins, 'http://localhost:5173', 'http://127.0.0.1:5173'],
         database: mongodbAdapter(database),
         user: { modelName: 'auth_user' },
         session: { modelName: 'auth_session' },

@@ -46,14 +46,33 @@ initializeAuth(mongoose.connection.db);
 const app = express();
 const PORT = config.PORT || 5000;
 
+// Render/Vercel sit behind a proxy; without this req.ip is the proxy address.
+app.set('trust proxy', 1);
+
 app.use('/api/subscription/webhook', express.raw({ type: 'application/json' }));
 
+// Origins come from FRONTEND_URL only (comma-separated, e.g.
+// https://your-app.vercel.app,https://your-app-git-branch.vercel.app).
+const allowedOrigins = [
+  ...(config.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+  'http://127.0.0.1:5173',
+];
+
+if (
+  process.env.NODE_ENV === 'production'
+  && !allowedOrigins.some((origin) => !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(origin))
+) {
+  console.warn(
+    'FRONTEND_URL has no deployed frontend origin. CORS will reject the Vercel site '
+    + 'until FRONTEND_URL is set (e.g. https://your-app.vercel.app).'
+  );
+}
+
 app.use(cors({
-  origin: [
-    config.FRONTEND_URL,
-    "http://127.0.0.1:5173",
-    "https://careerai-sage.vercel.app"
-  ].filter(Boolean),
+  origin: allowedOrigins,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],

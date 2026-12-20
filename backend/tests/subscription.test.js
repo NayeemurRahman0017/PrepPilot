@@ -16,6 +16,10 @@ import { hasReachedSavedJobLimit } from '../utils/savedJobAccess.js';
 
 const now = new Date('2026-12-01T00:00:00.000Z');
 
+// Helpers and middleware resolve entitlements against the real clock, so any fixture
+// that reaches them must stay in the future no matter when the suite runs.
+const activePeriodEnd = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
 test('users without a subscription receive Free entitlements', () => {
     const access = resolveSubscription({}, now);
     const user = new User({
@@ -98,7 +102,7 @@ test('Free saved jobs stop at five while Premium saved jobs are unlimited', () =
         subscription: {
             plan: 'premium',
             status: 'active',
-            currentPeriodEnd: '2026-12-02T00:00:00.000Z',
+            currentPeriodEnd: activePeriodEnd,
         },
     };
 
@@ -143,7 +147,7 @@ test('feature middleware blocks Premium-only access and permits Free entitlement
         subscription: {
             plan: 'premium',
             status: 'active',
-            currentPeriodEnd: '2026-12-02T00:00:00.000Z',
+            currentPeriodEnd: activePeriodEnd,
         },
     };
     assert.equal(invoke(requireFeature('conceptExplanations'), premiumUser).nextCalled, true);
@@ -183,7 +187,7 @@ test('Free job search allows basic queries and blocks advanced filters', () => {
         subscription: {
             plan: 'premium',
             status: 'active',
-            currentPeriodEnd: '2026-12-02T00:00:00.000Z',
+            currentPeriodEnd: activePeriodEnd,
         },
     };
     assert.equal(
