@@ -53,7 +53,7 @@ const Footer = () => {
                     {/* Brand */}
                     <div className="col-span-2 md:col-span-1">
                         <Link to="/" className="inline-flex items-center gap-2.5 mb-4 group">
-                            <BrandMark className="size-8 rounded-xl bg-blue-600 text-white shadow-md transition-shadow group-hover:shadow-blue-500/40" />
+                            <BrandMark className="size-8 rounded-xl bg-teal-600 text-white shadow-md transition-shadow group-hover:shadow-teal-500/40" />
                             <span className="text-lg font-bold tracking-tight">PrepPilot</span>
                         </Link>
                         <p className="text-sm leading-relaxed mb-5 max-w-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -69,7 +69,7 @@ const Footer = () => {
                                     aria-label={label}
                                     className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-150
                                         border border-(--border-color) bg-(--bg-surface-2)
-                                        text-(--text-muted) hover:text-blue-500 hover:border-blue-400
+                                        text-(--text-muted) hover:text-teal-500 hover:border-teal-400
                                         hover:bg-(--brand-light)"
                                 >
                                     <Icon className="text-sm" />
@@ -90,7 +90,7 @@ const Footer = () => {
                                     <li key={label}>
                                         <Link
                                             to={to}
-                                            className="text-sm transition-colors hover:text-blue-500"
+                                            className="text-sm transition-colors hover:text-teal-500"
                                             style={{ color: 'var(--text-secondary)' }}
                                         >
                                             {label}

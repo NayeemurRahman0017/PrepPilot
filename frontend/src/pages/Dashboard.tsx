@@ -90,8 +90,8 @@ const Dashboard = () => {
             <ErrorMessage message={error} onDismiss={() => setError('')} />
 
             <section className="mb-5 grid grid-cols-2 gap-2.5 min-[601px]:gap-4 min-[1101px]:grid-cols-4" aria-label="Career preparation statistics">
-                <MetricCard label="Resumes created" value={stats.totalResumes} detail="Your resume library" icon={LuFileText} tone="blue" />
-                <MetricCard label="Interview sessions" value={stats.totalSessions} detail="Practice runs started" icon={LuMessageSquareText} tone="violet" />
+                <MetricCard label="Resumes created" value={stats.totalResumes} detail="Your resume library" icon={LuFileText} tone="primary" />
+                <MetricCard label="Interview sessions" value={stats.totalSessions} detail="Practice runs started" icon={LuMessageSquareText} tone="accent" />
                 <MetricCard
                     label="Average ATS score"
                     value={stats.averageScore === null ? '—' : `${stats.averageScore}%`}
@@ -99,9 +99,9 @@ const Dashboard = () => {
                         ? (stats.totalResumes ? 'No scored resumes yet' : 'Create a resume to get started')
                         : 'Across your scored resumes'}
                     icon={LuSparkles}
-                    tone="cyan"
+                    tone="info"
                 />
-                <MetricCard label="Sessions completed" value={stats.completedSessions} detail="Interview practice finished" icon={LuCheck} tone="green" />
+                <MetricCard label="Sessions completed" value={stats.completedSessions} detail="Interview practice finished" icon={LuCheck} tone="success" />
             </section>
 
             <section className="mb-4.5 grid gap-4.5 min-[761px]:grid-cols-[minmax(0,1.2fr)_minmax(280px,.8fr)] min-[1101px]:grid-cols-[minmax(0,1.55fr)_minmax(300px,.95fr)]">
@@ -119,8 +119,8 @@ const Dashboard = () => {
                                 <AreaChart data={scoreTrend} margin={{ top: 10, right: 8, left: -22, bottom: 0 }}>
                                     <defs>
                                         <linearGradient id="scoreFill" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stopColor="#2563eb" stopOpacity={0.2} />
-                                            <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                                            <stop offset="0%" stopColor="#0d9488" stopOpacity={0.2} />
+                                            <stop offset="95%" stopColor="#0d9488" stopOpacity={0} />
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid vertical={false} stroke="var(--border-color)" strokeDasharray="4 5" />
@@ -133,10 +133,10 @@ const Dashboard = () => {
                                     <Area
                                         type="monotone"
                                         dataKey="score"
-                                        stroke="#2563eb"
+                                        stroke="#0d9488"
                                         strokeWidth={2.5}
                                         fill="url(#scoreFill)"
-                                        activeDot={{ r: 5, fill: '#2563eb', stroke: 'var(--bg-surface)', strokeWidth: 3 }}
+                                        activeDot={{ r: 5, fill: '#0d9488', stroke: 'var(--bg-surface)', strokeWidth: 3 }}
                                     />
                                 </AreaChart>
                             </ResponsiveContainer>
@@ -234,7 +234,7 @@ const Dashboard = () => {
 };
 
 const MetricCard = ({ label, value, detail, icon: Icon, tone }) => (
-    <article className="card min-w-0 border border-base-300 bg-base-100 p-3.75 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-5">
+    <article className="card min-w-0 border border-base-300 bg-base-100 p-3.75 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md sm:p-5">
         <div className={`mb-3.25 grid size-8.5 place-items-center rounded-[11px] min-[601px]:mb-4.25 min-[601px]:size-9.5 ${metricToneClasses[tone]}`}><Icon className="size-4.5" aria-hidden="true" /></div>
         <p className="mb-1.25 text-[.72rem] font-medium text-secondary min-[601px]:text-[.8rem]">{label}</p>
         <strong className="block text-[1.45rem] font-bold leading-tight tracking-tight text-base-content min-[601px]:text-[1.7rem]">{value}</strong>
@@ -250,10 +250,10 @@ const EmptyList = ({ message }) => (
 );
 
 const metricToneClasses = {
-    blue: 'bg-primary/10 text-primary',
-    violet: 'bg-accent/10 text-accent',
-    cyan: 'bg-info/10 text-info',
-    green: 'bg-success/10 text-success',
+    primary: 'bg-primary/10 text-primary',
+    accent: 'bg-accent/10 text-accent',
+    info: 'bg-info/10 text-info',
+    success: 'bg-success/10 text-success',
 };
 
 export default Dashboard;

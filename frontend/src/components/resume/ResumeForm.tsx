@@ -150,7 +150,7 @@ const sectionGuidance = {
 };
 
 const inputClass =
-    'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600';
+    'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600';
 const labelClass = 'mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300';
 
 const Field = ({ id, label, value, onChange, placeholder, type = 'text', multiline = false, hint = '', required = false }) => (
@@ -217,13 +217,13 @@ const SectionNavigation = ({ activeId, onSelect, value, completedCount }) => (
                         onClick={() => onSelect(section.id)}
                         aria-current={active ? 'step' : undefined}
                         className={`group flex shrink-0 snap-start items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all lg:w-full lg:border-transparent lg:px-3 lg:py-3 ${active
-                            ? 'border-blue-200 bg-blue-50 text-blue-800 shadow-sm lg:border-blue-100 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-200 lg:dark:border-blue-500/30'
+                            ? 'border-teal-200 bg-teal-50 text-teal-800 shadow-sm lg:border-teal-100 dark:border-teal-500/40 dark:bg-teal-500/10 dark:text-teal-200 lg:dark:border-teal-500/30'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 lg:bg-transparent lg:hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 lg:dark:bg-transparent lg:dark:hover:bg-slate-800/70'
                             }`}
                     >
                         <span
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${active
-                                ? 'bg-blue-600 text-white'
+                                ? 'bg-teal-600 text-white'
                                 : complete
                                     ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300'
                                     : 'bg-slate-100 text-slate-500 group-hover:bg-white dark:bg-slate-700 dark:text-slate-300 dark:group-hover:bg-slate-600'
@@ -241,7 +241,7 @@ const SectionNavigation = ({ activeId, onSelect, value, completedCount }) => (
                                 <span className="lg:hidden">{section.shortTitle}</span>
                                 <span className="hidden lg:inline">{section.title}</span>
                             </span>
-                            <span className={`mt-0.5 hidden text-xs lg:block ${active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'}`}>
+                            <span className={`mt-0.5 hidden text-xs lg:block ${active ? 'text-teal-600 dark:text-teal-400' : 'text-slate-400 dark:text-slate-500'}`}>
                                 {complete
                                     ? section.id === 'summary' || section.id === 'personal'
                                         ? 'Added'
@@ -254,7 +254,7 @@ const SectionNavigation = ({ activeId, onSelect, value, completedCount }) => (
                             </span>
                         </span>
                         {complete && active && (
-                            <span className="hidden text-xs font-medium text-blue-600 lg:block dark:text-blue-400">Added</span>
+                            <span className="hidden text-xs font-medium text-teal-600 lg:block dark:text-teal-400">Added</span>
                         )}
                     </button>
                 );
@@ -433,7 +433,7 @@ const ResumeForm = ({ value, onChange }) => {
             <div className="space-y-2.5">
                 {value.skills.map((skill, index) => (
                     <div key={index} className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-sm font-semibold text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
                             {String(index + 1).padStart(2, '0')}
                         </span>
                         <input
@@ -464,7 +464,7 @@ const ResumeForm = ({ value, onChange }) => {
             <button
                 type="button"
                 onClick={() => updateSection('skills', [...value.skills, ''])}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-sm font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-3 text-sm font-medium text-slate-600 transition hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-teal-500/10 dark:hover:text-teal-300"
             >
                 <LuPlus className="h-4 w-4" />
                 Add a skill
@@ -487,9 +487,9 @@ const ResumeForm = ({ value, onChange }) => {
             <button
                 type="button"
                 onClick={() => addEntry(activeId)}
-                className="group flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+                className="group flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-sm font-semibold text-slate-600 transition hover:border-teal-300 hover:bg-teal-50/60 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-teal-500/10 dark:hover:text-teal-300"
             >
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition group-hover:text-blue-600 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:text-blue-300">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm transition group-hover:text-teal-600 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:text-teal-300">
                     <LuPlus className="h-4 w-4" />
                 </span>
                 Add {activeId === 'education' ? 'qualification' : activeId === 'experience' ? 'position' : activeId === 'projects' ? 'project' : 'item'}
@@ -505,11 +505,11 @@ const ResumeForm = ({ value, onChange }) => {
 
     return (
         <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-            <div className="relative overflow-hidden border-b border-slate-200 bg-linear-to-br from-slate-50 via-white to-blue-50/70 px-4 py-5 sm:px-7 sm:py-7 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
-                <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full bg-blue-100/40 blur-3xl dark:bg-blue-500/10" />
+            <div className="relative overflow-hidden border-b border-slate-200 bg-linear-to-br from-slate-50 via-white to-teal-50/70 px-4 py-5 sm:px-7 sm:py-7 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+                <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full bg-teal-100/40 blur-3xl dark:bg-teal-500/10" />
                 <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-white/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-700 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300">
                             <LuSparkles className="h-3.5 w-3.5" />
                             Resume builder
                         </div>
@@ -524,7 +524,7 @@ const ResumeForm = ({ value, onChange }) => {
                         <div
                             className="flex h-12 w-12 items-center justify-center rounded-full"
                             style={{
-                                background: `conic-gradient(#2563eb ${progress}%, ${isDark ? '#334155' : '#e2e8f0'} ${progress}% 100%)`,
+                                background: `conic-gradient(#0d9488 ${progress}%, ${isDark ? '#334155' : '#e2e8f0'} ${progress}% 100%)`,
                             }}
                             role="img"
                             aria-label={`${progress}% of sections started`}
@@ -555,7 +555,7 @@ const ResumeForm = ({ value, onChange }) => {
 
                 <div className="min-w-0 p-3 sm:p-7">
                     <div className="mb-6 flex items-start gap-3.5">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-100 dark:bg-teal-500/10 dark:text-teal-300 dark:ring-teal-500/20">
                             <ActiveIcon className="h-5 w-5" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -564,7 +564,7 @@ const ResumeForm = ({ value, onChange }) => {
                                     {activeSection.title}
                                 </h3>
                                 <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${activeId === 'personal'
-                                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300'
+                                    ? 'bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300'
                                     : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                     }`}>
                                     {activeId === 'personal' ? 'Required' : 'Optional'}
@@ -623,7 +623,7 @@ const ResumeForm = ({ value, onChange }) => {
                             <button
                                 type="button"
                                 onClick={() => setActiveId(sections[activeIndex + 1].id)}
-                                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20 sm:flex-none sm:gap-2 sm:px-4"
+                                className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/20 sm:flex-none sm:gap-2 sm:px-4"
                             >
                                 Continue
                                 <LuArrowRight className="h-4 w-4" />

@@ -227,7 +227,7 @@ export const matchResumeToJob = async (resumeContent, job, options = {}) => {
 
 export const getMatchCategory = (score) => {
     if (score >= 80) return { label: 'Excellent Match', color: 'green' };
-    if (score >= 60) return { label: 'Good Match', color: 'blue' };
+    if (score >= 60) return { label: 'Good Match', color: 'teal' };
     if (score >= 40) return { label: 'Moderate Match', color: 'yellow' };
     return { label: 'Low Match', color: 'red' };
 };

@@ -10,7 +10,7 @@ const MatchBadge = ({ score, size = 'md' }) => {
             };
         if (score >= 60)
             return {
-                color: 'bg-blue-500',
+                color: 'bg-teal-500',
                 label: 'Good',
                 icon: FaCheckCircle
             };

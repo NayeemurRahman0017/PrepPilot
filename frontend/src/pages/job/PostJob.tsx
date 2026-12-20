@@ -35,8 +35,8 @@ const initialForm = {
     expiresAt: '',
 };
 
-const inputClassName = 'mt-1.5 block min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10';
-const textareaClassName = 'mt-1.5 block w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10';
+const inputClassName = 'mt-1.5 block min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10';
+const textareaClassName = 'mt-1.5 block w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10';
 
 const PostJob = () => {
     const [form, setForm] = useState(initialForm);
@@ -155,10 +155,10 @@ const PostJob = () => {
 
     return (
         <div className="job-posting-page mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-            <header className="job-posting-hero relative overflow-hidden rounded-3xl border border-blue-100 bg-linear-to-br from-white via-white to-blue-50 p-6 shadow-sm sm:p-8">
+            <header className="job-posting-hero relative overflow-hidden rounded-3xl border border-teal-100 bg-linear-to-br from-white via-white to-teal-50 p-6 shadow-sm sm:p-8">
                 <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="max-w-2xl">
-                        <div className="job-posting-hero-badge mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
+                        <div className="job-posting-hero-badge mb-4 inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">
                             <LuBriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
                             Employer workspace
                         </div>
@@ -170,7 +170,7 @@ const PostJob = () => {
                         </p>
                     </div>
                     <div className="job-posting-count-card flex w-full items-center gap-3 rounded-2xl border border-white bg-white/80 p-4 shadow-sm sm:w-auto sm:min-w-52">
-                        <span className="job-posting-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                        <span className="job-posting-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                             <LuBuilding2 className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <span>
@@ -179,7 +179,7 @@ const PostJob = () => {
                         </span>
                     </div>
                 </div>
-                <div aria-hidden="true" className="job-posting-hero-glow pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-blue-100/60 blur-3xl" />
+                <div aria-hidden="true" className="job-posting-hero-glow pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-teal-100/60 blur-3xl" />
             </header>
 
             {error && <div role="alert" className="alert alert-error rounded-xl">{error}</div>}
@@ -189,7 +189,7 @@ const PostJob = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                         <div className="mb-5 flex items-start gap-3">
-                            <span className="job-posting-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                            <span className="job-posting-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                                 <LuBriefcaseBusiness className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <div>
@@ -269,7 +269,7 @@ const PostJob = () => {
 
                     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                         <div className="mb-5 flex items-start gap-3">
-                            <span className="job-posting-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                            <span className="job-posting-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                                 <LuCircleHelp className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <div>
@@ -351,7 +351,7 @@ const PostJob = () => {
                                         step="1"
                                         value={form.minimumCandidateMatch || 0}
                                         onChange={handleChange}
-                                        className="range range-sm w-full !text-cyan-600 dark:!text-cyan-300 [--range-thumb:var(--color-cyan-500)] dark:[--range-thumb:var(--color-cyan-300)]"
+                                        className="range range-sm w-full !text-teal-600 dark:!text-teal-300 [--range-thumb:var(--color-teal-500)] dark:[--range-thumb:var(--color-teal-300)]"
                                         aria-label="Adjust minimum matching percentage"
                                     />
                                     <div id="minimumCandidateMatchHelp" className="mt-1 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -420,7 +420,7 @@ const PostJob = () => {
                             </label>
                         </div>
 
-                        <label className="job-posting-remote-control mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-blue-200 hover:bg-blue-50/50">
+                        <label className="job-posting-remote-control mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-teal-200 hover:bg-teal-50/50">
                             <input
                                 name="isRemote"
                                 type="checkbox"
@@ -517,8 +517,8 @@ const PostJob = () => {
                             </li>
                         </ul>
                     </section>
-                    <section className="job-posting-location-tip rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
-                        <LuMapPin className="h-5 w-5 text-blue-700" aria-hidden="true" />
+                    <section className="job-posting-location-tip rounded-2xl border border-teal-100 bg-teal-50/70 p-5">
+                        <LuMapPin className="h-5 w-5 text-teal-700" aria-hidden="true" />
                         <h2 className="mt-3 text-sm font-semibold text-slate-900">
                             A little more clarity goes a long way
                         </h2>
@@ -532,7 +532,7 @@ const PostJob = () => {
             <section aria-labelledby="my-job-postings" className="space-y-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Your activity</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Your activity</p>
                         <h2 id="my-job-postings" className="mt-1 text-xl font-bold tracking-tight text-slate-950">
                             My job postings
                         </h2>
@@ -573,10 +573,10 @@ const PostJob = () => {
                         {jobs.map((job) => (
                             <article
                                 key={job._id}
-                                className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-200 hover:shadow-md sm:p-5 md:flex-row md:items-center md:justify-between"
+                                className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-teal-200 hover:shadow-md sm:p-5 md:flex-row md:items-center md:justify-between"
                             >
                                 <div className="flex min-w-0 items-start gap-3">
-                                    <span                                     className="job-posting-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                                    <span                                     className="job-posting-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                                         <LuBuilding2 className="h-5 w-5" aria-hidden="true" />
                                     </span>
                                     <div className="min-w-0">
@@ -587,7 +587,7 @@ const PostJob = () => {
                                         <p className="mt-2 text-xs text-slate-500">
                                             Posted {new Date(job.createdAt).toLocaleDateString()}
                                         </p>
-                                        <p className="mt-1 text-xs font-medium text-blue-700">
+                                        <p className="mt-1 text-xs font-medium text-teal-700">
                                             Minimum match: {job.minimumCandidateMatch ?? 60}%
                                         </p>
                                     </div>

@@ -156,7 +156,7 @@ const QAGenerator = () => {
 
             <ErrorMessage message={error} onDismiss={() => setError('')} />
             {premiumLocked && (
-                <Link to="/pricing" className="inline-block text-sm font-semibold text-blue-700 underline">
+                <Link to="/pricing" className="inline-block text-sm font-semibold text-teal-700 underline">
                     Upgrade to Premium to generate custom interview questions
                 </Link>
             )}
@@ -185,7 +185,7 @@ const QAGenerator = () => {
                     {qaData.map((item, index) => (
                         <div key={index} className="card p-4">
                             <div className="flex items-start space-x-3">
-                                <span className="shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-medium">
+                                <span className="shrink-0 w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-sm font-medium">
                                     {index + 1}
                                 </span>
                                 <div className="flex-1">
@@ -194,7 +194,7 @@ const QAGenerator = () => {
                                         {item.category || 'technical'} · {item.difficulty || difficulty}
                                     </p>
                                     <details className="mt-2">
-                                        <summary className="text-sm text-blue-600 cursor-pointer hover:text-blue-700">
+                                        <summary className="text-sm text-teal-600 cursor-pointer hover:text-teal-700">
                                             Show Answer
                                         </summary>
                                         <div className="prose prose-sm mt-2 max-w-none rounded-lg bg-gray-50 p-3 text-gray-700">
@@ -223,7 +223,7 @@ const QAGenerator = () => {
                                                         }
 
                                                         return (
-                                                            <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-blue-900" {...props}>
+                                                            <code className="rounded bg-teal-100 px-1 py-0.5 font-mono text-teal-900" {...props}>
                                                                 {children}
                                                             </code>
                                                         );

@@ -9,7 +9,7 @@ const PDFDownloadButton = ({ title, content, form, template }) => {
     }).join('').trim().replace(/[. ]+$/g, '') || 'Resume';
     const fileName = `${safeTitle}.pdf`;
     const className = `flex h-9 w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg p-0 text-sm font-medium transition-colors sm:h-auto sm:w-auto sm:px-4 sm:py-2 ${content
-        ? 'bg-blue-600 text-white shadow-md hover:bg-blue-700 hover:shadow-lg'
+        ? 'bg-teal-600 text-white shadow-md hover:bg-teal-700 hover:shadow-lg'
         : 'cursor-not-allowed bg-gray-300 text-gray-500'}`;
 
     if (!content) {

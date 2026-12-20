@@ -8,7 +8,7 @@ const SessionList = ({ sessions, selectedSession, onSelectSession, onDeleteSessi
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Practice library</p>
                     <h2 className="mt-1 text-sm font-semibold text-slate-950 dark:text-slate-100">Your sessions</h2>
                 </div>
-                <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">{sessions.length}</span>
+                <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">{sessions.length}</span>
             </div>
 
             {sessions.length === 0 ? (
@@ -23,7 +23,7 @@ const SessionList = ({ sessions, selectedSession, onSelectSession, onDeleteSessi
                         <article
                             key={session._id}
                             className={`group rounded-xl border transition duration-200 ${selectedSession?._id === session._id
-                                ? 'border-blue-200 bg-blue-50/70 shadow-sm dark:border-blue-500/30 dark:bg-blue-500/10'
+                                ? 'border-teal-200 bg-teal-50/70 shadow-sm dark:border-teal-500/30 dark:bg-teal-500/10'
                                 : 'border-transparent hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/70'
                                 }`}
                         >
@@ -32,13 +32,13 @@ const SessionList = ({ sessions, selectedSession, onSelectSession, onDeleteSessi
                                     type="button"
                                     onClick={() => onSelectSession(session)}
                                     aria-current={selectedSession?._id === session._id ? 'true' : undefined}
-                                    className="min-w-0 flex-1 rounded-lg p-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                    className="min-w-0 flex-1 rounded-lg p-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                 >
                                     <span className="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{session.title}</span>
                                     <span className="mt-1 block truncate text-xs text-slate-500 dark:text-slate-400">{session.jobRole}</span>
                                     <span className="mt-2 flex flex-wrap items-center gap-2">
                                         <span className={`badge ${session.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-500/10 dark:text-green-300' :
-                                            session.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-300' :
+                                            session.status === 'in-progress' ? 'bg-teal-100 text-teal-800 dark:bg-teal-500/10 dark:text-teal-300' :
                                                 'bg-gray-100 text-gray-800 dark:bg-slate-700 dark:text-slate-200'
                                             }`}>
                                             {session.status}

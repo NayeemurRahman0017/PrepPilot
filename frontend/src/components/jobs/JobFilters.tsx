@@ -113,7 +113,7 @@ const JobFilters = ({ filters, onChange, onReset, isOpen, onToggle, hasAdvancedF
                     <div>
                         <label className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-700">
                             <span>Minimum match score</span>
-                            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-blue-700">{filters.minMatch || 0}%</span>
+                            <span className="rounded-full bg-teal-50 px-2 py-0.5 text-teal-700">{filters.minMatch || 0}%</span>
                         </label>
                         <input
                             aria-label="Minimum match score"
@@ -132,7 +132,7 @@ const JobFilters = ({ filters, onChange, onReset, isOpen, onToggle, hasAdvancedF
                 <div className="rounded-xl border border-amber-100 bg-amber-50 p-3">
                     <p className="text-xs font-semibold text-amber-900">Advanced filters are Premium</p>
                     <p className="mt-1 text-xs leading-5 text-amber-800">Filter by experience, posting date, remote status, and match score.</p>
-                    <Link to="/pricing" className="mt-2 inline-block text-xs font-semibold text-blue-700 hover:underline">
+                    <Link to="/pricing" className="mt-2 inline-block text-xs font-semibold text-teal-700 hover:underline">
                         Explore Premium
                     </Link>
                 </div>

@@ -75,7 +75,7 @@ const Support = () => {
     return (
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
             <header>
-                <p className="mb-2 flex items-center gap-2 text-sm font-medium text-blue-700">
+                <p className="mb-2 flex items-center gap-2 text-sm font-medium text-teal-700">
                     <LuLifeBuoy aria-hidden="true" /> PrepPilot support
                 </p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">How can we help?</h1>
@@ -127,7 +127,7 @@ const Support = () => {
                                     key={ticket._id}
                                     type="button"
                                     onClick={() => setSelectedId(ticket._id)}
-                                    className={`w-full rounded-xl border p-3 text-left transition ${selectedId === ticket._id ? 'border-blue-300 bg-blue-50' : 'border-slate-100 hover:border-slate-300'}`}
+                                    className={`w-full rounded-xl border p-3 text-left transition ${selectedId === ticket._id ? 'border-teal-300 bg-teal-50' : 'border-slate-100 hover:border-slate-300'}`}
                                 >
                                     <span className="flex items-center justify-between gap-2">
                                         <span className="truncate text-sm font-medium text-slate-800">{ticket.subject}</span>
@@ -156,7 +156,7 @@ const Support = () => {
                             </div>
                             <div className="max-h-112 space-y-3 overflow-y-auto py-4">
                                 {selectedTicket.messages.map((item) => (
-                                    <article key={item._id} className={`rounded-xl p-4 ${item.senderType === 'admin' ? 'bg-blue-50' : 'bg-slate-50'}`}>
+                                    <article key={item._id} className={`rounded-xl p-4 ${item.senderType === 'admin' ? 'bg-teal-50' : 'bg-slate-50'}`}>
                                         <div className="flex justify-between gap-3 text-xs">
                                             <strong className="text-slate-800">{item.senderType === 'admin' ? 'PrepPilot support' : 'You'}</strong>
                                             <time className="text-slate-500">{formatDate(item.createdAt)}</time>

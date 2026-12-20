@@ -74,8 +74,8 @@ const Sidebar = () => {
                 </section>
             </div>
 
-            <Link to="/profile" className="mt-1.25 flex flex-[0_0_auto] items-center gap-2.75 rounded-[13px] border border-base-300 px-2.5 py-3 text-base-content no-underline transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-sm">
-                <span className="grid size-9 flex-[0_0_36px] place-items-center overflow-hidden rounded-full bg-linear-to-br from-blue-400 to-blue-600 text-[.9rem] font-bold text-white" aria-hidden="true">
+            <Link to="/profile" className="mt-1.25 flex flex-[0_0_auto] items-center gap-2.75 rounded-[13px] border border-base-300 px-2.5 py-3 text-base-content no-underline transition-[border-color,box-shadow] hover:border-teal-300 hover:shadow-sm">
+                <span className="grid size-9 flex-[0_0_36px] place-items-center overflow-hidden rounded-full bg-linear-to-br from-teal-400 to-teal-600 text-[.9rem] font-bold text-white" aria-hidden="true">
                     {user?.profileImage && user.profileImage !== 'default-avatar.png' ? (
                         <img src={user.profileImage} alt="" />
                     ) : (

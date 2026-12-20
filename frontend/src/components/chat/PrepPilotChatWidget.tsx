@@ -210,13 +210,13 @@ const PrepPilotChatWidget = () => {
         <div className="font-(--font-family-ui) text-(--text-primary)">
             {isOpen && (
                 <section
-                    className="fixed bottom-23.5 right-6 z-1199 flex h-[min(680px,calc(100dvh-126px))] min-h-90 w-[calc(100vw-32px)] max-w-110 flex-col overflow-hidden rounded-[22px] border border-(--border-color) bg-(--bg-surface) shadow-[0_20px_60px_rgba(11,24,50,0.24)] max-[600px]:right-2.5 max-[600px]:bottom-20.5 max-[600px]:h-[min(680px,calc(100dvh-96px))] max-[600px]:w-[calc(100vw-20px)] max-[600px]:min-h-[min(360px,calc(100dvh-96px))] max-[600px]:rounded-[18px]"
+                    className="fixed bottom-23.5 right-6 z-1199 flex h-[min(680px,calc(100dvh-126px))] min-h-90 w-[calc(100vw-32px)] max-w-110 flex-col overflow-hidden rounded-[22px] border border-(--border-color) bg-(--bg-surface) shadow-[0_20px_60px_rgba(15,23,42,0.24)] max-[600px]:right-2.5 max-[600px]:bottom-20.5 max-[600px]:h-[min(680px,calc(100dvh-96px))] max-[600px]:w-[calc(100vw-20px)] max-[600px]:min-h-[min(360px,calc(100dvh-96px))] max-[600px]:rounded-[18px]"
                     aria-label="PrepPilot Assistant chat"
                     aria-live="polite"
                 >
-                    <header className="flex min-h-18.75 items-center justify-between gap-3 border-b border-(--border-color) bg-[radial-gradient(circle_at_85%_0,rgba(139,92,246,0.12),transparent_38%),var(--bg-surface)] px-4.25 py-3.5 max-[380px]:min-h-17 max-[380px]:px-3">
+                    <header className="flex min-h-18.75 items-center justify-between gap-3 border-b border-(--border-color) bg-[radial-gradient(circle_at_85%_0,rgba(16, 185, 129,0.12),transparent_38%),var(--bg-surface)] px-4.25 py-3.5 max-[380px]:min-h-17 max-[380px]:px-3">
                         <div className="flex min-w-0 items-center gap-2.75">
-                            <span className="grid size-10.75 shrink-0 place-items-center rounded-[14px] bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] text-white max-[380px]:size-9.75"><LuBot className="size-5.75" aria-hidden="true" /></span>
+                            <span className="grid size-10.75 shrink-0 place-items-center rounded-[14px] bg-linear-to-br from-[#14b8a6] to-[#10b981] text-white max-[380px]:size-9.75"><LuBot className="size-5.75" aria-hidden="true" /></span>
                             <span className="flex min-w-0 flex-col items-start gap-1">
                                 <strong className="max-w-60 overflow-hidden text-ellipsis whitespace-nowrap text-[.94rem] font-bold text-(--text-primary) max-[380px]:max-w-43.75 max-[380px]:text-[.86rem]">PrepPilot Assistant</strong>
                                 <small className="inline-flex items-center gap-1.5 text-[.69rem] text-(--text-muted)"><span className="size-1.75 rounded-full bg-green-500 shadow-[0_0_0_3px_rgba(34,197,94,0.12)]" /> Read-only career chat</small>
@@ -246,7 +246,7 @@ const PrepPilotChatWidget = () => {
                     </header>
 
                     <div className="mx-3.75 mb-1.75 mt-3 flex gap-1.25 rounded-xl border border-(--border-color) bg-(--bg-surface-2) p-1" aria-label="Assistant mode">
-                        <button type="button" className="flex min-h-8.5 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[9px] bg-(--bg-surface) px-2 py-1.5 text-[.72rem] font-semibold text-[#4f7df3] shadow-sm" aria-pressed="true">
+                        <button type="button" className="flex min-h-8.5 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[9px] bg-(--bg-surface) px-2 py-1.5 text-[.72rem] font-semibold text-[#14b8a6] shadow-sm" aria-pressed="true">
                             <LuMessageCircle className="size-3.75" aria-hidden="true" /> Chat Mode
                         </button>
                         <button
@@ -257,14 +257,14 @@ const PrepPilotChatWidget = () => {
                             aria-label="Agent Mode. Coming soon."
                         >
                             <LuSparkles className="size-3.75" aria-hidden="true" /> Agent Mode
-                            <span className="whitespace-nowrap rounded-full bg-violet-500/10 px-1.5 py-0.75 text-[.55rem] font-bold text-violet-500 max-[380px]:px-1 max-[380px]:text-[.5rem]">Coming soon</span>
+                            <span className="whitespace-nowrap rounded-full bg-emerald-500/10 px-1.5 py-0.75 text-[.55rem] font-bold text-emerald-500 max-[380px]:px-1 max-[380px]:text-[.5rem]">Coming soon</span>
                         </button>
                     </div>
 
                     <div className="flex min-h-10.5 items-center justify-between gap-2 border-b border-(--border-color) px-4 py-1.5 max-[380px]:px-3">
                         <button
                             type="button"
-                            className="inline-flex min-w-0 items-center gap-2 text-left text-[.75rem] font-semibold text-(--text-primary) hover:text-[#4f7df3]"
+                            className="inline-flex min-w-0 items-center gap-2 text-left text-[.75rem] font-semibold text-(--text-primary) hover:text-[#14b8a6]"
                             onClick={() => setIsHistoryExpanded((expanded) => !expanded)}
                             aria-expanded={isHistoryExpanded}
                             aria-controls="career-chat-history-list"
@@ -279,7 +279,7 @@ const PrepPilotChatWidget = () => {
                             <LuPanelLeftOpen className="size-4 shrink-0 text-(--text-muted)" aria-hidden="true" />
                         </button>
                         <div className="flex items-center gap-1">
-                            <button type="button" className="inline-flex items-center gap-1 rounded-lg border border-blue-500/20 bg-blue-500/5 px-2.5 py-1.5 text-[.68rem] font-semibold text-[#4f7df3] hover:bg-blue-500/10 disabled:cursor-not-allowed disabled:opacity-50" onClick={startNewConversation} disabled={isSending}>
+                            <button type="button" className="inline-flex items-center gap-1 rounded-lg border border-teal-500/20 bg-teal-500/5 px-2.5 py-1.5 text-[.68rem] font-semibold text-[#14b8a6] hover:bg-teal-500/10 disabled:cursor-not-allowed disabled:opacity-50" onClick={startNewConversation} disabled={isSending}>
                                 <LuPlus className="size-3.5" aria-hidden="true" /> New chat
                             </button>
                         </div>
@@ -301,7 +301,7 @@ const PrepPilotChatWidget = () => {
                     >
                         <header className="flex min-h-19 items-center justify-between gap-3 border-b border-(--border-color) px-4 py-3">
                             <div className="flex min-w-0 items-center gap-3">
-                                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-500/10 text-[#4f7df3]">
+                                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-500/10 text-[#14b8a6]">
                                     <LuMessageCircle className="size-5" aria-hidden="true" />
                                 </span>
                                 <span className="flex min-w-0 flex-col gap-1">
@@ -321,7 +321,7 @@ const PrepPilotChatWidget = () => {
                         </header>
 
                         <div className="border-b border-(--border-color) p-3">
-                            <label className="flex h-10 items-center gap-2 rounded-xl border border-(--border-color) bg-(--bg-surface-2) px-3 text-(--text-secondary) focus-within:border-blue-400">
+                            <label className="flex h-10 items-center gap-2 rounded-xl border border-(--border-color) bg-(--bg-surface-2) px-3 text-(--text-secondary) focus-within:border-teal-400">
                                 <LuSearch className="size-4 shrink-0" aria-hidden="true" />
                                 <input
                                     className="min-w-0! flex-1! border-0! bg-transparent! text-xs! text-(--text-primary)! shadow-none! outline-none! placeholder:text-(--text-secondary)! [&::-webkit-search-cancel-button]:hidden"
@@ -352,7 +352,7 @@ const PrepPilotChatWidget = () => {
                                 <nav className="flex flex-col gap-1" aria-label="Saved conversations">
                                     {filteredConversations.map((conversation) => (
                                         <div
-                                            className={`group flex min-w-0 items-center gap-1 rounded-xl border p-1 transition-colors ${conversation._id === conversationId ? 'border-blue-500/25 bg-blue-500/[0.07]' : 'border-transparent hover:border-(--border-color) hover:bg-(--bg-surface-2)'}`}
+                                            className={`group flex min-w-0 items-center gap-1 rounded-xl border p-1 transition-colors ${conversation._id === conversationId ? 'border-teal-500/25 bg-teal-500/[0.07]' : 'border-transparent hover:border-(--border-color) hover:bg-(--bg-surface-2)'}`}
                                             key={conversation._id}
                                         >
                                             <button
@@ -362,11 +362,11 @@ const PrepPilotChatWidget = () => {
                                                 disabled={isSending || isLoadingHistory}
                                                 aria-current={conversation._id === conversationId ? 'true' : undefined}
                                             >
-                                                <span className={`grid size-8 shrink-0 place-items-center rounded-[10px] ${conversation._id === conversationId ? 'bg-blue-500/15 text-[#4f7df3]' : 'bg-(--bg-surface-2) text-(--text-muted)'}`}>
+                                                <span className={`grid size-8 shrink-0 place-items-center rounded-[10px] ${conversation._id === conversationId ? 'bg-teal-500/15 text-[#14b8a6]' : 'bg-(--bg-surface-2) text-(--text-muted)'}`}>
                                                     <LuMessageCircle className="size-4" aria-hidden="true" />
                                                 </span>
                                                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                                    <span className={`truncate text-xs font-medium ${conversation._id === conversationId ? 'text-[#4f7df3]' : 'text-(--text-primary)'}`}>
+                                                    <span className={`truncate text-xs font-medium ${conversation._id === conversationId ? 'text-[#14b8a6]' : 'text-(--text-primary)'}`}>
                                                         {conversation.title || 'New conversation'}
                                                     </span>
                                                     <span className="text-[.64rem] text-(--text-muted)">
@@ -405,7 +405,7 @@ const PrepPilotChatWidget = () => {
                         <div className="border-t border-(--border-color) p-3">
                             <button
                                 type="button"
-                                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#4f7df3] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#3564df] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#14b8a6] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0d9488] disabled:cursor-not-allowed disabled:opacity-50"
                                 onClick={startNewConversation}
                                 disabled={isSending}
                             >
@@ -417,12 +417,12 @@ const PrepPilotChatWidget = () => {
                     <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto overscroll-contain px-4 py-4.25 [scrollbar-color:var(--border-color)_transparent] scrollbar-thin" role="log" aria-label="Messages">
                         {isLoadingHistory ? (
                             <div className="flex min-h-full flex-col items-center justify-center px-1 py-3.75 text-center">
-                                <span className="mb-2.5 size-5.75 animate-spin rounded-full border-2 border-(--border-color) border-t-[#4f7df3]" aria-hidden="true" />
+                                <span className="mb-2.5 size-5.75 animate-spin rounded-full border-2 border-(--border-color) border-t-[#14b8a6]" aria-hidden="true" />
                                 <p className="m-0 max-w-77.5 text-[.78rem] leading-relaxed text-(--text-muted)">Loading your conversations…</p>
                             </div>
                         ) : messages.length === 0 ? (
                             <div className="flex min-h-full flex-col items-center justify-center px-1 py-3.75 text-center">
-                                <span className="mb-3 grid size-12 place-items-center rounded-2xl border border-blue-500/15 bg-blue-500/10 text-[#4f7df3]"><LuSparkles className="size-6" aria-hidden="true" /></span>
+                                <span className="mb-3 grid size-12 place-items-center rounded-2xl border border-teal-500/15 bg-teal-500/10 text-[#14b8a6]"><LuSparkles className="size-6" aria-hidden="true" /></span>
                                 <h2 className="mb-1.75 mt-0 text-[.98rem] font-bold text-(--text-primary)">Let's move your career forward</h2>
                                 <p className="m-0 max-w-77.5 text-[.78rem] leading-relaxed text-(--text-muted)">Ask about your resume, assessments, interviews, or next career step.</p>
                                 <div className="mt-5 flex w-full max-w-85 flex-col items-stretch gap-1.75">
@@ -430,7 +430,7 @@ const PrepPilotChatWidget = () => {
                                         <button
                                             type="button"
                                             key={prompt}
-                                            className="rounded-[11px] border border-(--border-color) bg-(--bg-surface) px-2.75 py-2.25 text-left text-[.73rem] text-(--text-primary) hover:border-blue-400/50 hover:bg-blue-500/5"
+                                            className="rounded-[11px] border border-(--border-color) bg-(--bg-surface) px-2.75 py-2.25 text-left text-[.73rem] text-(--text-primary) hover:border-teal-400/50 hover:bg-teal-500/5"
                                             onClick={() => {
                                                 setInput(prompt);
                                                 inputRef.current?.focus();
@@ -448,9 +448,9 @@ const PrepPilotChatWidget = () => {
                                     key={message._id || `${message.role}-${message.createdAt}-${index}`}
                                 >
                                     {message.role === 'assistant' && (
-                                        <span className="grid size-6.75 shrink-0 place-items-center rounded-[9px] bg-blue-500/10 text-[#4f7df3]"><LuBot className="size-4" aria-hidden="true" /></span>
+                                        <span className="grid size-6.75 shrink-0 place-items-center rounded-[9px] bg-teal-500/10 text-[#14b8a6]"><LuBot className="size-4" aria-hidden="true" /></span>
                                     )}
-                                    <div className={`max-w-[84%] wrap-anywhere rounded-[15px] border border-(--border-color) bg-(--bg-surface-2) px-3 py-2.5 text-[.8rem] leading-relaxed text-(--text-primary) [&_a]:text-[#4f7df3] [&_a]:underline [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:font-bold [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-bold [&_li+li]:mt-1 [&_ol]:my-1 [&_ol]:pl-5 [&_p]:my-1 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-900/10 [&_pre]:p-2 [&_ul]:my-1 [&_ul]:pl-5 ${message.role === 'assistant' ? 'rounded-bl-sm' : 'rounded-bl-[15px] rounded-br-sm border-transparent bg-linear-to-br from-[#4f7df3] to-[#5e72e4] text-white [&_a]:text-white'}`}>
+                                    <div className={`max-w-[84%] wrap-anywhere rounded-[15px] border border-(--border-color) bg-(--bg-surface-2) px-3 py-2.5 text-[.8rem] leading-relaxed text-(--text-primary) [&_a]:text-[#14b8a6] [&_a]:underline [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:font-bold [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:font-bold [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-bold [&_li+li]:mt-1 [&_ol]:my-1 [&_ol]:pl-5 [&_p]:my-1 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-900/10 [&_pre]:p-2 [&_ul]:my-1 [&_ul]:pl-5 ${message.role === 'assistant' ? 'rounded-bl-sm' : 'rounded-bl-[15px] rounded-br-sm border-transparent bg-linear-to-br from-[#14b8a6] to-[#0d9488] text-white [&_a]:text-white'}`}>
                                         {message.role === 'assistant' ? (
                                             <ReactMarkdown>{message.content}</ReactMarkdown>
                                         ) : (
@@ -495,7 +495,7 @@ const PrepPilotChatWidget = () => {
                             />
                             <button
                                 type="submit"
-                                className="grid size-10.75 shrink-0 place-items-center rounded-[13px] bg-[#4f7df3] text-white hover:bg-[#3564df] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="grid size-10.75 shrink-0 place-items-center rounded-[13px] bg-[#14b8a6] text-white hover:bg-[#0d9488] disabled:cursor-not-allowed disabled:opacity-50"
                                 aria-label="Send message"
                                 disabled={!input.trim() || isSending}
                             >
@@ -511,9 +511,9 @@ const PrepPilotChatWidget = () => {
 
             <button
                 type="button"
-                className={`fixed bottom-6 right-6 z-1200 inline-flex items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[600px]:bottom-4 max-[600px]:right-4 ${isOpen
-                    ? 'size-10.5 min-w-10.5 bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] p-0 text-white shadow-md hover:translate-y-0 max-[600px]:size-9.5 max-[600px]:min-w-9.5'
-                    : 'h-14.5 min-w-14.5 gap-2.25 bg-linear-to-br from-[#4f7df3] to-[#8b5cf6] px-4.75 text-[.88rem] font-bold text-white shadow-[0_10px_28px_rgba(58,91,190,0.34)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(58,91,190,0.4)] max-[600px]:h-13.5 max-[600px]:px-4 animate-bounce'}`}
+                className={`fixed bottom-6 right-6 z-1200 inline-flex items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-teal-400 max-[600px]:bottom-4 max-[600px]:right-4 ${isOpen
+                    ? 'size-10.5 min-w-10.5 bg-linear-to-br from-[#14b8a6] to-[#10b981] p-0 text-white shadow-md hover:translate-y-0 max-[600px]:size-9.5 max-[600px]:min-w-9.5'
+                    : 'h-14.5 min-w-14.5 gap-2.25 bg-linear-to-br from-[#14b8a6] to-[#10b981] px-4.75 text-[.88rem] font-bold text-white shadow-[0_10px_28px_rgba(13, 148, 136,0.34)] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(13, 148, 136,0.4)] max-[600px]:h-13.5 max-[600px]:px-4 animate-bounce'}`}
                 onClick={() => setIsOpen((open) => !open)}
                 aria-label={isOpen ? 'Close PrepPilot Assistant' : 'Open PrepPilot Assistant'}
                 aria-expanded={isOpen}

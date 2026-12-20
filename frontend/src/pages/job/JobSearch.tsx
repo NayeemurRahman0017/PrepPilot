@@ -374,17 +374,17 @@ const JobSearch = () => {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5 px-4 py-8 sm:px-6 lg:px-8">
-            <header className="flex flex-col gap-4 rounded-3xl border border-blue-100 bg-linear-to-br from-white via-white to-blue-50 p-5 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 sm:flex-row sm:items-end sm:justify-between sm:p-7">
+            <header className="flex flex-col gap-4 rounded-3xl border border-teal-100 bg-linear-to-br from-white via-white to-teal-50 p-5 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950 sm:flex-row sm:items-end sm:justify-between sm:p-7">
                 <div>
-                    <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-400">
+                    <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
                         <LuSparkles aria-hidden="true" /> Your next opportunity
                     </p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Find work that fits.</h1>
                     <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Explore roles from PrepPilot and trusted job sources.</p>
                 </div>
                 {jobs.length > 0 && (
-                    <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-blue-100 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                        <LuBriefcaseBusiness className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-teal-100 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                        <LuBriefcaseBusiness className="text-teal-600 dark:text-teal-400" aria-hidden="true" />
                         {jobs.length} {jobs.length === 1 ? 'role' : 'roles'} in view
                     </span>
                 )}
@@ -393,7 +393,7 @@ const JobSearch = () => {
             {entitlements.jobDescriptionMatching ? (
                 <JobDescriptionMatcher />
             ) : (
-                <section className="flex flex-col gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <section className="flex flex-col gap-3 rounded-2xl border border-teal-100 bg-teal-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                     <div>
                         <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">AI job-description matching</h2>
                         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Compare a resume with a role description using the Premium matcher.</p>
@@ -525,7 +525,7 @@ const JobSearch = () => {
                         <JobLoadingSkeleton />
                     ) : jobs.length === 0 ? (
                         <div className="card border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
-                            <div className="mb-4 flex justify-center text-5xl text-blue-500" aria-hidden="true">
+                            <div className="mb-4 flex justify-center text-5xl text-teal-500" aria-hidden="true">
                                 <FaSearch />
                             </div>
                             <h3 className="mb-2 text-lg font-semibold text-slate-900 sm:text-xl">No jobs found</h3>

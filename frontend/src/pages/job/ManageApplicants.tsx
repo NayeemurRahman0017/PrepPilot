@@ -17,7 +17,7 @@ const STATUS_STYLES = {
     processing: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-500/10 dark:text-amber-300',
     'under-review': 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-500/10 dark:text-amber-300',
     applied: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300',
-    'interview-scheduled': 'border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-300',
+    'interview-scheduled': 'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-400/20 dark:bg-teal-500/10 dark:text-teal-300',
 };
 
 const formatStatus = (status) => (status || 'applied')
@@ -159,7 +159,7 @@ const ManageApplicants = () => {
 
             <header className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-end sm:justify-between sm:p-7">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300">
                         Applicant review
                     </p>
                     <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">

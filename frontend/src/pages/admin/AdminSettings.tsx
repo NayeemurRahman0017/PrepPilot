@@ -45,7 +45,7 @@ const AdminSettings = () => {
     return (
         <div className="admin-settings-page mx-auto max-w-5xl space-y-6">
             <header>
-                <p className="mb-2 text-sm font-medium text-blue-700">Workspace preferences</p>
+                <p className="mb-2 text-sm font-medium text-teal-700">Workspace preferences</p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Settings & security</h1>
                 <p className="mt-2 text-sm text-slate-500">Manage your administrator account and access credentials.</p>
             </header>
@@ -54,7 +54,7 @@ const AdminSettings = () => {
 
             <section className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                 <div className="admin-profile-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><LuShieldCheck className="h-5 w-5" /></div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><LuShieldCheck className="h-5 w-5" /></div>
                     <h2 className="mt-5 text-lg font-semibold text-slate-900">Administrator profile</h2>
                     <p className="mt-1 text-sm text-slate-500">Your account identity and access role.</p>
                     <dl className="mt-6 space-y-4">
@@ -79,7 +79,7 @@ const AdminSettings = () => {
 
                 <form onSubmit={changePassword} className="admin-password-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
                     <div className="flex items-start gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><LuKeyRound className="h-5 w-5" /></span>
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><LuKeyRound className="h-5 w-5" /></span>
                         <div>
                             <h2 className="text-lg font-semibold text-slate-900">Change password</h2>
                             <p className="mt-1 text-sm text-slate-500">Verify your current password before setting a new one.</p>
@@ -88,16 +88,16 @@ const AdminSettings = () => {
                     <div className="mt-6 space-y-4">
                         <label className="block text-sm font-medium text-slate-700">
                             Current password
-                            <input required type="password" autoComplete="current-password" value={passwords.currentPassword} onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required type="password" autoComplete="current-password" value={passwords.currentPassword} onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                         </label>
                         <label className="block text-sm font-medium text-slate-700">
                             New password
-                            <input required type="password" minLength="8" autoComplete="new-password" value={passwords.newPassword} onChange={(event) => setPasswords({ ...passwords, newPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required type="password" minLength="8" autoComplete="new-password" value={passwords.newPassword} onChange={(event) => setPasswords({ ...passwords, newPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                             <span className="mt-1.5 block text-xs font-normal text-slate-500">8+ characters, uppercase and lowercase letters, number, and special character.</span>
                         </label>
                         <label className="block text-sm font-medium text-slate-700">
                             Confirm new password
-                            <input required type="password" minLength="8" autoComplete="new-password" value={passwords.confirmPassword} onChange={(event) => setPasswords({ ...passwords, confirmPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required type="password" minLength="8" autoComplete="new-password" value={passwords.confirmPassword} onChange={(event) => setPasswords({ ...passwords, confirmPassword: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                         </label>
                     </div>
                     <button disabled={saving} className="mt-6 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 sm:w-auto">

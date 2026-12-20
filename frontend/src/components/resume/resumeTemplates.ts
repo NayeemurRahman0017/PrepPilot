@@ -11,9 +11,9 @@ export const RESUME_TEMPLATES = [
     {
         id: 'modern',
         name: 'Modern Professional',
-        description: 'Clean, modern layout with a blue accent theme',
+        description: 'Clean, modern layout with a teal accent theme',
         preview: LuFileText,
-        color: 'blue',
+        color: 'teal',
         bestFor: 'Tech, Engineering, Startups',
     },
     {
@@ -29,7 +29,7 @@ export const RESUME_TEMPLATES = [
         name: 'Creative Designer',
         description: 'Bold, colorful, portfolio-focused',
         preview: LuPalette,
-        color: 'purple',
+        color: 'emerald',
         bestFor: 'Design, Marketing, Creative',
     },
     {
@@ -53,7 +53,7 @@ export const RESUME_TEMPLATES = [
         name: 'Two-Column Pro',
         description: 'Sidebar with skills/contact, main content area',
         preview: LuColumns2,
-        color: 'indigo',
+        color: 'teal',
         bestFor: 'Product, Business, General',
     },
 ];

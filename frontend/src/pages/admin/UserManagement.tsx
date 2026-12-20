@@ -89,7 +89,7 @@ const UserManagement = () => {
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-2 text-sm font-medium text-blue-700">Account management</p>
+          <p className="mb-2 text-sm font-medium text-teal-700">Account management</p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">User Management</h1>
           <p className="mt-2 text-sm text-slate-500">Manage all registered users and their roles.</p>
         </div>
@@ -98,7 +98,7 @@ const UserManagement = () => {
             <LuUsers className="h-4 w-4 text-slate-400" aria-hidden="true" />
             {(pagination.total || 0).toLocaleString()} total users
           </div>
-          <Link to="/admin/users/add" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:w-auto">
+          <Link to="/admin/users/add" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 sm:w-auto">
             <LuPlus className="h-4 w-4" aria-hidden="true" /> Add User
           </Link>
         </div>
@@ -122,14 +122,14 @@ const UserManagement = () => {
                 value={search}
                 onChange={(event) => { setSearch(event.target.value); setPage(1); }}
                 aria-label="Search users by name or email"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
               />
             </label>
             <select
               value={roleFilter}
               onChange={(event) => { setRoleFilter(event.target.value); setPage(1); }}
               aria-label="Filter users by role"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
             >
               <option value="">All roles</option>
               {Object.entries(ROLES).map(([key, role]) => (
@@ -140,7 +140,7 @@ const UserManagement = () => {
               value={statusFilter}
               onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}
               aria-label="Filter users by status"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
             >
               <option value="">All statuses</option>
               {Object.entries(STATUSES).map(([key, status]) => (
@@ -179,7 +179,7 @@ const UserManagement = () => {
                 const roleColor = {
                   superadmin: 'bg-rose-50 text-rose-700',
                   moderator: 'bg-amber-50 text-amber-700',
-                  jobposter: 'bg-sky-50 text-sky-700',
+                  jobposter: 'bg-teal-50 text-teal-700',
                   user: 'bg-slate-100 text-slate-600',
                 }[user.role] || 'bg-slate-100 text-slate-600';
                 const statusColor = {
@@ -192,7 +192,7 @@ const UserManagement = () => {
                   <tr key={user._id} className="transition-colors hover:bg-slate-50/70">
                     <td className="whitespace-nowrap px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-700">
                           {user.name?.charAt(0)?.toUpperCase() || 'U'}
                         </span>
                         <span className="min-w-0">
@@ -226,7 +226,7 @@ const UserManagement = () => {
                         <button
                           type="button"
                           onClick={() => setSelectedUser(user)}
-                          className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-700"
+                          className="rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
                           title="Edit user"
                           aria-label={`Edit ${user.name || 'user'}`}
                         >

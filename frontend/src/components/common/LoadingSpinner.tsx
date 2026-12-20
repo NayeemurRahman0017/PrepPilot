@@ -14,8 +14,8 @@ const LoadingSpinner = ({ size = 'md', fullScreen = false }) => {
     return (
         <div className="flex justify-center items-center">
             <div
-                className={`${sizeClasses[size]} rounded-full border-t-blue-600 border-b-blue-600 animate-spin`}
-                style={{ borderColor: 'transparent', borderTopColor: '#2563eb', borderBottomColor: '#2563eb' }}
+                className={`${sizeClasses[size]} rounded-full border-t-teal-600 border-b-teal-600 animate-spin`}
+                style={{ borderColor: 'transparent', borderTopColor: '#0d9488', borderBottomColor: '#0d9488' }}
             />
         </div>
     );

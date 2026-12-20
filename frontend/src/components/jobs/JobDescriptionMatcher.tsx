@@ -9,7 +9,7 @@ const selectClassName = 'select select-bordered w-full mt-1.5 min-h-11';
 const textareaClassName = 'textarea textarea-bordered w-full mt-1.5 min-h-48 resize-y leading-6';
 const scoreColorClasses = {
     green: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-    blue: 'border-blue-500/20 bg-blue-500/10 text-blue-700 dark:text-blue-300',
+    teal: 'border-teal-500/20 bg-teal-500/10 text-teal-700 dark:text-teal-300',
     yellow: 'border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300',
     red: 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300',
 };
@@ -75,7 +75,7 @@ const JobDescriptionMatcher = () => {
     return (
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="mb-5 flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
                     <LuSparkles className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -83,7 +83,7 @@ const JobDescriptionMatcher = () => {
                         <h2 className="text-base font-semibold tracking-tight text-slate-950">
                             Match a resume to a job description
                         </h2>
-                        <span className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
+                        <span className="rounded-full border border-teal-100 bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:border-teal-400/20 dark:bg-teal-400/10 dark:text-teal-300">
                             Premium
                         </span>
                     </div>
@@ -153,7 +153,7 @@ const JobDescriptionMatcher = () => {
                     <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200" role="alert">
                         <p>{error}</p>
                         {premiumLocked && (
-                            <Link to="/pricing" className="mt-2 inline-block font-semibold text-blue-700 underline dark:text-blue-300">
+                            <Link to="/pricing" className="mt-2 inline-block font-semibold text-teal-700 underline dark:text-teal-300">
                                 Upgrade to Premium
                             </Link>
                         )}
@@ -162,7 +162,7 @@ const JobDescriptionMatcher = () => {
 
                 {resumes.length === 0 && (
                     <p className="text-sm text-slate-600">
-                        <Link to="/resume" className="font-semibold text-blue-700 underline">Create a resume</Link> to use this matcher.
+                        <Link to="/resume" className="font-semibold text-teal-700 underline">Create a resume</Link> to use this matcher.
                     </p>
                 )}
 
@@ -178,7 +178,7 @@ const JobDescriptionMatcher = () => {
                             {match.job?.title || 'Job'}{match.job?.company ? ` at ${match.job.company}` : ''}
                         </h3>
                         <p
-                            className={`rounded-full border px-3 py-1 text-xl font-bold ${scoreColorClasses[match.category?.color] || scoreColorClasses.blue
+                            className={`rounded-full border px-3 py-1 text-xl font-bold ${scoreColorClasses[match.category?.color] || scoreColorClasses.teal
                                 }`}
                             aria-label={`Match score: ${match.match?.overallScore}%`}
                         >

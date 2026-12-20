@@ -54,7 +54,7 @@ const AdminAptitudeTests = () => {
         <div className="mx-auto max-w-7xl space-y-6">
             <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="mb-2 text-sm font-medium text-blue-700">Learning analytics</p>
+                    <p className="mb-2 text-sm font-medium text-teal-700">Learning analytics</p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Aptitude tests</h1>
                     <p className="mt-2 text-sm text-slate-500">Track learner progress and test outcomes.</p>
                 </div>
@@ -70,7 +70,7 @@ const AdminAptitudeTests = () => {
                         <h2 className="font-semibold text-slate-900">Test activity</h2>
                         <p className="mt-1 text-xs text-slate-500">Recent tests and their completion status.</p>
                     </div>
-                    <button onClick={refreshTests} className="self-start rounded-lg px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 sm:self-auto">Refresh</button>
+                    <button onClick={refreshTests} className="self-start rounded-lg px-3 py-2 text-sm font-medium text-teal-700 hover:bg-teal-50 sm:self-auto">Refresh</button>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="min-w-180 divide-y divide-slate-100 text-left">
@@ -94,7 +94,7 @@ const AdminAptitudeTests = () => {
                                     </td>
                                     <td className="whitespace-nowrap px-5 py-4">
                                         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-                                            <LuChartNoAxesColumnIncreasing className="h-4 w-4 text-blue-600" />
+                                            <LuChartNoAxesColumnIncreasing className="h-4 w-4 text-teal-600" />
                                             {test.score || 0}/{test.totalQuestions || 0}
                                             <span className="font-normal text-slate-500">({test.percentage || 0}%)</span>
                                         </div>

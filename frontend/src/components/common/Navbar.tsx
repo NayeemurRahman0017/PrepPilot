@@ -16,19 +16,19 @@ import BrandMark from './BrandMark';
 const dropdownLinkCls = ({ isActive }) =>
     `flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm transition-colors
      ${isActive
-        ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium'
+        ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium'
         : 'text-[color:var(--text-secondary)] hover:bg-[color:var(--bg-surface-2)] hover:text-[color:var(--text-primary)]'}`;
 
 const desktopLinkCls = ({ isActive }) =>
     `px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 hidden lg:inline-block
      ${isActive
-        ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
+        ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400'
         : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-surface-2)]'}`;
 
 const mobileLinkCls = ({ isActive }) =>
     `flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm transition-colors lg:hidden
      ${isActive
-        ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium'
+        ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium'
         : 'text-[color:var(--text-secondary)] hover:bg-[color:var(--bg-surface-2)] hover:text-[color:var(--text-primary)]'}`;
 
 /* ─── Component ───────────────────────────────────────────────── */
@@ -148,7 +148,7 @@ const Navbar = () => {
 
                     {/* ── Logo ── */}
                     <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-                        <BrandMark className="size-8 rounded-xl bg-blue-600 text-white shadow-md transition-shadow group-hover:shadow-blue-500/40" />
+                        <BrandMark className="size-8 rounded-xl bg-teal-600 text-white shadow-md transition-shadow group-hover:shadow-teal-500/40" />
                         <span className="text-lg font-bold tracking-tight">PrepPilot</span>
                     </Link>
 
@@ -172,12 +172,12 @@ const Navbar = () => {
                                         setNotificationsOpen(false);
                                     }}
                                     className="flex items-center gap-2 px-2 py-1.5 rounded-xl transition-colors
-                                        hover:bg-(--bg-surface-2) focus-visible:ring-2 focus-visible:ring-blue-500"
+                                        hover:bg-(--bg-surface-2) focus-visible:ring-2 focus-visible:ring-teal-500"
                                     aria-expanded={dropdownOpen}
                                     aria-haspopup="true"
                                 >
                                     {/* Avatar */}
-                                    <div className="w-7 h-7 rounded-full bg-linear-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-xs font-bold overflow-hidden shrink-0">
+                                    <div className="w-7 h-7 rounded-full bg-linear-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white text-xs font-bold overflow-hidden shrink-0">
                                         {user.profileImage && user.profileImage !== 'default-avatar.png' ? (
                                             <img src={user.profileImage} alt="" className="w-full h-full object-cover" />
                                         ) : (
@@ -303,14 +303,14 @@ const Navbar = () => {
                                         setNotificationsOpen((open) => !open);
                                         setDropdownOpen(false);
                                     }}
-                                    className="relative inline-flex size-9 items-center justify-center rounded-xl border border-base-300 bg-base-100 text-base-content transition hover:bg-base-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                    className="relative inline-flex size-9 items-center justify-center rounded-xl border border-base-300 bg-base-100 text-base-content transition hover:bg-base-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                     aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
                                     aria-expanded={notificationsOpen}
                                     aria-haspopup="true"
                                 >
                                     <LuBell className="size-4.5" aria-hidden="true" />
                                     {unreadCount > 0 && (
-                                        <span className="absolute -right-1 -top-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-cyan-600 px-1 text-[10px] font-bold leading-none text-white">
+                                        <span className="absolute -right-1 -top-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-teal-600 px-1 text-[10px] font-bold leading-none text-white">
                                             {unreadCount > 99 ? '99+' : unreadCount}
                                         </span>
                                     )}
@@ -331,7 +331,7 @@ const Navbar = () => {
                                                 <button
                                                     type="button"
                                                     onClick={handleMarkAllNotificationsRead}
-                                                    className="text-xs font-semibold text-cyan-700 hover:underline dark:text-cyan-300"
+                                                    className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-300"
                                                 >
                                                     Mark all read
                                                 </button>
@@ -347,11 +347,11 @@ const Navbar = () => {
                                                     key={notification._id}
                                                     type="button"
                                                     onClick={() => handleNotificationClick(notification)}
-                                                    className={`block w-full border-b border-(--border-color) px-4 py-3 text-left transition last:border-b-0 hover:bg-(--bg-surface-2) ${notification.isRead ? '' : 'bg-cyan-500/5'}`}
+                                                    className={`block w-full border-b border-(--border-color) px-4 py-3 text-left transition last:border-b-0 hover:bg-(--bg-surface-2) ${notification.isRead ? '' : 'bg-teal-500/5'}`}
                                                 >
                                                     <span className="flex items-start gap-2">
                                                         {!notification.isRead && (
-                                                            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-cyan-500" aria-hidden="true" />
+                                                            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-teal-500" aria-hidden="true" />
                                                         )}
                                                         <span className="min-w-0 flex-1">
                                                             <span className="block text-sm font-semibold">{notification.title}</span>
@@ -369,7 +369,7 @@ const Navbar = () => {
                                         <Link
                                             to="/notifications"
                                             onClick={() => setNotificationsOpen(false)}
-                                            className="block border-t border-(--border-color) px-4 py-3 text-center text-xs font-semibold text-cyan-700 hover:bg-(--bg-surface-2) dark:text-cyan-300"
+                                            className="block border-t border-(--border-color) px-4 py-3 text-center text-xs font-semibold text-teal-700 hover:bg-(--bg-surface-2) dark:text-teal-300"
                                         >
                                             View all notifications
                                         </Link>

@@ -83,7 +83,7 @@ const AdminSupport = () => {
         <div className="mx-auto max-w-7xl space-y-6">
             <header className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p className="mb-2 flex items-center gap-2 text-sm font-medium text-blue-700">
+                    <p className="mb-2 flex items-center gap-2 text-sm font-medium text-teal-700">
                         <LuLifeBuoy aria-hidden="true" /> Customer care
                     </p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Support inbox</h1>
@@ -109,7 +109,7 @@ const AdminSupport = () => {
                                 key={ticket._id}
                                 type="button"
                                 onClick={() => setSelectedId(ticket._id)}
-                                className={`w-full rounded-xl border p-3 text-left ${selectedId === ticket._id ? 'border-blue-300 bg-blue-50' : 'border-slate-100 hover:border-slate-300'}`}
+                                className={`w-full rounded-xl border p-3 text-left ${selectedId === ticket._id ? 'border-teal-300 bg-teal-50' : 'border-slate-100 hover:border-slate-300'}`}
                             >
                                 <span className="flex items-center justify-between gap-2">
                                     <span className="truncate text-sm font-semibold text-slate-800">{ticket.subject}</span>
@@ -144,7 +144,7 @@ const AdminSupport = () => {
                             </div>
                             <div className="max-h-[28rem] space-y-3 overflow-y-auto py-4">
                                 {selectedTicket.messages.map((item) => (
-                                    <article key={item._id} className={`rounded-xl p-4 ${item.senderType === 'admin' ? 'bg-blue-50' : 'bg-slate-50'}`}>
+                                    <article key={item._id} className={`rounded-xl p-4 ${item.senderType === 'admin' ? 'bg-teal-50' : 'bg-slate-50'}`}>
                                         <div className="flex justify-between gap-3 text-xs">
                                             <strong className="text-slate-800">{item.senderName}</strong>
                                             <time className="text-slate-500">{formatDate(item.createdAt)}</time>

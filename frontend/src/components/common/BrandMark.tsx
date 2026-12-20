@@ -5,7 +5,7 @@ interface BrandMarkProps {
 }
 
 const BrandMark = ({
-    className = 'size-8 rounded-xl bg-blue-600 text-white shadow-md',
+    className = 'size-8 rounded-xl bg-teal-600 text-white shadow-md',
 }: BrandMarkProps) => (
     <span
         aria-hidden="true"

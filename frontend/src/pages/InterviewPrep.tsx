@@ -364,7 +364,7 @@ const InterviewPrep = () => {
         <div className="interview-prep-page mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">Practice with purpose</p>
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-600 dark:text-teal-400">Practice with purpose</p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">Interview Preparation</h1>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Practice with AI-generated questions based on your resume</p>
                 </div>
@@ -428,17 +428,17 @@ const InterviewPrep = () => {
                                     <div className="min-w-0">
                                         <h2 className="text-xl font-bold text-base-content">{selectedSession.title}</h2>
                                         <div className="flex flex-wrap gap-2 mt-2">
-                                            <span className="badge bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-300">
+                                            <span className="badge bg-teal-100 text-teal-800 dark:bg-teal-500/10 dark:text-teal-300">
                                                 {selectedSession.jobRole}
                                             </span>
                                             <span className={`badge ${selectedSession.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-500/10 dark:text-green-300' :
-                                                selectedSession.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-300' :
+                                                selectedSession.status === 'in-progress' ? 'bg-teal-100 text-teal-800 dark:bg-teal-500/10 dark:text-teal-300' :
                                                     'bg-gray-100 text-gray-800 dark:bg-slate-700 dark:text-slate-200'
                                                 }`}>
                                                 {selectedSession.status}
                                             </span>
                                             {selectedSession.company && (
-                                                <span className="badge bg-purple-100 text-purple-800 dark:bg-purple-500/10 dark:text-purple-300">
+                                                <span className="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
                                                     {selectedSession.company}
                                                 </span>
                                             )}

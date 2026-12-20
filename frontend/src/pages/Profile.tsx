@@ -111,10 +111,10 @@ const Profile = () => {
     return (
         <div className="profile-page mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             {/* Header Card */}
-            <section className="profile-header group mb-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
-                <div className="profile-header-banner flex flex-col items-center gap-5 bg-linear-to-r from-blue-50 via-white to-indigo-50 px-5 py-7 sm:flex-row sm:gap-7 sm:px-8 sm:py-8">
+            <section className="profile-header group mb-6 overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
+                <div className="profile-header-banner flex flex-col items-center gap-5 bg-linear-to-r from-teal-50 via-white to-teal-50 px-5 py-7 sm:flex-row sm:gap-7 sm:px-8 sm:py-8">
                     <div className="relative">
-                        <div className="profile-avatar-surface flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-blue-100 shadow-lg ring-1 ring-blue-100 transition-transform duration-300 group-hover:scale-[1.03] sm:h-32 sm:w-32">
+                        <div className="profile-avatar-surface flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-teal-100 shadow-lg ring-1 ring-teal-100 transition-transform duration-300 group-hover:scale-[1.03] sm:h-32 sm:w-32">
                             {user.profileImage && user.profileImage !== 'default-avatar.png' ? (
                                 <img
                                     src={user.profileImage}
@@ -122,14 +122,14 @@ const Profile = () => {
                                     className="h-full w-full object-cover"
                                 />
                             ) : (
-                                <span className="text-4xl font-bold text-blue-700 sm:text-5xl">
+                                <span className="text-4xl font-bold text-teal-700 sm:text-5xl">
                                     {user.name?.charAt(0).toUpperCase()}
                                 </span>
                             )}
                         </div>
                         <label
                             htmlFor="avatar-upload"
-                            className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-blue-600 shadow-md transition duration-200 hover:scale-105 hover:bg-blue-700 focus-within:ring-4 focus-within:ring-blue-200"
+                            className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-teal-600 shadow-md transition duration-200 hover:scale-105 hover:bg-teal-700 focus-within:ring-4 focus-within:ring-teal-200"
                             title="Change picture"
                         >
                             <FaCamera className="h-4 w-4 text-white" aria-hidden="true" />
@@ -157,17 +157,17 @@ const Profile = () => {
                     </div>
 
                     <div className="min-w-0 flex-1 text-center sm:text-left">
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Your account</p>
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-teal-600">Your account</p>
                         <h1 className="profile-header-title wrap-break-word text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{user.name}</h1>
                         <p className="mt-1 break-all text-sm text-slate-600 sm:text-base">{user.email}</p>
                         {user.jobTitle && (
                             <p className="mt-2 text-sm text-slate-600">
-                                <FaBriefcase className="mr-1 inline-block text-blue-600" aria-hidden="true" />
+                                <FaBriefcase className="mr-1 inline-block text-teal-600" aria-hidden="true" />
                                 {user.jobTitle} {user.company && `@ ${user.company}`}
                             </p>
                         )}
                         <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-                            <span className="profile-meta-badge inline-flex min-h-8 items-center rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-medium capitalize text-slate-700 shadow-sm">
+                            <span className="profile-meta-badge inline-flex min-h-8 items-center rounded-full border border-teal-100 bg-white px-3 py-1 text-xs font-medium capitalize text-slate-700 shadow-sm">
                                 {user.role}
                             </span>
                             {subscription?.plan === 'premium' && (
@@ -180,12 +180,12 @@ const Profile = () => {
                                 </span>
                             )}
                             {user.location && (
-                                <span className="profile-meta-badge inline-flex min-h-8 max-w-full items-center rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">
+                                <span className="profile-meta-badge inline-flex min-h-8 max-w-full items-center rounded-full border border-teal-100 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">
                                     <FaMapMarkerAlt className="inline-block mr-1" aria-hidden="true" />
                                     <span className="truncate">{user.location}</span>
                                 </span>
                             )}
-                            <span className="profile-meta-badge inline-flex min-h-8 items-center rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
+                            <span className="profile-meta-badge inline-flex min-h-8 items-center rounded-full border border-teal-100 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
                                 Member since {user.createdAt
                                     ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
                                     : 'recently'}

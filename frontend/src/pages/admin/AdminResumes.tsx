@@ -67,7 +67,7 @@ const AdminResumes = () => {
         <div className="mx-auto max-w-7xl space-y-6">
             <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="mb-2 text-sm font-medium text-blue-700">Content management</p>
+                    <p className="mb-2 text-sm font-medium text-teal-700">Content management</p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Resumes</h1>
                     <p className="mt-2 text-sm text-slate-500">Review resume records and ATS scoring across the platform.</p>
                 </div>
@@ -83,7 +83,7 @@ const AdminResumes = () => {
                         <h2 className="font-semibold text-slate-900">All resumes</h2>
                         <p className="mt-1 text-xs text-slate-500">Newest records appear first.</p>
                     </div>
-                    <button onClick={refreshResumes} className="self-start rounded-lg px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 sm:self-auto">Refresh</button>
+                    <button onClick={refreshResumes} className="self-start rounded-lg px-3 py-2 text-sm font-medium text-teal-700 hover:bg-teal-50 sm:self-auto">Refresh</button>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="min-w-180 divide-y divide-slate-100 text-left">
@@ -110,13 +110,13 @@ const AdminResumes = () => {
                                         <div className="mt-1 text-xs text-slate-500">{resume.user?.email || '—'}</div>
                                     </td>
                                     <td className="whitespace-nowrap px-5 py-4">
-                                        <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">{resume.atsScore || 0}%</span>
+                                        <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700">{resume.atsScore || 0}%</span>
                                     </td>
                                     <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-500">{new Date(resume.createdAt).toLocaleDateString()}</td>
                                     <td className="whitespace-nowrap px-5 py-4 text-right">
                                         <div className="flex justify-end gap-2">
                                             {resume.fileUrl && (
-                                                <a href={resume.fileUrl} target="_blank" rel="noreferrer" aria-label="Open resume file" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-blue-700">
+                                                <a href={resume.fileUrl} target="_blank" rel="noreferrer" aria-label="Open resume file" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-teal-700">
                                                     <LuExternalLink className="h-4 w-4" />
                                                 </a>
                                             )}

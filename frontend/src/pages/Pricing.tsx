@@ -100,7 +100,7 @@ const Pricing = () => {
             buttonText: canManageStripeBilling
                 ? 'Manage billing'
                 : user ? 'Upgrade Now' : 'Get Started',
-            buttonClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl',
+            buttonClass: 'bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white shadow-lg hover:shadow-xl',
             popular: true,
         },
     };
@@ -144,7 +144,7 @@ const Pricing = () => {
             <div className="mx-auto max-w-7xl">
                 {/* Header */}
                 <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
-                    <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700 shadow-sm">
+                    <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 shadow-sm">
                         Plans that grow with you
                     </p>
                     <h1 className="text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
@@ -165,7 +165,7 @@ const Pricing = () => {
                         aria-label="Switch billing frequency"
                         aria-pressed={billingCycle === 'yearly'}
                         onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'yearly' : 'monthly')}
-                        className={`relative h-8 w-14 rounded-full transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${billingCycle === 'yearly' ? 'bg-blue-600' : 'bg-slate-200'}`}
+                        className={`relative h-8 w-14 rounded-full transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 ${billingCycle === 'yearly' ? 'bg-teal-600' : 'bg-slate-200'}`}
                     >
                         <div
                             className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out ${billingCycle === 'yearly' ? 'translate-x-6' : ''
@@ -213,10 +213,10 @@ const Pricing = () => {
                 {/* Pricing Cards */}
                 <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
                     {/* Free Plan */}
-                    <div className={`relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md ${features.free.popular ? 'ring-2 ring-blue-500' : ''
+                    <div className={`relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md ${features.free.popular ? 'ring-2 ring-teal-500' : ''
                         }`}>
                         {features.free.popular && (
-                            <div className="absolute top-0 right-0 bg-blue-500 text-white text-xs font-semibold px-4 py-1 rounded-bl-lg">
+                            <div className="absolute top-0 right-0 bg-teal-500 text-white text-xs font-semibold px-4 py-1 rounded-bl-lg">
                                 MOST POPULAR
                             </div>
                         )}
@@ -250,7 +250,7 @@ const Pricing = () => {
                                                 }`}>
                                                 {feature.name}
                                                 {typeof feature.included === 'string' && (
-                                                    <span className="ml-1 text-xs text-blue-600 font-medium">
+                                                    <span className="ml-1 text-xs text-teal-600 font-medium">
                                                         ({feature.included})
                                                     </span>
                                                 )}
@@ -263,10 +263,10 @@ const Pricing = () => {
                     </div>
 
                     {/* Premium Plan */}
-                    <div className={`relative overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-md transition-all duration-300 hover:shadow-lg ${features.premium.popular ? 'ring-2 ring-blue-500' : ''
+                    <div className={`relative overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-md transition-all duration-300 hover:shadow-lg ${features.premium.popular ? 'ring-2 ring-teal-500' : ''
                         }`}>
                         {features.premium.popular && (
-                            <div className="absolute top-0 right-0 bg-linear-to-r from-blue-500 to-indigo-500 text-white text-xs font-semibold px-4 py-1 rounded-bl-lg">
+                            <div className="absolute top-0 right-0 bg-linear-to-r from-teal-500 to-teal-500 text-white text-xs font-semibold px-4 py-1 rounded-bl-lg">
                                 BEST VALUE
                             </div>
                         )}
@@ -301,7 +301,7 @@ const Pricing = () => {
                                     <div key={index} className="flex items-start">
                                         <div className="shrink-0 mt-1">
                                             {feature.included ? (
-                                                <FaCheckCircle className={`${feature.highlight ? 'text-blue-500' : 'text-green-500'} text-lg
+                                                <FaCheckCircle className={`${feature.highlight ? 'text-teal-500' : 'text-green-500'} text-lg
                                                 `} />
                                             ) : (
                                                 <IoCloseCircle className='text-gray-300 text-xl' />
@@ -313,13 +313,13 @@ const Pricing = () => {
                                                 }`}>
                                                 {feature.name}
                                                 {typeof feature.included === 'string' && (
-                                                    <span className="ml-1 text-xs text-blue-600 font-medium">
+                                                    <span className="ml-1 text-xs text-teal-600 font-medium">
                                                         ({feature.included})
                                                     </span>
                                                 )}
                                             </span>
                                             {feature.highlight && (
-                                                <span className="ml-2 text-xs text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded-full">
+                                                <span className="ml-2 text-xs text-teal-600 font-semibold bg-teal-50 px-2 py-0.5 rounded-full">
                                                     Premium
                                                 </span>
                                             )}

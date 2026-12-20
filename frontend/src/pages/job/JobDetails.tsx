@@ -154,7 +154,7 @@ const JobDetails = () => {
             <div className="card mb-4 border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
                 <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1">
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-600">Opportunity</p>
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-teal-600">Opportunity</p>
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{job.job_title}</h1>
                         <p className="mt-1 flex items-center text-base text-slate-700 sm:text-lg">
                             <FaBuilding className="mr-2" /> {job.employer_name}
@@ -208,7 +208,7 @@ const JobDetails = () => {
 
             {/* AI Match Section */}
             <div className="card mb-4 border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-                <h2 className="mb-4 text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><FaRobot className="mr-2 inline text-blue-600" aria-hidden="true" />AI Resume Matching</h2>
+                <h2 className="mb-4 text-lg font-bold tracking-tight text-slate-900 sm:text-xl"><FaRobot className="mr-2 inline text-teal-600" aria-hidden="true" />AI Resume Matching</h2>
                 {canUseAiMatching ? (
                     <>
                         <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-end">
@@ -239,12 +239,12 @@ const JobDetails = () => {
                                 <div className="bg-gray-50 p-4 rounded-lg">
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="font-semibold">Overall Compatibility</span>
-                                        <span className="text-2xl font-bold text-blue-600">{matchReport.overallScore}%</span>
+                                        <span className="text-2xl font-bold text-teal-600">{matchReport.overallScore}%</span>
                                     </div>
                                     <div className="w-full bg-gray-200 rounded-full h-3">
                                         <div
                                             className={`h-3 rounded-full ${matchReport.overallScore >= 80 ? 'bg-green-500' :
-                                                matchReport.overallScore >= 60 ? 'bg-blue-500' :
+                                                matchReport.overallScore >= 60 ? 'bg-teal-500' :
                                                     matchReport.overallScore >= 40 ? 'bg-yellow-500' : 'bg-red-500'
                                                 }`}
                                             style={{ width: `${matchReport.overallScore}%` }}
@@ -254,7 +254,7 @@ const JobDetails = () => {
 
                                 {/* Explanation */}
                                 {matchReport.explanation && (
-                                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                    <div className="bg-teal-50 border-l-4 border-teal-500 p-4 rounded">
                                         <p className="text-gray-800">{matchReport.explanation}</p>
                                     </div>
                                 )}
@@ -263,7 +263,7 @@ const JobDetails = () => {
                                 <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
                                     {Object.entries(matchReport.breakdown || {}).map(([key, value]) => (
                                         <div key={key} className="text-center p-3 bg-gray-50 rounded">
-                                            <div className="text-2xl font-bold text-blue-600">{value}%</div>
+                                            <div className="text-2xl font-bold text-teal-600">{value}%</div>
                                             <div className="text-xs text-gray-600 capitalize">{key.replace(/([A-Z])/g, ' $1')}</div>
                                         </div>
                                     ))}
@@ -331,8 +331,8 @@ const JobDetails = () => {
 
                                 {/* Recommendations */}
                                 {matchReport.recommendations?.length > 0 && (
-                                    <div className="rounded-lg bg-purple-50 p-4 dark:border dark:border-purple-500/20 dark:bg-purple-500/10">
-                                        <h4 className="mb-2 flex items-center font-semibold text-purple-800 dark:text-purple-300">
+                                    <div className="rounded-lg bg-emerald-50 p-4 dark:border dark:border-emerald-500/20 dark:bg-emerald-500/10">
+                                        <h4 className="mb-2 flex items-center font-semibold text-emerald-800 dark:text-emerald-300">
                                             <FaLightbulb className="mr-2" /> Recommendations
                                         </h4>
                                         <ul className="ml-5 list-disc space-y-1 text-sm text-slate-700 dark:text-slate-300">
@@ -351,7 +351,7 @@ const JobDetails = () => {
                         )}
                     </>
                 ) : (
-                    <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                    <div className="rounded-xl border border-teal-100 bg-teal-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                         <p className="text-sm text-slate-700 dark:text-slate-300">Premium AI match reports compare your resume with this role and provide tailored recommendations.</p>
                         <Link to="/pricing" className="btn btn-primary btn-sm mt-3">Explore Premium</Link>
                     </div>

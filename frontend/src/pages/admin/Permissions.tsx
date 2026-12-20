@@ -35,7 +35,7 @@ const Permissions = () => {
     return (
         <div className="mx-auto max-w-7xl space-y-6">
             <header>
-                <p className="mb-2 text-sm font-medium text-blue-700">Access management</p>
+                <p className="mb-2 text-sm font-medium text-teal-700">Access management</p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Role Permissions</h1>
                 <p className="mt-2 text-sm text-slate-500">View default permissions for each role.</p>
             </header>
@@ -65,8 +65,8 @@ const Permissions = () => {
                             const permissionList = data?.rolePermissions?.[key] || [];
                             const isFullAccess = permissionList.includes('*');
                             const roleAccent = {
-                                superadmin: 'bg-blue-50 text-blue-700',
-                                moderator: 'bg-violet-50 text-violet-700',
+                                superadmin: 'bg-teal-50 text-teal-700',
+                                moderator: 'bg-emerald-50 text-emerald-700',
                                 jobposter: 'bg-amber-50 text-amber-700',
                                 user: 'bg-slate-100 text-slate-600',
                             }[key] || 'bg-slate-100 text-slate-600';

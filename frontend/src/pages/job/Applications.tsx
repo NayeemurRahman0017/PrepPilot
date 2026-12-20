@@ -116,14 +116,14 @@ const Applications = () => {
 
     return (
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-            <header className="flex flex-col gap-4 rounded-3xl border border-blue-100 bg-linear-to-br from-white via-white to-blue-50 p-5 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 sm:flex-row sm:items-end sm:justify-between sm:p-7">
+            <header className="flex flex-col gap-4 rounded-3xl border border-teal-100 bg-linear-to-br from-white via-white to-teal-50 p-5 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-teal-950 sm:flex-row sm:items-end sm:justify-between sm:p-7">
                 <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-400">Keep your search organized</p>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">Keep your search organized</p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Application tracker</h1>
                     <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">A clear view of every role and your next step.</p>
                 </div>
-                <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-blue-100 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                    <FaClipboardList className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-teal-100 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    <FaClipboardList className="text-teal-600 dark:text-teal-400" aria-hidden="true" />
                     {stats.total} {stats.total === 1 ? 'application' : 'applications'}
                 </span>
             </header>
@@ -137,9 +137,9 @@ const Applications = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 {[
-                    { label: 'Total', value: stats.total, icon: FaClipboardList, color: 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300' },
+                    { label: 'Total', value: stats.total, icon: FaClipboardList, color: 'bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300' },
                     { label: 'Applied', value: stats.applied, icon: FaRegPaperPlane, color: 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300' },
-                    { label: 'Interviews', value: stats.interview, icon: FaBullseye, color: 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300' },
+                    { label: 'Interviews', value: stats.interview, icon: FaBullseye, color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
                     { label: 'Offers', value: stats.offers, icon: FaCheckCircle, color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
                 ].map((stat) => (
                     <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-5">
@@ -177,7 +177,7 @@ const Applications = () => {
 
             {filtered.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:py-16">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-700 dark:bg-blue-500/10 dark:text-blue-300" aria-hidden="true">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-2xl text-teal-700 dark:bg-teal-500/10 dark:text-teal-300" aria-hidden="true">
                         <FaClipboardList />
                     </div>
                     <h2 className="mt-5 text-lg font-semibold text-slate-950 dark:text-white">
@@ -286,8 +286,8 @@ const Applications = () => {
                                 )}
 
                                 {interview.date && (
-                                    <section className="mt-4 rounded-xl border border-violet-100 bg-violet-50/60 p-4 dark:border-violet-400/20 dark:bg-violet-500/5">
-                                        <h4 className="flex items-center gap-2 text-sm font-semibold text-violet-900 dark:text-violet-200">
+                                    <section className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 dark:border-emerald-400/20 dark:bg-emerald-500/5">
+                                        <h4 className="flex items-center gap-2 text-sm font-semibold text-emerald-900 dark:text-emerald-200">
                                             <FaCalendarAlt aria-hidden="true" /> Interview details
                                         </h4>
                                         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700 dark:text-slate-300">

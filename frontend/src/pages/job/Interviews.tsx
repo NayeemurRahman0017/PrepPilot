@@ -31,7 +31,7 @@ const statusClassName = (status) => {
     if (status === 'completed') {
         return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300';
     }
-    return 'border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-300';
+    return 'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-400/20 dark:bg-teal-500/10 dark:text-teal-300';
 };
 
 const InterviewCard = ({ interview, isPoster, onPreview }) => {
@@ -160,11 +160,11 @@ const Interviews = () => {
         <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
             <header className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-7">
                 <div className="flex items-start gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
                         <LuCalendarDays className="size-5" aria-hidden="true" />
                     </span>
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700 dark:text-cyan-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-teal-700 dark:text-teal-300">
                             Interview schedule
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -248,7 +248,7 @@ const Interviews = () => {
                     >
                         <div className="flex items-start justify-between gap-4">
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
                                     Preview only
                                 </p>
                                 <h2 id="interview-space-preview-title" className="mt-1 text-xl font-bold text-slate-950 dark:text-white">
@@ -266,7 +266,7 @@ const Interviews = () => {
                         </div>
 
                         <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center dark:border-slate-700 dark:bg-slate-800/60">
-                            <LuLoaderCircle className="mx-auto size-8 text-cyan-600 dark:text-cyan-300" aria-hidden="true" />
+                            <LuLoaderCircle className="mx-auto size-8 text-teal-600 dark:text-teal-300" aria-hidden="true" />
                             <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
                                 Interview room features are coming soon
                             </p>
@@ -275,7 +275,7 @@ const Interviews = () => {
                             </p>
                         </div>
 
-                        <div className="mt-4 flex items-start gap-3 rounded-xl bg-cyan-50 p-3.5 text-sm text-cyan-900 dark:bg-cyan-500/10 dark:text-cyan-200">
+                        <div className="mt-4 flex items-start gap-3 rounded-xl bg-teal-50 p-3.5 text-sm text-teal-900 dark:bg-teal-500/10 dark:text-teal-200">
                             <LuCircleHelp className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                             <p>
                                 {previewInterview.type === 'offline'

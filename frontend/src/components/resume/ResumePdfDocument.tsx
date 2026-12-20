@@ -3,13 +3,13 @@ import { Document, Link, Page, StyleSheet, Text, View } from '@react-pdf/rendere
 const hasValue = value => String(value || '').trim().length > 0;
 
 const getAccent = template => ({
-    modern: '#1d4ed8',
+    modern: '#0f766e',
     classic: '#334155',
-    creative: '#7e22ce',
+    creative: '#047857',
     minimal: '#475569',
     technical: '#047857',
-    'two-column': '#4338ca',
-}[template] || '#1d4ed8');
+    'two-column': '#0f766e',
+}[template] || '#0f766e');
 
 const getStyles = (template, accent) => StyleSheet.create({
     page: {

@@ -123,7 +123,7 @@ const Notifications = () => {
         <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
             <header className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-end sm:justify-between sm:p-7">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700 dark:text-cyan-300">
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-teal-700 dark:text-teal-300">
                         Your activity
                     </p>
                     <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -189,12 +189,12 @@ const Notifications = () => {
                             key={notification._id}
                             className={`rounded-2xl border p-4 shadow-sm transition sm:p-5 ${notification.isRead
                                 ? 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
-                                : 'border-cyan-200 bg-cyan-50/40 dark:border-cyan-400/20 dark:bg-cyan-500/5'}`}
+                                : 'border-teal-200 bg-teal-50/40 dark:border-teal-400/20 dark:bg-teal-500/5'}`}
                         >
                             <div className="flex items-start gap-3">
                                 <span className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl ${notification.isRead
                                     ? 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-                                    : 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300'}`}
+                                    : 'bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300'}`}
                                 >
                                     <LuBell className="size-4" aria-hidden="true" />
                                 </span>
@@ -204,7 +204,7 @@ const Notifications = () => {
                                             {notification.title}
                                         </h2>
                                         {!notification.isRead && (
-                                            <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-800 dark:bg-cyan-400/15 dark:text-cyan-200">
+                                            <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-800 dark:bg-teal-400/15 dark:text-teal-200">
                                                 New
                                             </span>
                                         )}

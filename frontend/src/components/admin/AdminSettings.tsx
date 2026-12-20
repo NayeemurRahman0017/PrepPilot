@@ -86,7 +86,7 @@ const AdminSettings = () => {
     return (
         <div className="admin-settings-page mx-auto max-w-5xl space-y-6">
             <header>
-                <p className="mb-2 text-sm font-medium text-blue-700">
+                <p className="mb-2 text-sm font-medium text-teal-700">
                     Workspace preferences
                 </p>
 
@@ -115,7 +115,7 @@ const AdminSettings = () => {
 
             <section className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                 <div className="admin-profile-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                         <LuShieldCheck className="h-5 w-5" />
                     </div>
 
@@ -175,7 +175,7 @@ const AdminSettings = () => {
                     className="admin-password-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6"
                 >
                     <div className="flex items-start gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                             <LuKeyRound className="h-5 w-5" />
                         </span>
 
@@ -205,7 +205,7 @@ const AdminSettings = () => {
                                         currentPassword: event.target.value,
                                     })
                                 }
-                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                             />
                         </label>
 
@@ -224,7 +224,7 @@ const AdminSettings = () => {
                                         newPassword: event.target.value,
                                     })
                                 }
-                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                             />
 
                             <span className="mt-1.5 block text-xs font-normal text-slate-500">
@@ -247,7 +247,7 @@ const AdminSettings = () => {
                                         confirmPassword: event.target.value,
                                     })
                                 }
-                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                             />
                         </label>
                     </div>

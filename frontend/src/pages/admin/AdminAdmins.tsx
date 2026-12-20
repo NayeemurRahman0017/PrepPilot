@@ -88,7 +88,7 @@ const AdminAdmins = () => {
     return (
         <div className="admin-admins-page mx-auto max-w-7xl space-y-6">
             <header>
-                <p className="mb-2 text-sm font-medium text-blue-700">Access management</p>
+                <p className="mb-2 text-sm font-medium text-teal-700">Access management</p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Administrators</h1>
                 <p className="mt-2 text-sm text-slate-500">Control who can access and manage the admin workspace.</p>
             </header>
@@ -111,13 +111,13 @@ const AdminAdmins = () => {
                             const isCurrentAdmin = entry._id === admin?.id || entry._id === admin?._id;
                             return (
                                 <div key={entry._id} className="admin-account-row flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-700">
                                         {entry.name?.charAt(0)?.toUpperCase() || 'A'}
                                     </span>
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <p className="truncate text-sm font-semibold text-slate-900">{entry.name}</p>
-                                            {isCurrentAdmin && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">You</span>}
+                                            {isCurrentAdmin && <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700">You</span>}
                                         </div>
                                         <p className="mt-1 break-all text-sm text-slate-500 sm:truncate">{entry.email}</p>
                                         <p className="mt-1 text-xs text-slate-400">Last login: {entry.lastLogin ? formatLastLogin(entry.lastLogin) : 'No login yet'}</p>
@@ -154,7 +154,7 @@ const AdminAdmins = () => {
 
                 <form onSubmit={createAdmin} className="admin-create-card h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                     <div className="mb-5 flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><LuPlus className="h-5 w-5" /></span>
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><LuPlus className="h-5 w-5" /></span>
                         <div>
                             <h2 className="font-semibold text-slate-900">Add administrator</h2>
                             <p className="mt-1 text-xs text-slate-500">Create a new admin login.</p>
@@ -163,15 +163,15 @@ const AdminAdmins = () => {
                     <div className="space-y-4">
                         <label className="block text-sm font-medium text-slate-700">
                             Full name
-                            <input required minLength="2" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required minLength="2" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                         </label>
                         <label className="block text-sm font-medium text-slate-700">
                             Email address
-                            <input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                         </label>
                         <label className="block text-sm font-medium text-slate-700">
                             Temporary password
-                            <input required type="password" minLength="8" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                            <input required type="password" minLength="8" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
                             <span className="mt-1.5 block text-xs font-normal text-slate-500">Use at least 8 characters.</span>
                         </label>
                     </div>

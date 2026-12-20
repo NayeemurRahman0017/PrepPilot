@@ -88,7 +88,7 @@ const AdminUsers = () => {
         <div className="mx-auto max-w-7xl space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="mb-2 text-sm font-medium text-blue-700">
+                    <p className="mb-2 text-sm font-medium text-teal-700">
                         Account management
                     </p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
@@ -127,7 +127,7 @@ const AdminUsers = () => {
                             }}
                             placeholder="Search name or email"
                             aria-label="Search users by name or email"
-                            className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                            className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                         />
                     </label>
                 </div>
@@ -149,7 +149,7 @@ const AdminUsers = () => {
                                 <tr key={user._id} className="hover:bg-slate-50/70">
                                     <td className="whitespace-nowrap px-5 py-4">
                                         <div className="flex items-center gap-3">
-                                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">
+                                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-700">
                                                 {user.name?.charAt(0)?.toUpperCase() || 'U'}
                                             </span>
                                             <span>
@@ -177,7 +177,7 @@ const AdminUsers = () => {
                                         <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() => viewDetails(user)}
-                                                className="rounded-lg px-2.5 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                                                className="rounded-lg px-2.5 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
                                             >
                                                 Details</button>
                                             <button
@@ -246,8 +246,8 @@ const AdminUsers = () => {
                         </div>
                         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3 sm:p-6">
                             {[
-                                { label: 'Resumes', count: selectedUser.resumes?.length || 0, color: 'bg-blue-50 text-blue-700' },
-                                { label: 'Sessions', count: selectedUser.sessions?.length || 0, color: 'bg-violet-50 text-violet-700' },
+                                { label: 'Resumes', count: selectedUser.resumes?.length || 0, color: 'bg-teal-50 text-teal-700' },
+                                { label: 'Sessions', count: selectedUser.sessions?.length || 0, color: 'bg-emerald-50 text-emerald-700' },
                                 { label: 'Aptitude tests', count: selectedUser.tests?.length || 0, color: 'bg-amber-50 text-amber-700' },
                             ].map((item) => (
                                 <div key={item.label} className={`rounded-xl p-4 text-center ${item.color}`}>

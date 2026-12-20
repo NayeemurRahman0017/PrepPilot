@@ -82,9 +82,9 @@ const ResumeUploadAnalyzer = () => {
     };
 
     return (
-        <section className="mb-6 rounded-2xl border border-blue-200 bg-white p-4 shadow-sm sm:p-6 dark:border-blue-500/30 dark:bg-slate-900">
+        <section className="mb-6 rounded-2xl border border-teal-200 bg-white p-4 shadow-sm sm:p-6 dark:border-teal-500/30 dark:bg-slate-900">
             <div className="flex items-start gap-3">
-                <span className="rounded-xl bg-blue-50 p-2 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                <span className="rounded-xl bg-teal-50 p-2 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
                     <LuFileText className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -112,7 +112,7 @@ const ResumeUploadAnalyzer = () => {
                         accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
                         onChange={handleFileChange}
                         aria-describedby="resume-upload-help"
-                        className="block w-full min-w-0 cursor-pointer rounded-xl border border-slate-200 bg-slate-50 pr-12 text-sm text-slate-700 file:mr-4 file:cursor-pointer file:border-0 file:bg-blue-50 file:px-4 file:py-3 file:font-semibold file:text-blue-700 hover:file:bg-blue-100 hover:file:text-blue-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:file:bg-blue-500/10 dark:file:text-blue-300 dark:hover:file:bg-blue-500/20 dark:hover:file:text-blue-200"
+                        className="block w-full min-w-0 cursor-pointer rounded-xl border border-slate-200 bg-slate-50 pr-12 text-sm text-slate-700 file:mr-4 file:cursor-pointer file:border-0 file:bg-teal-50 file:px-4 file:py-3 file:font-semibold file:text-teal-700 hover:file:bg-teal-100 hover:file:text-teal-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:file:bg-teal-500/10 dark:file:text-teal-300 dark:hover:file:bg-teal-500/20 dark:hover:file:text-teal-200"
                     />
                     {file && (
                         <button
@@ -121,7 +121,7 @@ const ResumeUploadAnalyzer = () => {
                             disabled={analyzing}
                             aria-label="Clear selected resume file"
                             title="Clear selected file"
-                            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-500 transition hover:bg-slate-200 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-500 transition hover:bg-slate-200 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                         >
                             <LuX className="h-4 w-4" aria-hidden="true" />
                         </button>

@@ -59,9 +59,9 @@ const ConceptExplainer = ({ concept, onClose }: ConceptExplainerProps) => {
                         {error}
                     </div>
                 ) : (
-                    <div className="prose prose-blue max-w-none">
-                        <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                            <h4 className="text-sm font-medium text-blue-900 mb-1">Concept</h4>
+                    <div className="prose prose-teal max-w-none">
+                        <div className="mb-4 p-4 bg-teal-50 rounded-lg border border-teal-200">
+                            <h4 className="text-sm font-medium text-teal-900 mb-1">Concept</h4>
                             <p className="text-gray-700">{concept}</p>
                         </div>
                         <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">

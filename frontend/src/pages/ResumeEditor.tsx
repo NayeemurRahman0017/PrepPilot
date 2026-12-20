@@ -321,7 +321,7 @@ const ResumeEditor = () => {
         <div className="resume-editor-page mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-600 dark:text-teal-400">
                         Your career story
                     </p>
                     <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-slate-100">
@@ -369,13 +369,13 @@ const ResumeEditor = () => {
                 onDismiss={() => setError('')}
             />
             {rewriteLocked && (
-                <Link to="/pricing" className="mb-4 inline-block text-sm font-semibold text-blue-700 underline">
+                <Link to="/pricing" className="mb-4 inline-block text-sm font-semibold text-teal-700 underline">
                     Upgrade to Premium to use AI resume rewrite
                 </Link>
             )}
 
             {rewriteProposal && (
-                <section className="mb-5 rounded-2xl border border-blue-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="rewrite-review-heading">
+                <section className="mb-5 rounded-2xl border border-teal-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="rewrite-review-heading">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <h2 id="rewrite-review-heading" className="font-semibold text-slate-900">
@@ -399,7 +399,7 @@ const ResumeEditor = () => {
                             <h3 className="mb-2 text-sm font-semibold text-slate-700">Current</h3>
                             <pre className="max-h-96 overflow-auto whitespace-pre-wrap wrap-break-word text-sm text-slate-600">{rewriteProposal.original}</pre>
                         </div>
-                        <div className="min-w-0 rounded-xl bg-blue-50/70 p-3">
+                        <div className="min-w-0 rounded-xl bg-teal-50/70 p-3">
                             <h3 className="mb-2 text-sm font-semibold text-slate-700">AI draft</h3>
                             <pre className="max-h-96 overflow-auto whitespace-pre-wrap wrap-break-word text-sm text-slate-700">{rewriteProposal.rewritten}</pre>
                         </div>
@@ -421,7 +421,7 @@ const ResumeEditor = () => {
                                 type="text"
                                 value={title}
                                 onChange={(event) => setTitle(event.target.value)}
-                                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600"
+                                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600"
                                 placeholder="e.g. Product Designer Resume"
                             />
                         </div>
@@ -489,14 +489,14 @@ const ResumeEditor = () => {
                 {/* Sidebar - ATS Report */}
                 <div className="lg:col-span-1">
                     <div className="card p-4 sm:sticky sm:top-20 sm:p-6">
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-600 dark:text-blue-400">Resume insights</p>
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-teal-600 dark:text-teal-400">Resume insights</p>
                         <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-slate-100">
                             ATS Report
                         </h3>
 
                         {atsReport ? (
                             <div className="space-y-4">
-                                <div className="flex justify-center rounded-xl border border-blue-100 bg-blue-50/70 p-5 sm:p-6 dark:border-blue-500/20 dark:bg-blue-500/5">
+                                <div className="flex justify-center rounded-xl border border-teal-100 bg-teal-50/70 p-5 sm:p-6 dark:border-teal-500/20 dark:bg-teal-500/5">
                                     <div className="w-full">
                                         <ATSScoreChart
                                             score={atsScore}
@@ -674,14 +674,14 @@ const ResumeEditor = () => {
                                     <div
                                         key={resume._id}
                                         className={`flex min-w-0 items-start gap-2 rounded-xl border-2 p-3 transition-colors sm:p-4 ${selectedResume?._id === resume._id
-                                            ? 'border-blue-200 bg-blue-50 dark:border-blue-500/30 dark:bg-blue-500/10'
+                                            ? 'border-teal-200 bg-teal-50 dark:border-teal-500/30 dark:bg-teal-500/10'
                                             : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800'
                                             }`}
                                     >
                                         <button
                                             type="button"
                                             onClick={() => handleSelectVersion(resume)}
-                                            className="min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                                            className="min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
                                         >
                                             <p className="truncate font-medium text-gray-900 dark:text-slate-100">
                                                 {resume.title || 'Untitled resume'}
@@ -705,7 +705,7 @@ const ResumeEditor = () => {
                                                 type="button"
                                                 onClick={() => handleRestoreVersion(resume)}
                                                 disabled={restoringResumeId === resume._id}
-                                                className="mt-1 shrink-0 text-xs font-semibold text-blue-700 hover:underline disabled:opacity-50"
+                                                className="mt-1 shrink-0 text-xs font-semibold text-teal-700 hover:underline disabled:opacity-50"
                                             >
                                                 {restoringResumeId === resume._id ? 'Restoring…' : 'Restore'}
                                             </button>

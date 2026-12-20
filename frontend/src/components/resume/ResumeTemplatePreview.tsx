@@ -53,7 +53,7 @@ const Entry = ({ title, subtitle, dates = '', location = '', description, link =
             {location && <p className="text-xs text-slate-500">{location}</p>}
             {safeLink && (
                 <a
-                    className="break-all text-xs text-blue-700 underline"
+                    className="break-all text-xs text-teal-700 underline"
                     href={safeLink}
                     target="_blank"
                     rel="noreferrer"
@@ -83,11 +83,11 @@ const ResumeTemplatePreview = ({ form, template = 'modern' }) => {
     const sectionTitleClass = template === 'classic'
         ? 'font-serif text-slate-900'
         : template === 'creative'
-            ? 'text-purple-800'
+            ? 'text-emerald-800'
             : template === 'technical'
                 ? 'text-emerald-800'
                 : template === 'modern'
-                    ? 'text-blue-800'
+                    ? 'text-teal-800'
                     : 'text-slate-800';
 
     const renderSection = (section) => {
@@ -138,7 +138,7 @@ const ResumeTemplatePreview = ({ form, template = 'modern' }) => {
                                     className={`rounded px-2 py-1 text-xs ${template === 'technical'
                                         ? 'bg-emerald-50 font-medium text-emerald-900'
                                         : template === 'creative'
-                                            ? 'bg-purple-100 text-purple-900'
+                                            ? 'bg-emerald-100 text-emerald-900'
                                             : 'bg-slate-100 text-slate-700'
                                         }`}
                                 >
@@ -207,10 +207,10 @@ const ResumeTemplatePreview = ({ form, template = 'modern' }) => {
                 className={`${documentClass} grid sm:grid-cols-[minmax(180px,0.8fr)_2fr]`}
                 style={documentStyle}
             >
-                <aside className="bg-purple-800 p-6 text-white sm:p-8">
+                <aside className="bg-emerald-800 p-6 text-white sm:p-8">
                     <h1 className="wrap-break-word text-3xl font-extrabold leading-tight">{headerName}</h1>
-                    <ContactDetails personal={personal} className="mt-4 flex-col text-purple-100" />
-                    <div className="mt-8 [&_h2]:border-purple-300/50 [&_h2]:text-purple-100 [&_span]:bg-white/15! [&_span]:text-white!">
+                    <ContactDetails personal={personal} className="mt-4 flex-col text-emerald-100" />
+                    <div className="mt-8 [&_h2]:border-emerald-300/50 [&_h2]:text-emerald-100 [&_span]:bg-white/15! [&_span]:text-white!">
                         {renderSection('skills')}
                     </div>
                 </aside>
@@ -228,8 +228,8 @@ const ResumeTemplatePreview = ({ form, template = 'modern' }) => {
                 className={`${documentClass} grid sm:grid-cols-[minmax(180px,0.75fr)_2fr]`}
                 style={documentStyle}
             >
-                <aside className="bg-indigo-50 p-6 text-slate-700 sm:p-7">
-                    <h1 className="wrap-break-word text-2xl font-bold text-indigo-950">{headerName}</h1>
+                <aside className="bg-teal-50 p-6 text-slate-700 sm:p-7">
+                    <h1 className="wrap-break-word text-2xl font-bold text-teal-950">{headerName}</h1>
                     <ContactDetails personal={personal} className="mt-3 flex-col text-slate-600" />
                     <div className="mt-7">
                         {renderSection('skills')}
@@ -265,8 +265,8 @@ const ResumeTemplatePreview = ({ form, template = 'modern' }) => {
             className={`${documentClass} p-7 sm:p-11 ${isClassic ? 'font-serif' : ''}`}
             style={documentStyle}
         >
-            <header className={`pb-4 ${isClassic ? 'border-b-4 border-double border-slate-700 text-center' : isMinimal ? 'border-b border-slate-200' : 'border-b-2 border-blue-700'}`}>
-                <h1 className={`wrap-break-word text-3xl font-bold ${isClassic ? 'text-slate-950' : isMinimal ? 'font-light tracking-wide text-slate-950' : 'text-blue-950'}`}>
+            <header className={`pb-4 ${isClassic ? 'border-b-4 border-double border-slate-700 text-center' : isMinimal ? 'border-b border-slate-200' : 'border-b-2 border-teal-700'}`}>
+                <h1 className={`wrap-break-word text-3xl font-bold ${isClassic ? 'text-slate-950' : isMinimal ? 'font-light tracking-wide text-slate-950' : 'text-teal-950'}`}>
                     {headerName}
                 </h1>
                 <div className={`mt-2 text-slate-600 ${isClassic ? 'flex justify-center' : ''}`}>{contact}</div>

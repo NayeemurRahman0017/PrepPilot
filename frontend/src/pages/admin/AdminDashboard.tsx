@@ -28,8 +28,8 @@ import ErrorMessage from '../../components/common/ErrorMessage';
 import { SkeletonBlock } from '../../components/common/SkeletonBlock';
 
 const cardStyles = [
-    { icon: LuUsers, accent: 'bg-blue-50 text-blue-700' },
-    { icon: LuFileText, accent: 'bg-violet-50 text-violet-700' },
+    { icon: LuUsers, accent: 'bg-teal-50 text-teal-700' },
+    { icon: LuFileText, accent: 'bg-emerald-50 text-emerald-700' },
     { icon: LuMessageCircle, accent: 'bg-amber-50 text-amber-700' },
     { icon: LuActivity, accent: 'bg-emerald-50 text-emerald-700' },
 ];
@@ -145,8 +145,8 @@ const AdminDashboard = () => {
         { label: 'Question bank', value: stats.totalQuestions || 0, icon: LuCircleHelp },
     ];
     const quickActions = [
-        { title: 'Manage users', description: 'Review accounts and access', href: '/admin/users', icon: LuUsers, color: 'bg-blue-50 text-blue-700' },
-        { title: 'Review resumes', description: 'Browse user-created resumes', href: '/admin/resumes', icon: LuFileText, color: 'bg-violet-50 text-violet-700' },
+        { title: 'Manage users', description: 'Review accounts and access', href: '/admin/users', icon: LuUsers, color: 'bg-teal-50 text-teal-700' },
+        { title: 'Review resumes', description: 'Browse user-created resumes', href: '/admin/resumes', icon: LuFileText, color: 'bg-emerald-50 text-emerald-700' },
         { title: 'Aptitude results', description: 'Monitor test activity', href: '/admin/aptitude-tests', icon: LuBrain, color: 'bg-amber-50 text-amber-700' },
         { title: 'Administrator access', description: 'Manage admin accounts', href: '/admin/admins', icon: LuShieldCheck, color: 'bg-emerald-50 text-emerald-700' },
     ];
@@ -155,7 +155,7 @@ const AdminDashboard = () => {
         <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="mb-2 text-sm font-medium text-blue-700">System overview</p>
+                    <p className="mb-2 text-sm font-medium text-teal-700">System overview</p>
                     <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Good to see you</h1>
                     <p className="mt-2 text-sm text-slate-500">A clear view of your platform and its activity.</p>
                 </div>
@@ -227,7 +227,7 @@ const AdminDashboard = () => {
                     title="User registrations"
                     description="New accounts over the last seven days"
                     data={data?.trends?.registrationTrend || []}
-                    color="#2563eb"
+                    color="#0d9488"
                     loading={loading && !data}
                 />
                 <TrendChart
@@ -245,7 +245,7 @@ const AdminDashboard = () => {
                         <h2 className="text-lg font-semibold text-slate-950">System controls</h2>
                         <p className="mt-1 text-sm text-slate-500">Jump directly into the areas you manage.</p>
                     </div>
-                    <Link to="/admin/settings" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-800">
+                    <Link to="/admin/settings" className="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-800">
                         Security settings <LuArrowRight className="h-4 w-4" />
                     </Link>
                 </div>
@@ -254,7 +254,7 @@ const AdminDashboard = () => {
                         <Link
                             key={action.href}
                             to={action.href}
-                            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md"
                         >
                             <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${action.color}`}>
                                 <action.icon className="h-5 w-5" aria-hidden="true" />
@@ -263,7 +263,7 @@ const AdminDashboard = () => {
                                 <span className="block text-sm font-semibold text-slate-900">{action.title}</span>
                                 <span className="mt-1 block text-xs text-slate-500">{action.description}</span>
                             </span>
-                            <LuTrendingUp className="h-4 w-4 text-slate-400 transition group-hover:text-blue-700" aria-hidden="true" />
+                            <LuTrendingUp className="h-4 w-4 text-slate-400 transition group-hover:text-teal-700" aria-hidden="true" />
                         </Link>
                     ))}
                 </div>

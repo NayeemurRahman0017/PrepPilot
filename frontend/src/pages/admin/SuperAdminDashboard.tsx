@@ -36,25 +36,25 @@ const SuperAdminDashboard = () => {
     const { overview, roleDistribution = [], recentActivity = [] } = data || {};
 
     const statCards = [
-        { label: 'Total Users', value: overview?.totalUsers || 0, icon: FaUsers, color: 'bg-blue-50 text-blue-700' },
+        { label: 'Total Users', value: overview?.totalUsers || 0, icon: FaUsers, color: 'bg-teal-50 text-teal-700' },
         { label: 'Active Users', value: overview?.activeUsers || 0, icon: FaUsers, color: 'bg-emerald-50 text-emerald-700' },
         { label: 'Suspended', value: overview?.suspendedUsers || 0, icon: FaShieldAlt, color: 'bg-rose-50 text-rose-700' },
-        { label: 'New This Week', value: overview?.newUsersThisWeek || 0, icon: FaUserPlus, color: 'bg-violet-50 text-violet-700' },
+        { label: 'New This Week', value: overview?.newUsersThisWeek || 0, icon: FaUserPlus, color: 'bg-emerald-50 text-emerald-700' },
     ];
 
     const quickActions = [
-        { label: 'Add New User', to: '/admin/users/add', icon: FaUserPlus, color: 'bg-blue-50 text-blue-700' },
+        { label: 'Add New User', to: '/admin/users/add', icon: FaUserPlus, color: 'bg-teal-50 text-teal-700' },
         { label: 'Manage Users', to: '/admin/users', icon: FaUsers, color: 'bg-emerald-50 text-emerald-700' },
         { label: 'Moderators', to: '/admin/moderators', icon: FaShieldAlt, color: 'bg-amber-50 text-amber-700' },
-        { label: 'Job Postings', to: '/admin/jobs', icon: FaBriefcase, color: 'bg-violet-50 text-violet-700' },
-        { label: 'Permissions', to: '/admin/permissions', icon: FaShieldAlt, color: 'bg-indigo-50 text-indigo-700' },
+        { label: 'Job Postings', to: '/admin/jobs', icon: FaBriefcase, color: 'bg-emerald-50 text-emerald-700' },
+        { label: 'Permissions', to: '/admin/permissions', icon: FaShieldAlt, color: 'bg-teal-50 text-teal-700' },
         { label: 'Activity Logs', to: '/admin/activity-logs', icon: FaHistory, color: 'bg-slate-100 text-slate-600' },
     ];
 
     return (
         <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
             <div>
-                <p className="mb-2 text-sm font-medium text-blue-700">System administration</p>
+                <p className="mb-2 text-sm font-medium text-teal-700">System administration</p>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Super Admin Dashboard</h1>
                 <p className="mt-1 text-sm text-slate-500">Manage users, roles and platform activity</p>
             </div>
@@ -91,7 +91,7 @@ const SuperAdminDashboard = () => {
                             <Link
                                 key={i}
                                 to={action.to}
-                                className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200 p-4 text-center transition hover:border-blue-200 hover:bg-slate-50"
+                                className="flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200 p-4 text-center transition hover:border-teal-200 hover:bg-slate-50"
                             >
                                 <div className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl ${action.color}`}>
                                     <Icon aria-hidden="true" />
@@ -127,7 +127,7 @@ const SuperAdminDashboard = () => {
                                     </div>
                                     <div className="w-full bg-gray-200 rounded-full h-2">
                                         <div
-                                            className="bg-blue-500 h-2 rounded-full transition-all"
+                                            className="bg-teal-500 h-2 rounded-full transition-all"
                                             style={{ width: `${percentage}%` }}
                                         />
                                     </div>
@@ -144,14 +144,14 @@ const SuperAdminDashboard = () => {
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                     <div className="mb-4 flex items-center justify-between gap-3">
                         <h2 className="text-lg font-semibold text-slate-950">Recent activity</h2>
-                        <Link to="/admin/activity-logs" className="shrink-0 text-sm font-semibold text-blue-700 hover:text-blue-800">
+                        <Link to="/admin/activity-logs" className="shrink-0 text-sm font-semibold text-teal-700 hover:text-teal-800">
                             View all
                         </Link>
                     </div>
                     <div className="space-y-3 max-h-80 overflow-y-auto">
                         {recentActivity.map((log) => (
                             <div key={log._id} className="flex items-start space-x-3 p-2 hover:bg-gray-50 rounded">
-                                <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
+                                <div className="w-2 h-2 mt-2 rounded-full bg-teal-500 shrink-0"></div>
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-medium text-gray-900 truncate">
                                         {log.action.replace(/_/g, ' ')}

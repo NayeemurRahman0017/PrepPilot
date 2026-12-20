@@ -26,9 +26,9 @@ const ResumePreviewModal = ({
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-slate-950/50 p-2 backdrop-blur-sm sm:p-4">
             <div className="flex h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl sm:h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl dark:bg-slate-900">
-                <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-linear-to-r from-blue-50 to-indigo-50 px-2 py-2.5 sm:gap-3 sm:px-6 sm:py-3 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+                <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-linear-to-r from-teal-50 to-teal-50 px-2 py-2.5 sm:gap-3 sm:px-6 sm:py-3 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
                     <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-                        <MdOutlineRemoveRedEye className="shrink-0 text-2xl text-blue-600" />
+                        <MdOutlineRemoveRedEye className="shrink-0 text-2xl text-teal-600" />
                         <div className="min-w-0">
                             <h2 className="truncate font-bold text-slate-900 dark:text-slate-100">Resume Preview</h2>
                             <p className="truncate text-xs text-slate-500 dark:text-slate-400">{title || 'Untitled resume'}</p>
@@ -72,16 +72,16 @@ const ResumePreviewModal = ({
                                         type="button"
                                         onClick={() => onTemplateChange(item.id)}
                                         aria-pressed={isSelected}
-                                        className={`w-[min(78vw,260px)] shrink-0 snap-start rounded-xl border p-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:p-3 lg:w-auto lg:shrink ${isSelected
-                                            ? 'border-blue-500 bg-blue-50 shadow-sm dark:bg-blue-500/10'
+                                        className={`w-[min(78vw,260px)] shrink-0 snap-start rounded-xl border p-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:p-3 lg:w-auto lg:shrink ${isSelected
+                                            ? 'border-teal-500 bg-teal-50 shadow-sm dark:bg-teal-500/10'
                                             : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600'
                                             }`}
                                     >
                                         <span className="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-slate-900 sm:gap-2 sm:text-sm dark:text-slate-100">
-                                            <TemplateIcon className="shrink-0 text-base text-blue-600 sm:text-lg" aria-hidden="true" />
+                                            <TemplateIcon className="shrink-0 text-base text-teal-600 sm:text-lg" aria-hidden="true" />
                                             <span className="min-w-0 wrap-break-word">{item.name}</span>
                                         </span>
-                                        {isSelected && <span className="mt-1 inline-block text-[10px] font-medium text-blue-700 dark:text-blue-300">Selected</span>}
+                                        {isSelected && <span className="mt-1 inline-block text-[10px] font-medium text-teal-700 dark:text-teal-300">Selected</span>}
                                         <span className="mt-1 block text-[11px] leading-4 text-slate-600 sm:text-xs dark:text-slate-400">
                                             {item.description}
                                         </span>

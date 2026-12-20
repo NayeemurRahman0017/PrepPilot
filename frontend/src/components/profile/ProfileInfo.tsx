@@ -237,7 +237,7 @@ const ProfileInfo = ({ user, onSave }) => {
                         />
                         <div className="flex flex-wrap gap-2 mt-2">
                             {skillsInput.split(',').map((skill) => skill.trim()).filter(Boolean).map((skill, i) => (
-                                <span key={i} className="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs">
+                                <span key={i} className="px-2 py-1 bg-teal-50 text-teal-700 rounded text-xs">
                                     {skill}
                                 </span>
                             ))}

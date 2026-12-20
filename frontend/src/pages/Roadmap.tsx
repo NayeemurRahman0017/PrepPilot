@@ -22,7 +22,7 @@ const ProgressBarChart = ({ percentage }) => {
             aria-valuemax={100}
         >
             <div
-                className="h-full rounded-full bg-blue-600 transition-[width] duration-500"
+                className="h-full rounded-full bg-teal-600 transition-[width] duration-500"
                 style={{ width: `${progress}%` }}
             />
         </div>
@@ -51,12 +51,12 @@ const ProgressDonutChart = ({ percentage }) => {
                         stroke="none"
                         isAnimationActive={false}
                     >
-                        <Cell fill="#2563eb" />
+                        <Cell fill="#0d9488" />
                         <Cell fill="#e5e7eb" />
                     </Pie>
                 </PieChart>
             </ResponsiveContainer>
-            <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-blue-600">
+            <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-teal-600">
                 {progress}%
             </span>
         </div>
@@ -218,7 +218,7 @@ const Roadmap = () => {
         <div className="roadmap-page mx-auto w-full max-w-360 px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
             <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div className="max-w-2xl">
-                    <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
+                    <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
                         Your next chapter
                     </p>
                     <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Career roadmap</h1>
@@ -247,7 +247,7 @@ const Roadmap = () => {
                                     {roadmaps.length} {roadmaps.length === 1 ? 'plan' : 'plans'}
                                 </p>
                             </div>
-                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                                 <LuMap aria-hidden="true" />
                             </span>
                         </div>
@@ -258,7 +258,7 @@ const Roadmap = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowForm(true)}
-                                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
                                 >
                                     Create roadmap <LuArrowRight aria-hidden="true" />
                                 </button>
@@ -267,14 +267,14 @@ const Roadmap = () => {
                             <div className="space-y-2" role="list" aria-label="Saved roadmaps">
                                 {roadmaps.map((roadmap) => (
                                     <div key={roadmap._id} role="listitem" className={`group flex items-start gap-1 rounded-xl border p-2 transition-colors ${selectedRoadmap?._id === roadmap._id
-                                        ? 'border-blue-200 bg-blue-50/70 dark:border-blue-500/30 dark:bg-blue-500/10'
+                                        ? 'border-teal-200 bg-teal-50/70 dark:border-teal-500/30 dark:bg-teal-500/10'
                                         : 'border-transparent hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/70'
                                         }`}>
                                         <button
                                             type="button"
                                             onClick={() => setSelectedRoadmap(roadmap)}
                                             aria-pressed={selectedRoadmap?._id === roadmap._id}
-                                            className="min-w-0 flex-1 rounded-lg p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                            className="min-w-0 flex-1 rounded-lg p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
                                             <span className="block truncate text-sm font-semibold text-slate-900">
                                                 {roadmap.targetRole}
@@ -283,7 +283,7 @@ const Roadmap = () => {
                                                 <span className="truncate text-xs text-slate-500">
                                                     {roadmap.currentRole || 'Starting role'}
                                                 </span>
-                                                <span className="shrink-0 text-xs font-semibold tabular-nums text-blue-700">
+                                                <span className="shrink-0 text-xs font-semibold tabular-nums text-teal-700">
                                                     {roadmap.progress.progressPercentage || 0}%
                                                 </span>
                                             </span>
@@ -295,7 +295,7 @@ const Roadmap = () => {
                                             type="button"
                                             onClick={() => handleDelete(roadmap._id)}
                                             aria-label={`Delete ${roadmap.targetRole} roadmap`}
-                                            className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                            className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                                         >
                                             <LuTrash2 aria-hidden="true" className="h-4 w-4" />
                                         </button>
@@ -315,7 +315,7 @@ const Roadmap = () => {
                         />
                     ) : (
                         <div className="flex min-h-90 flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-6 py-12 text-center shadow-[0_8px_28px_rgba(15,23,42,0.04)] sm:px-12">
-                            <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                            <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
                                 <LuTarget className="h-7 w-7" aria-hidden="true" />
                             </span>
                             <h2 className="text-lg font-semibold text-slate-900">Choose your next destination</h2>
@@ -345,7 +345,7 @@ const Roadmap = () => {
                     >
                         <div className="mb-7 flex items-start justify-between gap-4">
                             <div>
-                                <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                                <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                                     <LuTarget aria-hidden="true" />
                                 </span>
                                 <h2 id="create-roadmap-title" className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">Create a career roadmap</h2>
@@ -355,7 +355,7 @@ const Roadmap = () => {
                                 type="button"
                                 onClick={() => setShowForm(false)}
                                 aria-label="Close create roadmap form"
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <LuX aria-hidden="true" />
                             </button>
@@ -497,10 +497,10 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
 
     return (
         <div className="space-y-5 sm:space-y-6">
-            <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white via-white to-blue-50/70 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.04)] sm:p-7 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+            <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white via-white to-teal-50/70 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.04)] sm:p-7 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
                 <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                     <div className="min-w-0">
-                        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
+                        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">
                             <LuBriefcaseBusiness aria-hidden="true" /> Career path
                         </p>
                         <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{data.title}</h2>
@@ -510,7 +510,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                                 {roadmap.currentRole || 'Your starting point'}
                             </span>
                             <LuArrowRight className="text-slate-400" aria-hidden="true" />
-                            <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                            <span className="rounded-full border border-teal-100 bg-teal-50 px-3 py-1.5 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300">
                                 {roadmap.targetRole}
                             </span>
                             {roadmap.targetCompany && (
@@ -536,7 +536,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
             {data.skillGap && (
                 <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.04)] sm:p-6">
                     <div className="mb-5">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Know your focus</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Know your focus</p>
                         <h3 className="mt-1 text-lg font-semibold text-slate-950">Skill gap analysis</h3>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2">
@@ -549,7 +549,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                         <SkillGroup
                             title="Skills to build"
                             skills={data.skillGap.skillGap}
-                            tone="blue"
+                            tone="teal"
                             icon={LuTarget}
                         />
                     </div>
@@ -575,14 +575,14 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                 <section className="space-y-4">
                     <div className="flex flex-wrap items-end justify-between gap-3 px-1">
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">One step at a time</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">One step at a time</p>
                             <h3 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">Your journey</h3>
                         </div>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
                             <LuClock3 aria-hidden="true" /> {Object.keys(data.roadmap).length} stages
                         </span>
                     </div>
-                    <div className="relative space-y-3 before:absolute before:bottom-8 before:left-4.75 before:top-8 before:w-px before:bg-blue-100 sm:before:left-5.75 dark:before:bg-blue-500/30">
+                    <div className="relative space-y-3 before:absolute before:bottom-8 before:left-4.75 before:top-8 before:w-px before:bg-teal-100 sm:before:left-5.75 dark:before:bg-teal-500/30">
                         {Object.keys(data.roadmap).map((month, index) => {
                             const monthData = data.roadmap[month];
                             const monthName = month.replace(/([A-Z])/g, ' $1').trim();
@@ -591,13 +591,13 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                             return (
                                 <article key={month} className="relative rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_28px_rgba(15,23,42,0.035)] sm:p-6 dark:border-slate-700 dark:bg-slate-900">
                                     <div className="flex items-start gap-3 sm:gap-4">
-                                        <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white bg-blue-600 text-sm font-semibold text-white shadow-sm sm:h-12 sm:w-12 dark:border-slate-900">
+                                        <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white bg-teal-600 text-sm font-semibold text-white shadow-sm sm:h-12 sm:w-12 dark:border-slate-900">
                                             {index + 1}
                                         </div>
                                         <div className="min-w-0 flex-1 pt-1">
                                             <div className="flex flex-wrap items-start justify-between gap-2">
                                                 <div>
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-700">Stage {index + 1}</p>
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-700">Stage {index + 1}</p>
                                                     <h4 className="mt-1 text-base font-semibold text-slate-950 sm:text-lg">
                                                         {monthData.title || monthName}
                                                     </h4>
@@ -614,7 +614,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                                                     <p className="text-xs font-semibold text-slate-500">Focus areas</p>
                                                     <div className="mt-2 flex flex-wrap gap-2">
                                                         {monthData.skills.map((skill, i) => (
-                                                            <span key={i} className="rounded-full border border-violet-100 bg-violet-50 px-2.5 py-1 text-xs font-medium text-violet-800 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
+                                                            <span key={i} className="rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">
                                                                 {skill}
                                                             </span>
                                                         ))}
@@ -630,13 +630,13 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                                                             <li key={`${month}-${i}`}>
                                                                 <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors ${completedItems.includes(action)
                                                                     ? 'border-emerald-100 bg-emerald-50/60 dark:border-emerald-500/20 dark:bg-emerald-500/10'
-                                                                    : 'border-slate-100 bg-slate-50/70 hover:border-blue-100 hover:bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-blue-500/30 dark:hover:bg-blue-500/5'
+                                                                    : 'border-slate-100 bg-slate-50/70 hover:border-teal-100 hover:bg-teal-50/40 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-teal-500/30 dark:hover:bg-teal-500/5'
                                                                     }`}>
                                                                     <input
                                                                         type="checkbox"
                                                                         checked={completedItems.includes(action)}
                                                                         onChange={() => toggleItem(action)}
-                                                                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                                                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
                                                                     />
                                                                     <span className={`text-sm leading-5 ${completedItems.includes(action) ? 'text-slate-500 line-through' : 'text-slate-700'}`}>
                                                                         {action}
@@ -649,11 +649,11 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                                             )}
 
                                             {monthData.resources && (
-                                                <div className="mt-4 rounded-xl bg-blue-50/60 p-3 dark:bg-blue-500/5">
-                                                    <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-blue-900 dark:text-blue-300"><LuBookOpen aria-hidden="true" /> Resources</p>
+                                                <div className="mt-4 rounded-xl bg-teal-50/60 p-3 dark:bg-teal-500/5">
+                                                    <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-teal-900 dark:text-teal-300"><LuBookOpen aria-hidden="true" /> Resources</p>
                                                     <ul className="space-y-1.5">
                                                         {monthData.resources.map((resource, i) => (
-                                                            <li key={i} className="text-sm leading-5 text-blue-800 dark:text-blue-200">
+                                                            <li key={i} className="text-sm leading-5 text-teal-800 dark:text-teal-200">
                                                                 {resource}
                                                             </li>
                                                         ))}
@@ -667,7 +667,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                                                     <ul className="space-y-1.5">
                                                         {monthData.projects.map((project, i) => (
                                                             <li key={i} className="flex items-start gap-2 text-sm leading-5 text-slate-700">
-                                                                <LuArrowRight className="mt-0.5 shrink-0 text-blue-600" aria-hidden="true" />
+                                                                <LuArrowRight className="mt-0.5 shrink-0 text-teal-600" aria-hidden="true" />
                                                                 {project}
                                                             </li>
                                                         ))}
@@ -722,8 +722,8 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                     <SectionHeading icon={LuBookOpen} title="Learning resources" detail="Ideas to keep building your skills" />
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
                         {data.learningResources.courses && data.learningResources.courses.length > 0 && (
-                            <div className="rounded-xl bg-blue-50/60 p-4 dark:bg-blue-500/5">
-                                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">Courses</p>
+                            <div className="rounded-xl bg-teal-50/60 p-4 dark:bg-teal-500/5">
+                                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">Courses</p>
                                 <ul className="space-y-2">
                                     {data.learningResources.courses.map((course, i) => (
                                         <li key={i} className="text-sm leading-5 text-slate-700">
@@ -734,12 +734,12 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                             </div>
                         )}
                         {data.learningResources.books && data.learningResources.books.length > 0 && (
-                            <div className="rounded-xl bg-violet-50/60 p-4 dark:bg-violet-500/5">
-                                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-violet-800 dark:text-violet-300">Books</p>
+                            <div className="rounded-xl bg-emerald-50/60 p-4 dark:bg-emerald-500/5">
+                                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">Books</p>
                                 <ul className="space-y-2">
                                     {data.learningResources.books.map((book, i) => (
                                         <li key={i} className="text-sm leading-5">
-                                            <span className="break-all font-medium text-violet-800 dark:text-violet-300">
+                                            <span className="break-all font-medium text-emerald-800 dark:text-emerald-300">
                                                 {book}
                                             </span>
                                         </li>
@@ -757,10 +757,10 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                     <SectionHeading icon={LuBriefcaseBusiness} title="Interview preparation" detail="Get ready to tell your story" />
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
                         <div>
-                            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-blue-700">Topics to master</p>
+                            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-teal-700">Topics to master</p>
                             <div className="flex flex-wrap gap-2">
                                 {data.interviewPrep.topics?.map((topic, i) => (
-                                    <span key={i} className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                                    <span key={i} className="rounded-full border border-teal-100 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300">
                                         {topic}
                                     </span>
                                 ))}
@@ -792,7 +792,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
                             const label = key.replace(/([A-Z])/g, ' $1').trim();
                             return (
                                 <div key={key} className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/70">
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-xs font-semibold text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
                                         {String(index + 1).padStart(2, '0')}
                                     </span>
                                     <div>
@@ -809,12 +809,12 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
             {/* Motivation Tips */}
             {
                 data.motivationTips && (
-                    <section className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-6 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
+                    <section className="rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-5 sm:p-6 dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
                         <SectionHeading icon={LuLightbulb} title="A little perspective" detail="Keep the momentum going" />
                         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                             {data.motivationTips.map((tip, i) => (
                                 <li key={i} className="flex items-start gap-2 rounded-xl bg-white/80 p-3 text-sm leading-5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                                    <LuSparkles className="mt-0.5 shrink-0 text-blue-600" aria-hidden="true" />
+                                    <LuSparkles className="mt-0.5 shrink-0 text-teal-600" aria-hidden="true" />
                                     {tip}
                                 </li>
                             ))}
@@ -856,7 +856,7 @@ const RoadmapDetail = ({ roadmap, onUpdateProgress }) => {
 
 const SectionHeading = ({ icon: Icon, title, detail }) => (
     <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <Icon aria-hidden="true" />
         </span>
         <div>
@@ -873,10 +873,10 @@ const SkillGroup = ({ title, skills = [], tone, icon: Icon }) => {
             icon: 'bg-white text-emerald-700 dark:bg-slate-800 dark:text-emerald-300',
             pill: 'border-emerald-100 bg-white text-emerald-800 dark:border-emerald-500/20 dark:bg-slate-900 dark:text-emerald-300',
         },
-        blue: {
-            wrapper: 'border-blue-100 bg-blue-50/50 dark:border-blue-500/20 dark:bg-blue-500/5',
-            icon: 'bg-white text-blue-700 dark:bg-slate-800 dark:text-blue-300',
-            pill: 'border-blue-100 bg-white text-blue-800 dark:border-blue-500/20 dark:bg-slate-900 dark:text-blue-300',
+        teal: {
+            wrapper: 'border-teal-100 bg-teal-50/50 dark:border-teal-500/20 dark:bg-teal-500/5',
+            icon: 'bg-white text-teal-700 dark:bg-slate-800 dark:text-teal-300',
+            pill: 'border-teal-100 bg-white text-teal-800 dark:border-teal-500/20 dark:bg-slate-900 dark:text-teal-300',
         },
     };
     const style = tones[tone];

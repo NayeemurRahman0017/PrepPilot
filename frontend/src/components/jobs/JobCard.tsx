@@ -10,7 +10,7 @@ const JobCard = ({ job, onSave, isSaved, saveLimitReached = false }) => {
         : '';
 
     return (
-        <article className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-5">
+        <article className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md sm:p-5">
             <div>
                 <div className="mb-4 flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -21,7 +21,7 @@ const JobCard = ({ job, onSave, isSaved, saveLimitReached = false }) => {
                                 className="h-12 w-12 shrink-0 rounded-xl border border-slate-100 bg-slate-50 p-1 object-contain"
                             />
                         ) : (
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-semibold text-blue-700">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 font-semibold text-teal-700">
                                 {job.employer_name?.charAt(0) || '?'}
                             </div>
                         )}

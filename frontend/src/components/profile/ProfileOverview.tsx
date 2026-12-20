@@ -6,11 +6,11 @@ const panelClassName = 'profile-panel rounded-2xl border border-slate-200 bg-whi
 
 const ProfileOverview = ({ user, stats }) => {
     const statCards = [
-        { label: 'Resumes', value: stats?.resumes || 0, icon: FaFileLines, iconBg: 'bg-blue-50', iconColor: 'text-blue-600', to: '/resume' },
+        { label: 'Resumes', value: stats?.resumes || 0, icon: FaFileLines, iconBg: 'bg-teal-50', iconColor: 'text-teal-600', to: '/resume' },
         { label: 'Interview Sessions', value: stats?.sessions || 0, icon: FaComment, iconBg: 'bg-emerald-50', iconColor: 'text-emerald-600', to: '/interview' },
-        { label: 'Saved Jobs', value: stats?.savedJobs || 0, icon: FaThumbtack, iconBg: 'bg-violet-50', iconColor: 'text-violet-600', to: '/saved-jobs' },
+        { label: 'Saved Jobs', value: stats?.savedJobs || 0, icon: FaThumbtack, iconBg: 'bg-emerald-50', iconColor: 'text-emerald-600', to: '/saved-jobs' },
         { label: 'Applications', value: stats?.applications || 0, icon: FaClipboardList, iconBg: 'bg-orange-50', iconColor: 'text-orange-600', to: '/applications' },
-        { label: 'Tests Taken', value: stats?.tests || 0, icon: FaBrain, iconBg: 'bg-indigo-50', iconColor: 'text-indigo-600', to: '/aptitude' },
+        { label: 'Tests Taken', value: stats?.tests || 0, icon: FaBrain, iconBg: 'bg-teal-50', iconColor: 'text-teal-600', to: '/aptitude' },
     ];
 
     return (
@@ -21,7 +21,7 @@ const ProfileOverview = ({ user, stats }) => {
                     <Link
                         key={stat.label}
                         to={stat.to}
-                        className="profile-stat-card group flex min-h-36 min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:min-h-40 sm:p-5"
+                        className="profile-stat-card group flex min-h-36 min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 sm:min-h-40 sm:p-5"
                     >
                         <div className={`profile-stat-icon mb-3 flex h-11 w-11 items-center justify-center rounded-xl ${stat.iconBg} ${stat.iconColor} text-lg transition-transform duration-200 group-hover:scale-105`}>
                             <stat.icon className="h-5 w-5" aria-hidden="true" />
@@ -44,8 +44,8 @@ const ProfileOverview = ({ user, stats }) => {
             <section className={panelClassName}>
                 <h2 className="profile-section-heading mb-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Contact Information</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="profile-contact-item flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 transition-colors hover:border-blue-100 hover:bg-blue-50/50">
-                        <div className="profile-detail-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div className="profile-contact-item flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 transition-colors hover:border-teal-100 hover:bg-teal-50/50">
+                        <div className="profile-detail-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
                             <FaEnvelope aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
@@ -76,8 +76,8 @@ const ProfileOverview = ({ user, stats }) => {
                         </div>
                     )}
                     {user.website && (
-                        <div className="profile-contact-item flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 transition-colors hover:border-violet-100 hover:bg-violet-50/50">
-                            <div className="profile-detail-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                        <div className="profile-contact-item flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 transition-colors hover:border-emerald-100 hover:bg-emerald-50/50">
+                            <div className="profile-detail-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                                 <FaGlobe aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
@@ -86,7 +86,7 @@ const ProfileOverview = ({ user, stats }) => {
                                     href={user.website.startsWith('http') ? user.website : `https://${user.website}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="profile-detail-link break-all text-sm font-semibold text-blue-700 hover:underline"
+                                    className="profile-detail-link break-all text-sm font-semibold text-teal-700 hover:underline"
                                 >
                                     {user.website}
                                 </a>
@@ -106,7 +106,7 @@ const ProfileOverview = ({ user, stats }) => {
                                 href={user.linkedin.startsWith('http') ? user.linkedin : `https://${user.linkedin}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3.5 py-2 text-sm font-medium text-blue-800 transition hover:-translate-y-0.5 hover:bg-blue-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-teal-100 bg-teal-50 px-3.5 py-2 text-sm font-medium text-teal-800 transition hover:-translate-y-0.5 hover:bg-teal-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
                                 <FaLinkedinIn aria-hidden="true" />
                                 <span>LinkedIn</span>
@@ -128,9 +128,9 @@ const ProfileOverview = ({ user, stats }) => {
                                 href={user.twitter.startsWith('http') ? user.twitter : `https://${user.twitter}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2 text-sm font-medium text-sky-800 transition hover:-translate-y-0.5 hover:bg-sky-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-teal-100 bg-teal-50 px-3.5 py-2 text-sm font-medium text-teal-800 transition hover:-translate-y-0.5 hover:bg-teal-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                             >
-                                <FaTwitter className="text-sky-600" aria-hidden="true" />
+                                <FaTwitter className="text-teal-600" aria-hidden="true" />
                                 <span>Twitter</span>
                             </a>
                         )}
@@ -139,9 +139,9 @@ const ProfileOverview = ({ user, stats }) => {
                                 href={user.portfolio.startsWith('http') ? user.portfolio : `https://${user.portfolio}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-violet-100 bg-violet-50 px-3.5 py-2 text-sm font-medium text-violet-800 transition hover:-translate-y-0.5 hover:bg-violet-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                                className="profile-social-link inline-flex min-h-10 items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2 text-sm font-medium text-emerald-800 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
-                                <FaPalette className="text-violet-600" aria-hidden="true" />
+                                <FaPalette className="text-emerald-600" aria-hidden="true" />
                                 <span>Portfolio</span>
                             </a>
                         )}
@@ -155,7 +155,7 @@ const ProfileOverview = ({ user, stats }) => {
                     <h2 className="profile-section-heading mb-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Skills</h2>
                     <div className="flex flex-wrap gap-2">
                         {user.skills.map((skill, i) => (
-                            <span key={`${skill}-${i}`} className="profile-skill rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-800">
+                            <span key={`${skill}-${i}`} className="profile-skill rounded-full border border-teal-100 bg-teal-50 px-3 py-1.5 text-sm font-medium text-teal-800">
                                 {skill}
                             </span>
                         ))}

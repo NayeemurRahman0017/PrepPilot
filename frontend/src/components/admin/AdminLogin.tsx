@@ -61,9 +61,9 @@ const AdminLogin = () => {
             <div className="w-full max-w-md">
                 <div className="admin-login-card overflow-hidden rounded-3xl">
                     <div className="admin-login-header border-b border-slate-100 px-6 py-7 text-center sm:px-8 sm:py-8">
-                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
+                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50">
                             <LuShieldCheck
-                                className="h-7 w-7 text-blue-700"
+                                className="h-7 w-7 text-teal-700"
                                 aria-hidden="true"
                             />
                         </div>

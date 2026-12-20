@@ -15,10 +15,10 @@ const ThemeToggle = ({ size = 'md', className = '' }) => {
                 border border-(--border-color)
                 bg-(--bg-surface-2)
                 text-(--text-secondary)
-                hover:text-blue-500 hover:border-blue-400
+                hover:text-teal-500 hover:border-teal-400
                 hover:bg-(--brand-light)
                 transition-all duration-200
-                focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500
+                focus-within:outline-none focus-within:ring-2 focus-within:ring-teal-500
                 overflow-hidden
             `}
         >

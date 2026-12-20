@@ -71,8 +71,8 @@ const PasswordChange = ({ onSave }) => {
         <div className="max-w-2xl animate-fade-in">
             <div className="bg-white rounded-xl shadow-sm p-6">
                 <div className="flex items-center space-x-3 mb-6">
-                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl">
-                        <FaLock className="text-blue-600" aria-hidden="true" />
+                    <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-2xl">
+                        <FaLock className="text-teal-600" aria-hidden="true" />
                     </div>
                     <div>
                         <h2 className="text-lg font-semibold text-gray-900">Change Password</h2>
@@ -174,31 +174,31 @@ const PasswordChange = ({ onSave }) => {
                     </div>
 
                     {/* Password Tips */}
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                        <p className="text-sm font-medium text-blue-900 mb-2">Password Requirements:</p>
-                        <ul className="text-xs text-blue-700 space-y-1">
+                    <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
+                        <p className="text-sm font-medium text-teal-900 mb-2">Password Requirements:</p>
+                        <ul className="text-xs text-teal-700 space-y-1">
                             <li className="flex items-center">
                                 {formData.newPassword.length >= 8
                                     ? <FaCheckCircle className="mr-2 text-green-600" aria-hidden="true" />
-                                    : <span className="w-3 h-3 mr-2 border border-blue-400 rounded-full" aria-hidden="true" />}
+                                    : <span className="w-3 h-3 mr-2 border border-teal-400 rounded-full" aria-hidden="true" />}
                                 At least 8 characters
                             </li>
                             <li className="flex items-center">
                                 {/[a-z]/.test(formData.newPassword) && /[A-Z]/.test(formData.newPassword)
                                     ? <FaCheckCircle className="mr-2 text-green-600" aria-hidden="true" />
-                                    : <span className="w-3 h-3 mr-2 border border-blue-400 rounded-full" aria-hidden="true" />}
+                                    : <span className="w-3 h-3 mr-2 border border-teal-400 rounded-full" aria-hidden="true" />}
                                 Uppercase and lowercase letters
                             </li>
                             <li className="flex items-center">
                                 {/\d/.test(formData.newPassword)
                                     ? <FaCheckCircle className="mr-2 text-green-600" aria-hidden="true" />
-                                    : <span className="w-3 h-3 mr-2 border border-blue-400 rounded-full" aria-hidden="true" />}
+                                    : <span className="w-3 h-3 mr-2 border border-teal-400 rounded-full" aria-hidden="true" />}
                                 At least one number
                             </li>
                             <li className="flex items-center">
                                 {/[^a-zA-Z0-9]/.test(formData.newPassword)
                                     ? <FaCheckCircle className="mr-2 text-green-600" aria-hidden="true" />
-                                    : <span className="w-3 h-3 mr-2 border border-blue-400 rounded-full" aria-hidden="true" />}
+                                    : <span className="w-3 h-3 mr-2 border border-teal-400 rounded-full" aria-hidden="true" />}
                                 At least one special character
                             </li>
                         </ul>
@@ -222,7 +222,7 @@ const PasswordChange = ({ onSave }) => {
             {/* Security Info */}
             <div className="bg-white rounded-xl shadow-sm p-6 mt-6">
                 <h3 className="font-semibold text-gray-900 mb-4 flex items-center">
-                    <FaShieldAlt className="mr-2 text-blue-600" aria-hidden="true" />
+                    <FaShieldAlt className="mr-2 text-teal-600" aria-hidden="true" />
                     Security Tips
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-600">
