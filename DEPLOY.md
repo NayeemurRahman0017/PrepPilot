@@ -41,7 +41,7 @@ starts and connects to Atlas, `/health` responds.
 | `NODE_ENV` | `production` — **mandatory**. Without it Better Auth issues cookies with `SameSite=Lax` / `Secure=false`, which the browser drops on cross-site requests from Vercel, so every request looks logged out. |
 | `FRONTEND_URL` | Your Vercel origin, comma-separated if you have preview URLs too: `https://your-app.vercel.app` (first entry is also the Stripe return URL). **This is the only source of allowed origins** — the backend has no hardcoded frontend origin, so CORS rejects the site until this is set. |
 | `BETTER_AUTH_URL` | This service's public URL: `https://<service-name>.onrender.com` |
-| `MONGODB_URI` | Atlas connection string (Atlas must allow Render's IPs: `0.0.0.0/0`). ⚠ Your current string has **no database name**, so Mongoose uses the default `test` database — that is where your data lives. Keep the string exactly as-is, or you will point at an empty database. |
+| `MONGODB_URI` | Atlas connection string (Atlas must allow Render's IPs: `0.0.0.0/0`). The string must target the `preppilot` database (path `/preppilot` before the `?`). If the path is missing, `backend/config/constants.js` appends `/preppilot` automatically so data never lands in MongoDB's default `test` database. |
 | `JWT_SECRET`, `JWT_EXPIRE` | Random secret (`openssl rand -hex 64`), e.g. `7d` |
 | `BETTER_AUTH_SECRET` | Random secret, ≥32 chars (separate from `JWT_SECRET`) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Admin console login (password ≥8 chars) |
